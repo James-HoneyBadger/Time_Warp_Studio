@@ -342,6 +342,12 @@ Defining a function reports `APL: DOUBLE defined`. Calling it displays 42.
 - Outer product, rank, the composition operators, the system functions and labelled
   branch are not implemented. Each is a read error naming the character it could not
   read, as in `APL: cannot read '.'`.
+- An array holds at most two million values. `IOTA 2000001` reports
+  `APL: IOTA: the array would hold more than 2000000 values`, and `2000001 RHO 1`
+  the same about `RHO`. The run's budget counts statements, so a value larger
+  than this would be built before the budget could stop it; the bound is the
+  statement budget's own number. Real APLs had the same idea under the name
+  workspace size.
 
 ## Logo
 
@@ -572,6 +578,7 @@ T: Hello $NAME
 | `M:` | Compares the last answer with comma-separated alternatives, ignoring case. `*` and `?` are wildcards, and plain text matches anywhere in the answer. | `M: PARIS` |
 | `$LEFT`, `$MATCH`, `$RIGHT` | Set by a match: the answer before it, the part that matched, and the rest. | `T: [$MATCH]` |
 | `TY:`, `TN:` | Writes the text when the last match succeeded, or when it failed. | `TY: Correct` |
+| `JY:`, `JN:` | Jumps when the last match succeeded, or when it failed. | `JY: *SCORED` |
 | `Y:`, `N:` | Jumps when the last match succeeded; writes its text when it failed. | `Y: HIT` |
 | `B:` | Jumps when the expression before the `=` is non-zero. | `B:X=*HIT` |
 | `J:`, `L:` | Jumps to a label; declares one that a jump can reach, as does `*NAME` on its own line. | `J: SKIP` |
@@ -607,14 +614,18 @@ same test without the character — `B: X > 2 = *HIT` — or make it a differenc
   prompt is `? ` unless the unit carries text of its own.
 - `M:` matches loosely. Case is ignored, commas separate alternatives, `PAR*S` is a
   pattern, and `RI` matches `PARIS`, because plain text only has to appear in the
-  answer.
+  answer. Alternatives go on **one** `M:` line: two `M:` lines in a row do not add an
+  alternative, because the second replaces the first as the match the `TY:`/`JY:` that
+  follows it refers to. Write `M: 5, five`, not `M: 5` and then `M: five`.
 - `F:` checks the mode, not the number of words. `F: OPEN notes.txt X` reports
   `F: OPEN requires mode R|W|A, got: X`, while `F: OPEN notes.txt` reads.
 - `LINK` chains instead of calling. The second lesson starts at its first unit with
   the first lesson's variables, and a name it cannot open is reported:
   `LINK: cannot open 'name'`.
-- A headless run has no keyboard, so the command harness answers nothing at `A:` and
-  every `TN:` path is taken.
+- A headless run has no keyboard, so `time_warp_check` answers nothing at `A:` and every
+  `TN:` path is taken. `time_warp_check --input FILE` answers the prompts from a file, one
+  line each, which is how `smoke` reaches the `TY:` and `Y:` lines; once the file is spent
+  every further prompt is answered with the empty line.
 
 ## FOCAL
 

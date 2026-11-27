@@ -332,7 +332,10 @@ std::pair<Value, bool> statement(const std::string& line, AplState& state,
         const std::string name = upper(tokens[0]);
         bool valid = !name.empty();
         for (char character : name) {
-            if (character != '_' && !std::isalnum(static_cast<unsigned char>(character))) {
+            const bool ascii_alnum = (character >= '0' && character <= '9') ||
+                                     (character >= 'a' && character <= 'z') ||
+                                     (character >= 'A' && character <= 'Z');
+            if (character != '_' && !ascii_alnum) {
                 valid = false;
             }
         }

@@ -31,6 +31,7 @@ Value iota(const Value& right) {
             shape.push_back(number_of(item));
             product *= number_of(item);
         }
+        require_array_room(product, "IOTA");
         std::vector<Value> flat;
         flat.reserve(static_cast<std::size_t>(product));
         for (double value = 1.0; value <= product; value += 1.0) {
@@ -38,10 +39,9 @@ Value iota(const Value& right) {
         }
         return from_flat(shape, flat);
     }
-    const long long count = static_cast<long long>(number_of(right));
-    if (count < 0) {
-        throw AplError("IOTA needs a non-negative count");
-    }
+    const double requested = number_of(right);
+    require_array_room(requested, "IOTA");
+    const long long count = static_cast<long long>(requested);
     std::vector<Value> result;
     result.reserve(static_cast<std::size_t>(count));
     for (long long value = 1; value <= count; ++value) {

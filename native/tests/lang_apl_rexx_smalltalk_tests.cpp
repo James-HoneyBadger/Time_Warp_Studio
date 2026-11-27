@@ -4,6 +4,11 @@
 
 #include "lang/support.hpp"
 
+#include <cctype>
+#include <clocale>
+#include <string>
+#include <string_view>
+
 namespace tw::lang_tests {
 
 // ---------------------------------------------------------------------------
@@ -33,6 +38,56 @@ void test_apl_iota_and_reshape() {
     TW_CHECK_EQ(run.output.at(1), std::string{"1 2 3"});
     TW_CHECK_EQ(run.output.at(2), std::string{"4 5 6"});
     TW_CHECK_EQ(run.output.at(3), std::string{"2 3"});
+}
+
+// The run's budget counts statements, so a single `⍳` or `⍴` that asks for more
+// memory than the machine has would be built before the next statement was
+// counted. The engine refuses the array instead of building it.
+void test_apl_array_size_is_bounded() {
+    const AplRun big = run_apl("IOTA 2000001");
+    TW_CHECK(!big.output.empty());
+    TW_CHECK(big.output.at(0).find("more than 2000000") != std::string::npos);
+
+    const AplRun shape = run_apl("2000001 RHO 1");
+    TW_CHECK(!shape.output.empty());
+    TW_CHECK(shape.output.at(0).find("more than 2000000") != std::string::npos);
+
+    const AplRun small = run_apl("IOTA 5");
+    TW_CHECK_EQ(small.output.at(0), std::string{"1 2 3 4 5"});
+}
+
+// The glyphs are UTF-8, and the tokenizer reads bytes. In a UTF-8 locale the C
+// library calls a lead byte such as 0xE2 a letter and 0xA0 -- the last byte of
+// `≠` -- a space, so a byte-wise `std::isalpha` turned `⍳` into a broken name and
+// `≠` into a glyph with a byte missing. The program read correctly only because
+// `time_warp_check` happens to run in the C locale; the IDE and `time_warp_teach`
+// do not. This runs the glyphs under a locale that classifies high bytes, when the
+// host has one, and always under whatever locale the test started in.
+void test_apl_glyphs_do_not_depend_on_the_locale() {
+    const char* const saved = std::setlocale(LC_ALL, nullptr);
+    const std::string restore = saved != nullptr ? saved : "C";
+
+    bool hostile = false;
+    for (const char* candidate : {"en_US.UTF-8", "en_US.utf8", "C.UTF-8", "C.utf8"}) {
+        if (std::setlocale(LC_ALL, candidate) == nullptr) {
+            continue;
+        }
+        if (std::isalpha(0xE2) != 0 || std::isspace(0xA0) != 0) {
+            hostile = true;
+            break;
+        }
+    }
+
+    const AplRun iota = run_apl("+/⍳10");
+    TW_CHECK_EQ(iota.output.at(0), std::string{"55"});
+    const AplRun not_equal = run_apl("1 2 3 ≠ 2");
+    TW_CHECK_EQ(not_equal.output.at(0), std::string{"1 0 1"});
+
+    // Recorded rather than asserted: a host with no locale that classifies high
+    // bytes cannot exercise the bug, and failing there would fail on a machine
+    // that is not wrong.
+    std::printf("-- apl glyphs under hostile locale: %s\n", hostile ? "yes" : "no");
+    std::setlocale(LC_ALL, restore.c_str());
 }
 
 void test_apl_scalar_functions_are_pervasive() {

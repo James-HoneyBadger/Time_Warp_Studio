@@ -102,8 +102,13 @@ struct Outcome {
 };
 
 /// Runs `source` through `time_warp_check --json -`.
+///
+/// *answers* is a file of lines handed to the program's prompts when it asks for
+/// input; empty means the harness answers every prompt with the empty line, which
+/// is what a run with no keyboard does.
 [[nodiscard]] Outcome runProgram(const QString& check, const QString& language,
-                                 const QString& source, int timeout_ms);
+                                 const QString& source, int timeout_ms,
+                                 const QString& answers = QString{});
 
 /// The verdict on one row, with the sentence a reader needs when it failed.
 struct Verdict {

@@ -91,23 +91,34 @@ happens to pass.
 
 ### Defects found while rewriting the manuals
 
-Two shipped examples print engine errors and nothing notices, because `smoke` requires a
-program to *run* rather than to run cleanly:
+The PILOT examples were reported here as printing engine errors that nothing noticed. What
+was wrong with them was worse than an error, and it hid for the same reason: a run with no
+keyboard answers every `A:` with the empty line, so `smoke` took every wrong-answer branch
+and no right-answer one. Running each lesson with the answers that match turned up five
+defects in the shipped set.
 
-| Example | What it does |
-| --- | --- |
-| `Examples/pilot/math_drill.pilot` | Twenty-six lines use `IF … THEN <command>`, which this PILOT does not implement (its conditional is `J:Y:` / `J:N:` on the last match). Six errors are reported and the program still reports `ok` |
-| `Examples/pilot/brain_trainer.pilot` | `B:` conditions at lines 397–399 fail with `Invalid expression` |
+| Example | What it did | What it does |
+| --- | --- | --- |
+| `Examples/pilot/math_drill.pilot` | Twenty units used `IF … THEN <command>`, which this PILOT does not implement, and the final report printed `Score:` and `Percentage:` with no figures after them | The streak update is `C: MAXSTREAK = MAX(MAXSTREAK, STREAK)`, and the summary prints its values |
+| `Examples/pilot/number_game.pilot` | Alternatives were written as `M: 5` then `M: five`; the second replaces the first, so no guess was ever right and every game ended in a loss | One `M: 5, five` line |
+| `Examples/pilot/vocabulary_trainer.pilot`, `Examples/pilot/science_quiz.pilot` | The same two-`M:` spelling, so only the last synonym of each answer scored | One `M:` line per answer, comma-separated |
+| `Examples/pilot/studio_pathfinder.pilot` | `TY:J:*hint1` printed the words `J:*hint1` instead of jumping; the score was incremented before the miss test, so every answer scored 10; the summary said `30 out of 3` and `1000 percent` | `JY:` for the jump, the increments after the miss test, and `MAXSCORE = TOTAL * 10` for the summary |
+| `Examples/pilot/brain_trainer.pilot` | The same `TY: J: *label` mistake, and one shared `*correct` handler that jumped to the results page, so the quiz ended at the first right answer | `JY:` for jumps, `JN:` plus the two scoring lines inside each question, and `B: SCORE > 12 = *genius` unchanged (it reads the label after its first `=`, which the reference states) |
 
-Both are recorded here rather than fixed in a documentation change, because rewriting a
-shipped program's logic is a product change with its own test. The other three errors a run
-of the PILOT examples reports are `typing_tutor.pilot` printing its own messages with the
-error prefix as plain text, which is misleading rather than broken.
+`number_game` is the one to remember. The gate was not wrong about what it checked; it was
+checking half a dialogue language, and a dialogue language's second half is behind its
+answers. `smoke` now runs each PILOT lesson a second time with `time_warp_check --input
+FILE`, answering each `A:` with the first real alternative of the `M:` that follows it
+(`HINT` and `QUIT` are skipped, because they are the other path), so both branches are the
+gate's. A lesson that reports an error on its right-answer path fails, and putting the old
+`IF … THEN` line or the two-`M:` spelling back fails it.
 
-The wider point is worth keeping: the example gate checks that a program runs and draws what
-it should, and it does not check that the console is free of error lines. A program that
-prints an error and exits successfully is the same class of silent failure the smoke gate was
-built for, one level further in.
+`typing_tutor.pilot` no longer prints its own messages with the error prefix as plain text,
+so the "misleading rather than broken" row it used to have is gone too.
+
+The wider point is worth keeping: the example gate checks that a program runs, draws what it
+should, and prints no error line on either answer path -- and the last of those arrived only
+because a defect sat behind an answer nobody had given.
 
 ### Engine behaviour the reference documented that was wrong
 

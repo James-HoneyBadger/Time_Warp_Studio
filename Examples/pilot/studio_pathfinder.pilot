@@ -16,13 +16,12 @@ T:What is 3 plus 4?
 T:Enter a number, or type HINT.
 A:
 M:HINT
-TY:J:*hint1
-M:7
-M:seven
+JY: *hint1
+M: 7, seven
 TY:Correct. Expression evaluation unlocked.
+JN:*miss1
 C:SCORE = SCORE + 10
 C:STREAK = STREAK + 1
-JN:*miss1
 J:*question2
 
 *hint1
@@ -41,13 +40,12 @@ T:STAGE 2 | DATA
 T:How many bits are in one byte?
 A:
 M:HINT
-TY:J:*hint2
-M:8
-M:eight
+JY: *hint2
+M: 8, eight
 TY:Correct. Binary data basics unlocked.
+JN:*miss2
 C:SCORE = SCORE + 10
 C:STREAK = STREAK + 1
-JN:*miss2
 J:*question3
 
 *hint2
@@ -66,13 +64,12 @@ T:STAGE 3 | TURTLE GRAPHICS
 T:Which command moves the Logo turtle forward?
 A:
 M:HINT
-TY:J:*hint3
-M:FORWARD
-M:forward
+JY: *hint3
+M: FORWARD, forward
 TY:Correct. You are ready to draw a path.
+JN:*miss3
 C:SCORE = SCORE + 10
 C:STREAK = STREAK + 1
-JN:*miss3
 J:*summary
 
 *hint3
@@ -88,8 +85,9 @@ J:*summary
 T:
 T:==================================================
 T:DIAGNOSTIC SUMMARY
-C:PERCENT = SCORE * 100 / TOTAL
-T:Score: $SCORE out of $TOTAL
+C:MAXSCORE = TOTAL * 10
+C:PERCENT = SCORE * 100 / MAXSCORE
+T:Score: $SCORE out of $MAXSCORE
 T:Progress: $PERCENT percent
 T:Current correct-answer streak: $STREAK
 T:Suggested next step: open the lesson dock and practice.

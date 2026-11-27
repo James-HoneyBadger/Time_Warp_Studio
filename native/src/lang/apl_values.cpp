@@ -29,17 +29,24 @@ bool is_array(const Value& value) { return value.kind == Value::Kind::Array; }
 
 bool is_number(const Value& value) { return value.kind == Value::Kind::Number; }
 
+// Case folding and space classification are ASCII-only for the same reason the
+// tokenizer's are: a lead byte such as 0xE9 is not a letter to this engine, and in
+// a UTF-8 locale `std::toupper` maps it to 0xC9, while `std::isspace` calls 0xA0 --
+// the last byte of `≠` -- a space. Folding a name must never rewrite a byte of a
+// glyph or a string.
 std::string upper(std::string_view text) {
     std::string result{text};
     for (char& character : result) {
-        character =
-            static_cast<char>(std::toupper(static_cast<unsigned char>(character)));
+        if (character >= 'a' && character <= 'z') {
+            character = static_cast<char>(character - 0x20);
+        }
     }
     return result;
 }
 
 bool is_space(char character) {
-    return std::isspace(static_cast<unsigned char>(character)) != 0;
+    return character == ' ' || character == '\t' || character == '\n' ||
+           character == '\r' || character == '\f' || character == '\v';
 }
 
 std::string trim(std::string_view text) {
@@ -168,6 +175,14 @@ Value from_flat(const std::vector<double>& shape, const std::vector<Value>& flat
         }
         return flat.front();
     }
+    // The product is taken in `double` before any dimension is cast: a shape past
+    // the range of `size_t` is undefined to convert, and a product that wrapped in
+    // `size_t` would look like a small array and be built.
+    double wanted = 1.0;
+    for (const double size : shape) {
+        wanted *= size;
+    }
+    require_array_room(wanted, "RHO");
     const std::size_t length = static_cast<std::size_t>(shape.front());
     if (length == 0) {
         return Value::array({});

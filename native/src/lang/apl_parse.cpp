@@ -32,18 +32,23 @@ const std::vector<std::string>& glyphs() {
     return table;
 }
 
+// ASCII classification, deliberately rather than `std::isalpha` and friends: the
+// tokenizer runs over UTF-8 bytes, and in a UTF-8 locale the C library classifies
+// a lead byte such as 0xE2 as alphabetic. `⍳` would then be read as a two-byte
+// name whose second byte is not a name character, and the program would report
+// `cannot read '…'` for a glyph it supports. The classification must not depend on
+// the locale the process happens to run under.
 bool is_digit(char character) {
-    return std::isdigit(static_cast<unsigned char>(character)) != 0;
+    return character >= '0' && character <= '9';
 }
 
 bool is_name_start(char character) {
-    return std::isalpha(static_cast<unsigned char>(character)) != 0 ||
-           character == '_';
+    return (character >= 'a' && character <= 'z') ||
+           (character >= 'A' && character <= 'Z') || character == '_';
 }
 
 bool is_name_char(char character) {
-    return std::isalnum(static_cast<unsigned char>(character)) != 0 ||
-           character == '_';
+    return is_name_start(character) || is_digit(character);
 }
 
 std::vector<std::string> tokenize(std::string_view text) {

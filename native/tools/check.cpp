@@ -39,6 +39,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QString>
+#include <QStringList>
 
 #include "timewarp/graphics/recording_host.hpp"
 #include "timewarp/lang/chip8.hpp"
@@ -57,17 +58,25 @@ struct Options {
     bool json = false;
     bool quiet = false;
     std::string path;
+    /// Lines handed to a program that asks for input, one per prompt. Absent
+    /// means "answer nothing", which is what the gates relied on until a lesson's
+    /// right-answer branch had never been run: an empty answer walks the wrong
+    /// path, so the only lines that were ever exercised were the ones for 'wrong'.
+    std::string answers_path;
 };
 
 int usage() {
     std::fprintf(stderr,
-                 "usage: time_warp_check --language <key> [--json] [--quiet] <file>\n"
-                 "       time_warp_check --language <key> [--json] -   (stdin)\n"
+                 "usage: time_warp_check --language <key> [--json] [--quiet] [--input FILE] <file>\n"
+                 "       time_warp_check --language <key> [--json] [--input FILE] -   (stdin)\n"
                  "\n"
                  "  --language  basic, apl, logo, pilot, focal, scheme,\n"
                  "              comal, rexx, smalltalk, forth, chip8\n"
                  "  --json      line-delimited JSON, in the shape the harnesses read\n"
-                 "  --quiet     print nothing when the program ran cleanly\n");
+                 "  --quiet     print nothing when the program ran cleanly\n"
+                 "  --input     answer the program's prompts from FILE, one line each;\n"
+                 "              once the file is spent every prompt is answered with\n"
+                 "              the empty line\n");
     return 2;
 }
 
@@ -143,6 +152,31 @@ bool readSource(const std::string& path, std::string* source) {
     return true;
 }
 
+/// One answer per line, in the order the program will ask for them. A trailing
+/// newline does not invent an empty final answer, so a file of one line answers
+/// one prompt.
+bool readAnswers(const std::string& path, std::vector<std::string>* answers) {
+    QFile file{QString::fromStdString(path)};
+    if (!file.open(QIODevice::ReadOnly)) {
+        std::fprintf(stderr, "time_warp_check: cannot read %s\n", path.c_str());
+        return false;
+    }
+    const QByteArray bytes = file.readAll();
+    const QStringList lines =
+        QString::fromUtf8(bytes).split(QLatin1Char('\n'), Qt::KeepEmptyParts);
+    for (int index = 0; index < lines.size(); ++index) {
+        const bool last = index + 1 == lines.size();
+        const QString& line = lines.at(index);
+        if (last && line.isEmpty()) {
+            break;
+        }
+        answers->push_back(line.endsWith(QLatin1Char('\r'))
+                               ? line.left(line.size() - 1).toStdString()
+                               : line.toStdString());
+    }
+    return true;
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -173,6 +207,13 @@ int main(int argc, char** argv) {
                 options.chip8 = false;
                 options.language = *language;
             }
+        } else if (argument == "--input") {
+            if (index + 1 >= argc) {
+                return usage();
+            }
+            options.answers_path = std::string{argv[++index]};
+        } else if (argument.rfind("--input=", 0) == 0) {
+            options.answers_path = std::string{argument.substr(8)};
         } else if (argument.rfind("--", 0) == 0) {
             return usage();
         } else if (options.path.empty()) {
@@ -187,6 +228,12 @@ int main(int argc, char** argv) {
 
     std::string source;
     if (!readSource(options.path, &source)) {
+        return 2;
+    }
+
+    std::vector<std::string> answers;
+    if (!options.answers_path.empty() &&
+        !readAnswers(options.answers_path, &answers)) {
         return 2;
     }
 
@@ -215,9 +262,14 @@ int main(int argc, char** argv) {
     // program from the same text.
     constexpr int kMaxInputRounds = 500;
     int rounds = 0;
-    interpreter.set_input_callback([&interpreter, &rounds](const std::string&) {
+    std::size_t answer_index = 0;
+    interpreter.set_input_callback([&interpreter, &rounds, &answers,
+                                    &answer_index](const std::string&) {
         if (++rounds >= kMaxInputRounds) {
             interpreter.request_stop();
+        }
+        if (answer_index < answers.size()) {
+            return answers[answer_index++];
         }
         return std::string{};
     });

@@ -77,6 +77,14 @@ the printed lines and records each one carrying the marker: a run that printed `
 run that worked, whatever its exit status says. Programs must therefore not print the marker
 as decoration -- it is the engine's, not a program's.
 
+A PILOT lesson has two halves, and the empty answer walks only one of them: a run with no
+keyboard takes every `TN:` path, so the `TY:`/`Y:` lines beside it are never executed. That
+is how `math_drill.pilot` shipped with twenty units the engine rejects -- the gate reached
+the wrong-answer branch, and the defect was on the right-answer one. `smoke` therefore runs
+each PILOT lesson a second time with `time_warp_check --input FILE`, answering each `A:` with
+the first alternative of the `M:` that follows it, and a lesson that reports an error on that
+path fails. The answer file is derived from the lesson, not shipped beside it.
+
 The command matrix is the other half. Every row in `native/share/command_rows.json` is
 executed through `time_warp_check` and must produce output, drawing or a reported error, and
 the harness reports any command the executors dispatch on that no row or waiver mentions.

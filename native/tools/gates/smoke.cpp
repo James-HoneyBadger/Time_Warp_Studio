@@ -21,6 +21,7 @@
 #include <QFileInfo>
 #include <QMap>
 #include <QSet>
+#include <QTemporaryDir>
 
 #include <cstdio>
 
@@ -124,6 +125,58 @@ std::optional<QString> readProgram(const QString& path) {
     return QString::fromUtf8(file.readAll());
 }
 
+/// The answers that take a PILOT lesson's *matching* branch: for each `A:` unit,
+/// the first alternative of the `M:` units that follow it, and `x` where there is
+/// none.
+///
+/// A run with no keyboard answers every prompt with the empty line, so every `TN:`
+/// path is taken and the `TY:`/`Y:` lines beside them are never executed. That is
+/// how `math_drill.pilot` shipped with twenty `IF … THEN` units the engine rejects,
+/// and how `number_game.pilot` shipped unable to accept a correct guess: the gate
+/// reached only the wrong-answer branch. Running each lesson a second time with the
+/// answer that matches makes those lines part of the gate.
+///
+/// A lesson often offers `HINT` before the answer, and answering `HINT` walks the
+/// coaching path instead of the scored one, so the control words are skipped and
+/// the first real alternative is used.
+QString pilotAnswers(const QString& source) {
+    static const QSet<QString> control{QStringLiteral("HINT"), QStringLiteral("HELP"),
+                                       QStringLiteral("QUIT"), QStringLiteral("?")};
+    const QStringList lines = source.split(QLatin1Char('\n'));
+    QStringList answers;
+    for (qsizetype index = 0; index < lines.size(); ++index) {
+        const QString unit = lines.at(index).trimmed();
+        const QString upper = unit.toUpper();
+        if (!upper.startsWith(QLatin1String("A:")) &&
+            !upper.startsWith(QLatin1String("ACCEPT:"))) {
+            continue;
+        }
+        QString answer = QStringLiteral("x");
+        for (qsizetype next = index + 1; next < lines.size(); ++next) {
+            const QString candidate = lines.at(next).trimmed();
+            const QString spelled = candidate.toUpper();
+            if (spelled.startsWith(QLatin1String("A:")) ||
+                spelled.startsWith(QLatin1String("ACCEPT:"))) {
+                break;
+            }
+            if (!spelled.startsWith(QLatin1String("M:")) &&
+                !spelled.startsWith(QLatin1String("MATCH:"))) {
+                continue;
+            }
+            const QString first = candidate.mid(candidate.indexOf(QLatin1Char(':')) + 1)
+                                      .split(QLatin1Char(','), Qt::SkipEmptyParts)
+                                      .value(0)
+                                      .trimmed();
+            if (!first.isEmpty() && !control.contains(first.toUpper())) {
+                answer = first;
+                break;
+            }
+        }
+        answers.append(answer);
+    }
+    return answers.isEmpty() ? QString{} : answers.join(QLatin1Char('\n')) + QLatin1Char('\n');
+}
+
 }  // namespace
 
 int runSmoke(const QStringList& arguments) {
@@ -155,6 +208,9 @@ int runSmoke(const QStringList& arguments) {
     }
 
     const QString root = repositoryRoot();
+    // One scratch directory for the right-answer pass, so a run of ninety-four
+    // programs leaves nothing behind on the checkout.
+    QTemporaryDir answers_directory;
     struct Counts {
         int passed = 0;
         int failed = 0;
@@ -230,6 +286,45 @@ int runSmoke(const QStringList& arguments) {
                                 QStringLiteral(": expected no drawing, got %1 strokes")
                                     .arg(outcome.drawings));
                 continue;
+            }
+
+            // PILOT is the dialogue language: a lesson's other half is behind its
+            // answers. See `pilotAnswers()`.
+            if (key == QLatin1String("pilot")) {
+                const QString answers = pilotAnswers(*source);
+                if (!answers.isEmpty()) {
+                    const QString answers_path =
+                        answers_directory.filePath(QLatin1String("answers.txt"));
+                    QFile answers_file{answers_path};
+                    if (!answers_file.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
+                        ++counts[key].failed;
+                        failures.append(identifier +
+                                        QStringLiteral(": cannot write its answers file"));
+                        continue;
+                    }
+                    answers_file.write(answers.toUtf8());
+                    answers_file.close();
+                    const Outcome matched =
+                        runProgram(*check, key, *source, timeout_seconds * 1000,
+                                   answers_path);
+                    if (!matched.finished || !matched.fatal.isEmpty()) {
+                        ++counts[key].failed;
+                        failures.append(identifier +
+                                        QStringLiteral(": answered correctly, ") +
+                                        (matched.fatal.isEmpty()
+                                             ? matched.errors.join(QStringLiteral("; "))
+                                             : matched.fatal));
+                        continue;
+                    }
+                    if (!matched.errors.isEmpty()) {
+                        ++counts[key].failed;
+                        failures.append(
+                            identifier +
+                            QStringLiteral(": reported an error on its right-answer path: ") +
+                            matched.errors.first().trimmed());
+                        continue;
+                    }
+                }
             }
 
             ++counts[key].passed;

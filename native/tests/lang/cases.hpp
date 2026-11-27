@@ -116,6 +116,8 @@ void test_turtle_pose_matches_the_reference_in_three_dimensions();
 void test_logo_run_can_be_walked_back();
 void test_mersenne_random_matches_the_recorded_sequence();
 void test_apl_iota_and_reshape();
+void test_apl_array_size_is_bounded();
+void test_apl_glyphs_do_not_depend_on_the_locale();
 void test_apl_scalar_functions_are_pervasive();
 void test_apl_reduce_and_scan();
 void test_apl_assignment_is_silent();

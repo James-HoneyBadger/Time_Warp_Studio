@@ -31,6 +31,30 @@ public:
     using std::runtime_error::runtime_error;
 };
 
+/// The most values one array may hold.
+///
+/// The run's budget counts statements and seconds, and it cannot look inside one:
+/// `⍳` and `⍴` build a whole value before the next statement is counted, so a
+/// single line could ask for more memory than the machine has while the budget
+/// said all was well. Two million is the statement budget's own number, and about
+/// a hundred megabytes of `Value` -- far more than an array a lesson needs, and
+/// small enough that asking for more is refused with a sentence rather than left
+/// to the allocator.
+inline constexpr std::size_t kMaxElements = 2'000'000;
+
+/// Refuses an array that would be larger than `kMaxElements`, naming the word that
+/// asked for it. The requested size is not repeated: a shape is a product, and the
+/// product of hostile dimensions need not fit any integer worth printing.
+inline void require_array_room(double wanted, const char* word) {
+    if (!(wanted >= 0.0)) {
+        throw AplError(std::string{word} + " needs a non-negative size");
+    }
+    if (wanted > static_cast<double>(kMaxElements)) {
+        throw AplError(std::string{word} + ": the array would hold more than " +
+                       std::to_string(kMaxElements) + " values");
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Values
 // ---------------------------------------------------------------------------

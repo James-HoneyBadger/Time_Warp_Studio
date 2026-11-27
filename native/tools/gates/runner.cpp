@@ -30,13 +30,18 @@ constexpr const char* kDrawnKinds[] = {"line", "poly", "rect", "point", "ellipse
 }  // namespace
 
 Outcome runProgram(const QString& check, const QString& language, const QString& source,
-                   int timeout_ms) {
+                   int timeout_ms, const QString& answers) {
     Outcome outcome;
+
+    QStringList arguments{QStringLiteral("--language"), language, QStringLiteral("--json")};
+    if (!answers.isEmpty()) {
+        arguments << QStringLiteral("--input") << answers;
+    }
+    arguments << QStringLiteral("-");
 
     QProcess process;
     process.setProcessChannelMode(QProcess::SeparateChannels);
-    process.start(check, {QStringLiteral("--language"), language, QStringLiteral("--json"),
-                          QStringLiteral("-")});
+    process.start(check, arguments);
     if (!process.waitForStarted(10000)) {
         outcome.fatal = QStringLiteral("time_warp_check would not start: %1")
                             .arg(process.errorString());

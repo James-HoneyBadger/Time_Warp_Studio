@@ -121,6 +121,8 @@ int main() {
     test_logo_run_can_be_walked_back();
     test_mersenne_random_matches_the_recorded_sequence();
     test_apl_iota_and_reshape();
+    test_apl_array_size_is_bounded();
+    test_apl_glyphs_do_not_depend_on_the_locale();
     test_apl_scalar_functions_are_pervasive();
     test_apl_reduce_and_scan();
     test_apl_assignment_is_silent();
