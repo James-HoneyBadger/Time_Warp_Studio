@@ -29,8 +29,8 @@ a reader of the merged history scrolls to.
 | Debug tree | `make test-debug` | <!-- 28/28, or "not run: no C++ changed" --> |
 | Sanitizers | `make asan` | <!-- clean, or "not run: no C++ changed" --> |
 | Example corpus | `make smoke` | <!-- all 94, stroke counts unmoved --> |
-| Command coverage | `make command-matrix` | <!-- 534 rows, 0 failed, 0 gaps --> |
-| REPL coverage | `make repl-matrix` | <!-- 534 rows, 0 failed --> |
+| Command coverage | `make command-matrix` | <!-- 535 rows, 0 failed, 0 gaps --> |
+| REPL coverage | `make repl-matrix` | <!-- 535 rows, 0 failed --> |
 | Parity | `make golden-check` | <!-- 0 differences, or which corpus entries you changed and why --> |
 | Lesson curriculum | `./native/build/time_warp_teach validate` | <!-- clean, or "not run: no lesson changed" --> |
 | Documentation lint | `make lint-md` | <!-- 0 issues --> |

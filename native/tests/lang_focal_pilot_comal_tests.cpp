@@ -311,6 +311,50 @@ void test_pilot_substring_and_wildcards_match() {
     TW_CHECK(contains(wildcard.output, "HIT"));
 }
 
+// A lesson writes its alternatives one per line as often as comma-separated within
+// one, and the two mean the same thing. Reading only the last unit made every
+// lesson spelled the two-line way unwinnable: `number_game` could not be guessed
+// correctly, because `M: 5` then `M: five` kept only `five`.
+void test_pilot_consecutive_m_units_are_one_alternative_set() {
+    const char* const lesson = "T: Q\nA:\nM: 5\nM: five\nTY: MATCHED\nTN: NOT";
+
+    const PilotRun first = run_pilot(lesson, {"5"});
+    TW_CHECK(contains(first.output, "MATCHED"));
+    const PilotRun second = run_pilot(lesson, {"five"});
+    TW_CHECK(contains(second.output, "MATCHED"));
+    const PilotRun wrong = run_pilot(lesson, {"seven"});
+    TW_CHECK(contains(wrong.output, "NOT"));
+    TW_CHECK(!contains(wrong.output, "MATCHED"));
+
+    // The wildcard in the first unit still matches when a later unit does not,
+    // which is the reading that differs from "the last M: decides".
+    const PilotRun wildcard_first = run_pilot(
+        "T: Q\nA:\nM: *\nM: PARIS\nTY: MATCHED\nTN: NOT", {"ROME"});
+    TW_CHECK(contains(wildcard_first.output, "MATCHED"));
+
+    // A comma-separated line and a run of lines are the same set, so the group is
+    // not read twice: `TY:` follows the run, not each unit of it.
+    const PilotRun comma = run_pilot("T: Q\nA:\nM: 5, five\nTY: MATCHED\nTN: NOT", {"five"});
+    TW_CHECK(contains(comma.output, "MATCHED"));
+
+    // The match variables belong to the alternative that matched, wherever in the
+    // run it was written.
+    const PilotRun vars = run_pilot(
+        "T: Q\nA:\nM: 5\nM: PARIS\nTY: [$MATCH]\nTN: NOT", {"I said PARIS"});
+    TW_CHECK(contains(vars.output, "[PARIS]"));
+
+    // A comma list and a run of lines are the same set, so they combine.
+    const PilotRun mixed = run_pilot("T: Q\nA:\nM: 5, five\nM: V\nTY: MATCHED\nTN: NOT", {"V"});
+    TW_CHECK(contains(mixed.output, "MATCHED"));
+
+    // Anything that is not a match unit ends the set, so two `M:` units with a
+    // `TY:` between them are two tests and not one alternative list.
+    const PilotRun separate = run_pilot(
+        "T: Q\nA:\nM: *\nTY: FIRST\nM: PARIS\nTN: SECOND");
+    TW_CHECK(contains(separate.output, "FIRST"));
+    TW_CHECK(contains(separate.output, "SECOND"));
+}
+
 void test_pilot_jumps_and_labels() {
     const PilotRun run = run_pilot("J: MARK\nT: NOT REACHED\nL: MARK\nT: LANDED");
     TW_CHECK(contains(run.output, "LANDED"));

@@ -47,7 +47,7 @@ it, so shipping one without correcting the documentation fails a gate.
 | Automation | JSON-RPC over stdin and stdout, and the `twc` terminal compiler |
 | Packaging | `make install`; tagged releases build `.deb`, `.rpm`, AppImage, tarball, Flatpak and a container image for Linux |
 | Browser | The same application built for WebAssembly: every language, the debugger, the REPL, the example corpus, and a project volume that survives a reload; see [WebAssembly](wasm.md) |
-| Quality gates | 28 CTest suites in four build configurations; the frozen-corpus gate over 636 programs; 534 command rows run as programs and through the REPL; 94 example programs through the smoke gate; the documentation gates |
+| Quality gates | 28 CTest suites in four build configurations; the frozen-corpus gate over 636 programs; 535 command rows run as programs and through the REPL; 94 example programs through the smoke gate; the documentation gates |
 
 ---
 
@@ -100,7 +100,7 @@ defects in the shipped set.
 | Example | What it did | What it does |
 | --- | --- | --- |
 | `Examples/pilot/math_drill.pilot` | Twenty units used `IF … THEN <command>`, which this PILOT does not implement, and the final report printed `Score:` and `Percentage:` with no figures after them | The streak update is `C: MAXSTREAK = MAX(MAXSTREAK, STREAK)`, and the summary prints its values |
-| `Examples/pilot/number_game.pilot` | Alternatives were written as `M: 5` then `M: five`; the second replaces the first, so no guess was ever right and every game ended in a loss | One `M: 5, five` line |
+| `Examples/pilot/number_game.pilot` | Alternatives were written as `M: 5` then `M: five`. The engine kept only the last unit, so `5` was never a right guess | The engine reads a run of `M:` units as one alternative set, and the two are written `M: 5, five` |
 | `Examples/pilot/vocabulary_trainer.pilot`, `Examples/pilot/science_quiz.pilot` | The same two-`M:` spelling, so only the last synonym of each answer scored | One `M:` line per answer, comma-separated |
 | `Examples/pilot/studio_pathfinder.pilot` | `TY:J:*hint1` printed the words `J:*hint1` instead of jumping; the score was incremented before the miss test, so every answer scored 10; the summary said `30 out of 3` and `1000 percent` | `JY:` for the jump, the increments after the miss test, and `MAXSCORE = TOTAL * 10` for the summary |
 | `Examples/pilot/brain_trainer.pilot` | The same `TY: J: *label` mistake, and one shared `*correct` handler that jumped to the results page, so the quiz ended at the first right answer | `JY:` for jumps, `JN:` plus the two scoring lines inside each question, and `B: SCORE > 12 = *genius` unchanged (it reads the label after its first `=`, which the reference states) |
@@ -111,7 +111,15 @@ answers. `smoke` now runs each PILOT lesson a second time with `time_warp_check 
 FILE`, answering each `A:` with the first real alternative of the `M:` that follows it
 (`HINT` and `QUIT` are skipped, because they are the other path), so both branches are the
 gate's. A lesson that reports an error on its right-answer path fails, and putting the old
-`IF … THEN` line or the two-`M:` spelling back fails it.
+`IF … THEN` line back fails it.
+
+The two-`M:` spelling was a defect in the engine as well as in the lessons that used it.
+PILOT writes one alternative per line as often as it writes them comma-separated, and a run
+of `M:` units is one set; reading only the last unit lost the others. Fixing the engine
+alone makes the original `number_game` winnable, so the examples and the engine agree on
+what a lesson means rather than the examples having to avoid a spelling. `command_rows.json`
+has a row for it (`several M: units are one alternative set`), and `lang_tests` covers the
+run of lines, the comma form, and a wildcard written in the first unit of a run.
 
 `typing_tutor.pilot` no longer prints its own messages with the error prefix as plain text,
 so the "misleading rather than broken" row it used to have is gone too.

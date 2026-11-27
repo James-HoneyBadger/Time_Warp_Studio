@@ -39,6 +39,15 @@ struct PilotState {
     // `shared_ptr`, not `unique_ptr`: `executor_state` stores the state in an
     // `std::any`, which requires the type to be copy constructible.
     std::map<std::string, std::shared_ptr<std::fstream>> files;
+
+    /// A run of match units is one alternative set, and whether one is open.
+    ///
+    /// Kept here rather than read back from the program lines because a REPL
+    /// session hands over one unit at a time and has no program: the state is what
+    /// survives between submissions, so it is what knows that the `M: five` just
+    /// typed adds to the `M: 5` before it.
+    bool match_open = false;
+    bool match_matched = false;
 };
 
 bool is_space(char character) {
@@ -842,6 +851,12 @@ std::string link_lesson(Interpreter& interpreter, const std::string& command) {
 std::string execute_unit(Interpreter& interpreter, TurtleHost& turtle, PilotState& state,
                          std::string_view source);
 
+/// Whether a program line is a match unit: `M:` or its long form `MATCH:`.
+bool is_match_unit(std::string_view text) {
+    const std::string shouted = upper(trim(text));
+    return starts_with(shouted, "M:") || starts_with(shouted, "MATCH:");
+}
+
 std::optional<std::string> long_form(Interpreter& interpreter, TurtleHost& turtle,
                                      PilotState& state, const std::string& command) {
     static const std::vector<std::pair<std::string, char>> kLongForms = {
@@ -878,6 +893,12 @@ std::optional<std::string> long_form(Interpreter& interpreter, TurtleHost& turtl
 std::string execute_unit(Interpreter& interpreter, TurtleHost& turtle, PilotState& state,
                          std::string_view source) {
     const std::string command = trim(source);
+    // A run of match units is one alternative set, and any other unit ends it --
+    // including the `TY:` that answers for the set. A blank line is not a unit and
+    // does not end one, because the run loop never hands a blank line here.
+    if (!is_match_unit(command)) {
+        state.match_open = false;
+    }
     if (command.size() < 2) {
         return {};
     }
@@ -954,13 +975,21 @@ std::string execute_unit(Interpreter& interpreter, TurtleHost& turtle, PilotStat
     }
     if (type == "M") {
         const std::string pattern = trim(rest);
-        if (pattern.empty()) {
-            interpreter.last_match_succeeded = false;
-            return {};
-        }
-        std::string input = trim(interpreter.last_input());
+        const std::string input = trim(interpreter.last_input());
         const std::string input_upper = upper(input);
-        interpreter.last_match_succeeded = false;
+
+        // A PILOT lesson writes its alternatives one per line as often as
+        // comma-separated within one, and the two mean the same thing: `M: 5` then
+        // `M: five` is "five or 5". Reading only the last unit made every lesson
+        // spelled the two-line way unwinnable -- `number_game` could not be guessed
+        // correctly -- because a later `M:` replaced the earlier one instead of
+        // adding to it. Anything that is not a match unit ends the set, so a `TY:`
+        // or a `T:` between two `M:` units keeps them separate tests.
+        if (!state.match_open) {
+            state.match_open = true;
+            state.match_matched = false;
+        }
+
         std::vector<std::string> alternatives;
         std::string current;
         for (char character : pattern) {
@@ -973,27 +1002,31 @@ std::string execute_unit(Interpreter& interpreter, TurtleHost& turtle, PilotStat
         }
         alternatives.push_back(trim(current));
         for (const std::string& alternative : alternatives) {
+            if (alternative.empty()) {
+                continue;
+            }
             const std::string alt_upper = upper(alternative);
             if (alternative.find('*') != std::string::npos ||
                 alternative.find('?') != std::string::npos) {
                 if (wildcard_match(alt_upper, input_upper)) {
-                    interpreter.last_match_succeeded = true;
+                    state.match_matched = true;
                     set_match_vars(interpreter, input, 0, input.size());
                     break;
                 }
             } else if (input_upper == alt_upper) {
-                interpreter.last_match_succeeded = true;
+                state.match_matched = true;
                 set_match_vars(interpreter, input, 0, input.size());
                 break;
             } else {
                 const std::size_t position = input_upper.find(alt_upper);
                 if (position != std::string::npos) {
-                    interpreter.last_match_succeeded = true;
+                    state.match_matched = true;
                     set_match_vars(interpreter, input, position, alternative.size());
                     break;
                 }
             }
         }
+        interpreter.last_match_succeeded = state.match_matched;
         return {};
     }
     if (type == "Y") {

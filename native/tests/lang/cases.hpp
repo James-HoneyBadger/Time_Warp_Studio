@@ -58,6 +58,7 @@ void test_focal_ask_reads_the_answer();
 void test_focal_ask_accepts_a_comma_before_the_name();
 void test_pilot_type_accepts_match();
 void test_pilot_substring_and_wildcards_match();
+void test_pilot_consecutive_m_units_are_one_alternative_set();
 void test_pilot_jumps_and_labels();
 void test_pilot_subroutines_return_at_e();
 void test_pilot_compute_and_branch();

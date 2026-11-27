@@ -575,7 +575,7 @@ T: Hello $NAME
 
 | Form | Effect | Example |
 | --- | --- | --- |
-| `M:` | Compares the last answer with comma-separated alternatives, ignoring case. `*` and `?` are wildcards, and plain text matches anywhere in the answer. | `M: PARIS` |
+| `M:` | Compares the last answer with its alternatives, written comma-separated or as a run of `M:` units, ignoring case. `*` and `?` are wildcards, and plain text matches anywhere in the answer. | `M: PARIS` |
 | `$LEFT`, `$MATCH`, `$RIGHT` | Set by a match: the answer before it, the part that matched, and the rest. | `T: [$MATCH]` |
 | `TY:`, `TN:` | Writes the text when the last match succeeded, or when it failed. | `TY: Correct` |
 | `JY:`, `JN:` | Jumps when the last match succeeded, or when it failed. | `JY: *SCORED` |
@@ -614,9 +614,9 @@ same test without the character — `B: X > 2 = *HIT` — or make it a differenc
   prompt is `? ` unless the unit carries text of its own.
 - `M:` matches loosely. Case is ignored, commas separate alternatives, `PAR*S` is a
   pattern, and `RI` matches `PARIS`, because plain text only has to appear in the
-  answer. Alternatives go on **one** `M:` line: two `M:` lines in a row do not add an
-  alternative, because the second replaces the first as the match the `TY:`/`JY:` that
-  follows it refers to. Write `M: 5, five`, not `M: 5` and then `M: five`.
+  answer. Alternatives may also be written as a run of `M:` units, which is one set:
+  `M: 5` then `M: five` matches either, and the `TY:`/`TN:` after the run answers for
+  the whole of it. `M: 5, five` is the same set on one line.
 - `F:` checks the mode, not the number of words. `F: OPEN notes.txt X` reports
   `F: OPEN requires mode R|W|A, got: X`, while `F: OPEN notes.txt` reads.
 - `LINK` chains instead of calling. The second lesson starts at its first unit with

@@ -63,6 +63,7 @@ int main() {
     test_focal_ask_accepts_a_comma_before_the_name();
     test_pilot_type_accepts_match();
     test_pilot_substring_and_wildcards_match();
+    test_pilot_consecutive_m_units_are_one_alternative_set();
     test_pilot_jumps_and_labels();
     test_pilot_subroutines_return_at_e();
     test_pilot_compute_and_branch();

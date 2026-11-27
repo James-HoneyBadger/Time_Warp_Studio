@@ -1729,6 +1729,15 @@
   },
   {
    "language": "PILOT",
+   "command": "several M: units are one alternative set",
+   "source": "T: Q\nA:\nM: *\nM: PARIS\nTY: MATCHED\nTN: NOT",
+   "expect": "prints:MATCHED",
+   "also": [
+    "M"
+   ]
+  },
+  {
+   "language": "PILOT",
    "command": "Y: jumps when the match succeeded",
    "source": "T: Q\nA:\nM:*\nY: HIT\nT: MISSED\nE:\n*HIT\nT: HIT",
    "expect": "prints:HIT",
