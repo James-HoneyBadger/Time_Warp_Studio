@@ -85,7 +85,10 @@ void test_theme_plus_is_a_space() {
     const DeepLink plus = parseDeepLink(QStringLiteral("?theme=amber+monochrome"));
     const DeepLink percent =
         parseDeepLink(QStringLiteral("?theme=Amber%20Monochrome"));
-    TW_CHECK_EQ(plus.theme, QStringLiteral("Amber Monochrome"));
+    // The parser decodes; it does not canonicalise. `theme=amber+monochrome`
+    // names the theme in lower case, and the name that reaches `themes::byName`
+    // is lower case too -- matching the table's spelling is that function's job.
+    TW_CHECK_EQ(plus.theme, QStringLiteral("amber monochrome"));
     TW_CHECK_EQ(percent.theme, QStringLiteral("Amber Monochrome"));
     TW_CHECK(!plus.isEmpty());
 }
