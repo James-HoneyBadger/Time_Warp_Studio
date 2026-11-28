@@ -150,7 +150,7 @@ void MainWindow::buildToolBar() {
     language_combo_ = new QComboBox;
     language_combo_->setObjectName(QStringLiteral("languageSelector"));
     language_combo_->setToolTip(tr("Programming language for the current tab"));
-    language_combo_->setMinimumWidth(104);
+    language_combo_->setMinimumWidth(96);
     for (const Language language : allLanguages()) {
         // The settings key is the item's data, not its text: persisted state and
         // the runner protocol both carry "logo", and "Logo" would have to be
@@ -442,6 +442,24 @@ void MainWindow::buildDocks() {
     // nobody can find, and this one explains itself with an empty state.
     project_dock_->setVisible(true);
     addDockWidget(Qt::LeftDockWidgetArea, project_dock_);
+
+    // The function-key strip is a window-wide control, like the menu and the
+    // status bar, so it lives in a bottom dock rather than inside the editor
+    // column. At the 900-pixel minimum the editor column cannot show ten
+    // labelled keys, and a caption cut to "ut" is worse than no bar at all.
+    buildFunctionKeyBar();
+    function_key_dock_ = new QDockWidget{this};
+    function_key_dock_->setObjectName(QStringLiteral("functionKeyDock"));
+    function_key_dock_->setFeatures(QDockWidget::NoDockWidgetFeatures);
+    function_key_dock_->setAllowedAreas(Qt::BottomDockWidgetArea);
+    // No title bar: this is a strip, not a panel to move or close.
+    function_key_dock_->setTitleBarWidget(new QWidget{function_key_dock_});
+    function_key_dock_->setWidget(function_key_bar_);
+    // The bottom corners belong to the bottom area, so the strip runs beneath
+    // the project dock as well as the editor and the canvas.
+    setCorner(Qt::BottomLeftCorner, Qt::BottomDockWidgetArea);
+    setCorner(Qt::BottomRightCorner, Qt::BottomDockWidgetArea);
+    addDockWidget(Qt::BottomDockWidgetArea, function_key_dock_);
 
     outline_panel_ = new OutlinePanel{this};
     // A click in the outline is a jump, through the same method Go to Line uses,

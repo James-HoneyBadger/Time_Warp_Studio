@@ -690,7 +690,7 @@ private:
     void buildEditorColumn(QSplitter* parent);
     void buildRightColumn(QSplitter* parent);
     void buildOutputColumn();
-    void buildFunctionKeyRow(QVBoxLayout* column);
+    void buildFunctionKeyBar();
     void buildMenuBar();
     /// Files the 30 function-key actions into the window as shortcuts, taking the
     /// table from `FunctionKeyBar::bindingsFor` so a key and its button cannot
@@ -946,6 +946,7 @@ private:
     QTimer* outline_timer_ = nullptr;
     /// The Projects dock and its view.
     QDockWidget* project_dock_ = nullptr;
+    QDockWidget* function_key_dock_ = nullptr;
     ProjectPanel* project_panel_ = nullptr;
     /// The open project. Invalid when none is; the panel shows the empty state.
     timewarp::project::Project project_;

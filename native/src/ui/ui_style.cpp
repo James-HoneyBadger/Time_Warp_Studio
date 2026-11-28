@@ -192,21 +192,21 @@ QString toolbars(const Tokens& t) {
 QToolBar {
     background-color: %%chrome%%;
     border: none;
-    spacing: 2px;
-    padding: 4px 6px;
+    spacing: 1px;
+    padding: 4px 4px;
 }
 QToolBar#mainToolBar { border-bottom: 1px solid %%border%%; }
 QWidget#toolBarSpacer { background: transparent; }
 QToolBar::separator {
     width: 1px;
     background-color: %%border%%;
-    margin: 8px 5px;
+    margin: 8px 3px;
 }
 QToolBar QToolButton {
     background: transparent;
     border: 1px solid transparent;
     border-radius: %%radius%%;
-    padding: 4px 6px;
+    padding: 4px 4px;
     color: %%text%%;
     margin: 0px;
 }
@@ -234,7 +234,7 @@ QToolButton#runButton {
     color: %%accent%%;
     border: 1px solid %%accent%%;
     border-radius: %%radius%%;
-    padding: 5px 10px 5px 12px;
+    padding: 4px 8px 4px 10px;
     font-weight: 600;
 }
 QToolButton#runButton:hover { background-color: %%washStrong%%; }

@@ -17,6 +17,7 @@
 #include <QCloseEvent>
 #include <QComboBox>
 #include <QDateTime>
+#include <QDockWidget>
 #include <QDesktopServices>
 #include <QDir>
 #include <QFile>
@@ -129,6 +130,12 @@ void MainWindow::restoreLayout() {
     if (const QVariant state = settings.value(kSettingWindowState);
         state.isValid()) {
         restoreState(state.toByteArray());
+    }
+    // The strip is not one of the docks a saved state can have hidden: it is a
+    // fixed part of the window, and a state written before it existed must not
+    // leave a session without it.
+    if (function_key_dock_ != nullptr) {
+        function_key_dock_->setVisible(true);
     }
 
     QSplitter* const splitters[] = {main_splitter_, editor_column_splitter_,

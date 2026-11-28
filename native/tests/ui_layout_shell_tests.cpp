@@ -4,6 +4,8 @@
 
 #include "ui_layout/support.hpp"
 
+#include <QDockWidget>
+
 #include "timewarp/ui/app.hpp"
 
 namespace tw::ui_layout {
@@ -141,12 +143,21 @@ void test_central_column_nesting() {
     }
     // The 5px gutter the Python sets, matching the splitters' own margins.
     TW_CHECK_EQ(column->contentsMargins(), QMargins(5, 5, 5, 5));
-    TW_CHECK_EQ(column->count(), 2);
+    // The splitter is the whole central column now.
+    TW_CHECK_EQ(column->count(), 1);
     TW_CHECK_EQ(column->itemAt(0)->widget(), window.mainSplitter());
-    TW_CHECK_EQ(column->itemAt(1)->widget(), window.functionKeyBar());
-    // The splitter takes the slack; the key bar keeps its fixed height.
     TW_CHECK_EQ(column->stretch(0), 1);
-    TW_CHECK_EQ(column->stretch(1), 0);
+
+    // The function-key strip is a window-wide bottom dock rather than a row of
+    // the editor column: at the 900-pixel minimum the column is too narrow for
+    // ten labelled keys, and the strip must run beneath the project dock too.
+    auto* keys = window.findChild<QDockWidget*>(QStringLiteral("functionKeyDock"));
+    TW_CHECK(keys != nullptr);
+    if (keys != nullptr) {
+        TW_CHECK_EQ(keys->widget(), window.functionKeyBar());
+        TW_CHECK_EQ(keys->allowedAreas(), Qt::BottomDockWidgetArea);
+        TW_CHECK(keys->isVisibleTo(&window));
+    }
 }
 
 

@@ -376,8 +376,6 @@ void MainWindow::buildCentralColumn() {
 
     column->addWidget(main_splitter_, 1);
 
-    buildFunctionKeyRow(column);
-
     // Created last, parented to the central widget, sized by the overlay itself.
     crt_overlay_ = new CrtOverlay{central};
     // Loaded here rather than in `buildUi`: the overlay exists now, and a stale
@@ -775,7 +773,7 @@ void MainWindow::buildOutputColumn() {
     });
 }
 
-void MainWindow::buildFunctionKeyRow(QVBoxLayout* column) {
+void MainWindow::buildFunctionKeyBar() {
     function_key_bar_ = new FunctionKeyBar{this};
     // The bar's buttons land in the same dispatcher as the shortcuts built from
     // its table (`buildFunctionKeyShortcuts`) and the command palette. Before
@@ -792,9 +790,6 @@ void MainWindow::buildFunctionKeyRow(QVBoxLayout* column) {
             &MainWindow::functionKeyTriggered);
     connect(function_key_bar_, &FunctionKeyBar::deckSelected, this,
             &MainWindow::workspaceDeckSelected);
-
-    // No stretch, so it keeps its fixed 30px and never absorbs leftover height.
-    column->addWidget(function_key_bar_);
 }
 
 }  // namespace timewarp::ui
