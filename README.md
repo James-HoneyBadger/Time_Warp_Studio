@@ -119,8 +119,6 @@ For a comparison of all three systems and their shared implementation, see
 | Teach programming or computing history | Use the curriculum, examples, notebooks and debugger. |
 | Embed or automate a language engine | Explore the C++ libraries, compiler and JSON-RPC API. |
 
-
-
 ## Quick start (no compile)
 
 Each [release](https://github.com/James-HoneyBadger/Time_Warp_Universe/releases/latest)
@@ -362,4 +360,3 @@ forth
 Releases carry `.deb`, `.rpm`, tarball and AppImage packages for Linux in x86_64 and
 arm64, plus a `.flatpak` bundle. Building from source is how to work on the application
 itself; [getting started](docs/user/getting-started.md) gives the procedure.
-
