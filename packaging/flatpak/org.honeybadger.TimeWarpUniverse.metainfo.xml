@@ -66,6 +66,15 @@
   </keywords>
 
   <releases>
+    <release version="31.0.1" date="2026-11-28">
+      <description>
+        <p>The first-run window fits every control at its 900-pixel minimum and opens
+        on the warm light palette. The function-key strip spans the window instead of
+        being clipped in the editor column. The README leads with the machines and
+        carries the Contemporary Classic banner, and the open machine proposals are
+        part of the documentation map.</p>
+      </description>
+    </release>
     <release version="31.0.0" date="2026-11-28">
       <description>
         <p>The product is renamed Time Warp Universe, and the settings of an

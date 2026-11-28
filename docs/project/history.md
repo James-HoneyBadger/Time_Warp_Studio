@@ -111,6 +111,24 @@ the same commit that changes the behaviour.
 Newest first. The headings are the release numbers; the text under each one is what that
 release changed, in the words it was shipped with.
 
+### [31.0.1] - 2026-11-28
+
+**The first-run window fits its own minimum and opens on the light palette.** At the
+900-pixel minimum the toolbar had been two controls over: Text Size and Settings fell off
+the right edge, which is where a reader who needs bigger text looks first. The toolbar's
+spacing, padding, separator margins and language selector are tightened so all fourteen
+controls fit. The function-key strip, which had been inside the editor column and cut every
+caption to a syllable at that width, is now a fixed bottom dock spanning the window; all
+ten labelled keys fit beneath the project dock as well as the editor and the canvas.
+
+A fresh window now opens on Solarized Light rather than the loud dark Neo-90s scheme the
+Python build shipped first. The table order is unchanged, a saved choice still wins, and a
+dark scheme is one menu entry away.
+
+The README carries the Contemporary Classic banner, the CHIP-8 and HB-1 enhancement
+proposals are part of the documentation map, and the guides no longer pin their status to
+30.0.0.
+
 ### [31.0.0] - 2026-11-28
 
 **The product is renamed Time Warp Universe, and the work that never reached GitHub comes
