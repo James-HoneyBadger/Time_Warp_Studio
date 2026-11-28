@@ -277,6 +277,12 @@ void test_serial_over_a_pseudo_terminal() {
     TW_CHECK_EQ(error, std::string{});
     TW_CHECK(opened);
     TW_CHECK(port.is_open());
+    if (!opened) {
+        // The rest needs a device on the other end: `readFromDevice` waits for
+        // bytes this process would have written, so a refused open must end the
+        // test rather than block it.
+        return;
+    }
 
     // A program writing to the port is a board receiving bytes.
     TW_CHECK(port.write("PING\n", &error));
