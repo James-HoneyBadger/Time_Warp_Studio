@@ -66,6 +66,16 @@
   </keywords>
 
   <releases>
+    <release version="31.0.0" date="2026-11-28">
+      <description>
+        <p>The product is renamed Time Warp Universe, and the settings of an
+        installation made under the former name move with it. A civil-calendar
+        module now backs BASIC's DATE$. APL reads its glyphs by the byte and
+        refuses an array past two million values. PILOT reads a run of M: units as
+        one alternative set, and the example gate now runs every PILOT lesson on
+        its matching-answer path as well as its wrong-answer one.</p>
+      </description>
+    </release>
     <release version="30.0.0" date="2026-11-17">
       <description>
         <p>The three machines come back, each as its own application: the HB-1 of

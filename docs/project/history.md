@@ -111,6 +111,68 @@ the same commit that changes the behaviour.
 Newest first. The headings are the release numbers; the text under each one is what that
 release changed, in the words it was shipped with.
 
+### [31.0.0] - 2026-11-28
+
+**The product is renamed Time Warp Universe, and the work that never reached GitHub comes
+home.** The repository and the project have been Time Warp Universe while the window said
+Time Warp Studio; it now says the same thing everywhere. This is a distribution change as
+well as a label: the desktop entry, AppStream id, Flatpak id, package and artifact names,
+install directories and icon follow the name. The executables, the `~/.time_warp` data
+directory and the `studio.*` API method names are unchanged, because scripts, programs and
+clients depend on them, and a first run copies the settings of an installation made under
+the old name into the new scope, once.
+
+#### Added
+
+- **A civil calendar.** A pure proleptic-Gregorian module supplies leap-year and
+  month-length rules, day and month serialisation, end-of-month clamping, weekdays, strict
+  ISO parsing and the three date formats, and reads the host clock in one place only.
+  BASIC's `DATE$` keeps its documented ten-character `MM-DD-YYYY` shape and now formats
+  through it. The tests cover the century exceptions, both directions across year ends,
+  dates before the epoch, negative arithmetic and invalid dates.
+- **`time_warp_check --input FILE`.** The headless runner answers a program's prompts from
+  a file, one line each, and answers the empty line once the file is spent. This is what
+  lets a gate reach the branch behind an answer.
+- **Both halves of a PILOT lesson in the smoke gate.** Every PILOT example now runs a
+  second time with the first real alternative of each `M:`, so the `TY:` and `Y:` lines
+  are executed rather than assumed.
+
+#### Fixed
+
+- **Consecutive `M:` units are one alternative set.** PILOT writes alternatives one per
+  line as often as comma-separated; reading only the last unit made a lesson spelled the
+  two-line way unwinnable.
+- **Six PILOT lessons.** `math_drill` used `IF … THEN` units the engine does not
+  implement and printed its summary without figures; `number_game`, `science_quiz` and
+  `vocabulary_trainer` lost every alternative but the last; `studio_pathfinder` printed a
+  jump label, scored every answer and computed its percentage against the wrong total;
+  `brain_trainer` ended at the first right answer. All six run cleanly on both paths now.
+- **APL reads UTF-8 glyphs by the byte.** Character classification, case folding and space
+  detection are ASCII-only, so a UTF-8 locale can no longer read a glyph's lead byte as a
+  letter or the last byte of `≠` as a space.
+- **APL refuses an array past two million values.** `IOTA` and `RHO` check the shape's
+  product before allocating, because the statement budget cannot look inside one
+  statement.
+- **The tree compiles on the host that builds it.** `-fno-plt` and the GNU-style RELRO
+  link options are applied only on Linux, the gamepad supplies its stub wherever the Linux
+  joystick header is absent, and the terminal child resets its signal dispositions and
+  mask on every POSIX host rather than only Linux.
+- **The deep-link theme test expects what the parser returns.** The parser decodes and
+  preserves case; matching the theme table's spelling is `themes::byName`'s job.
+- **The serial-port test fails instead of hanging** when the device is refused.
+
+#### Changed
+
+- **The manual page `docs/user/the-studio.md` is `docs/user/the-ide.md`,** and every link,
+  the Help tree and the documentation workflow follow it. The archive keeps the name each
+  earlier release shipped under and states that rule at the top of this page.
+- **The last Python-era configuration is gone.** `.env.example` described a PostgreSQL,
+  Redis and Flask deployment nothing read; `.flake8` configured a linter for source that
+  no longer exists. `tree-check` now names `.flake8`, `.coveragerc` and `.python-version`
+  among the files that may not return.
+- **The counts the guides state are the counts the tree has:** 444 language programs and
+  192 Scheme programs in the parity corpus, and 28 CTest suites.
+
 ### [30.0.0] - 2026-11-17
 
 **The three machines come back, each as its own application.**

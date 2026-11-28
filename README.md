@@ -10,7 +10,7 @@ and a breakpoint in Smalltalk are set, inspected and cleared in the same panel.
 [![Languages](https://img.shields.io/badge/languages-10-blue)](#the-ten-languages)
 [![Platform](https://img.shields.io/badge/platform-Linux-green)](docs/user/getting-started.md)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-30.0.0-orange)](https://github.com/James-HoneyBadger/Time_Warp_Universe)
+[![Version](https://img.shields.io/badge/Version-31.0.0-orange)](https://github.com/James-HoneyBadger/Time_Warp_Universe)
 
 Each interpreter implements the dialect it is named for, including the parts that do not
 carry over from one language to the next. FOCAL is a formula calculator with line labels
