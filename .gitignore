@@ -10,13 +10,6 @@
 *.tar.gz
 *.zip
 
-# Development tools and binaries
-Scripts/swiftly
-
-# Visual Studio
-.vs/
-*.user
-
 # Build outputs
 dist/
 build/
@@ -24,9 +17,6 @@ build/
 # build-ubsan). Ignoring only "build/" let roughly 1500 compiled binaries, object
 # files and caches from the other trees into the working tree as untracked files.
 build-*/
-*.egg-info/
-
-# CMake generated files, for a build tree created somewhere else
 CMakeFiles/
 *_autogen/
 CMakeCache.txt
@@ -39,22 +29,6 @@ Testing/
 # Build artifacts
 *.so
 *.dylib
-*.dll
-*.exe
-*.pdb
-
-# Test / coverage artifacts
-.coverage
-coverage.xml
-htmlcov/
-test-results*.xml
-test_report.html
-test_reports/
-test_output*.txt
-test_graphics_failures.txt
-
-# Debug scripts (temporary)
-debug_*.py
 
 # Generated files
 DIRECTORY_TREE.txt
@@ -65,9 +39,8 @@ DIRECTORY_TREE.txt
 *.swo
 *~
 
-# Broken pip artifacts (files named like version specifiers)
-=*
-*.log
-
 # Output written into the repository root by a test run of the command matrix
 tws_matrix_scratch.txt
+
+# A log a local run leaves behind
+*.log

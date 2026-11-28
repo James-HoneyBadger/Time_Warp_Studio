@@ -55,7 +55,9 @@ bool isPythonArtefact(const QString& path) {
                                    QStringLiteral("poetry.lock"), QStringLiteral("Pipfile"),
                                    QStringLiteral("Pipfile.lock"), QStringLiteral("mypy.ini"),
                                    QStringLiteral("ruff.toml"),   QStringLiteral(".ruff.toml"),
-                                   QStringLiteral(".pylintrc"),   QStringLiteral("MANIFEST.in")};
+                                   QStringLiteral(".pylintrc"),   QStringLiteral("MANIFEST.in"),
+                                   QStringLiteral(".flake8"),     QStringLiteral(".coveragerc"),
+                                   QStringLiteral(".python-version")};
     for (const QString& candidate : exact) {
         if (name == candidate) {
             return true;

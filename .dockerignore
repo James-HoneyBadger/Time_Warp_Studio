@@ -10,16 +10,10 @@
 
 .git
 .github
-.venv
 native/build
 native/build-debug
 native/build-sanitised
 native/build-ubsan
-**/__pycache__
-**/*.pyc
-**/.pytest_cache
-**/.ruff_cache
-**/.mypy_cache
 *.png
 !packaging/linux/*.png
 tws_matrix_scratch.txt
