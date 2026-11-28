@@ -1,3 +1,5 @@
+<p align="center"><img src="hb-classic-banner.svg" alt="Time Warp Classic — A back-to-basics programming environment; Honey Badger Universe" width="960"></p>
+
 # Time Warp Classic
 
 A back-to-basics IDE for nine languages, old and new, with turtle graphics.
