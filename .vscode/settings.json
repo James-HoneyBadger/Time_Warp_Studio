@@ -17,5 +17,5 @@
     "**/node_modules/**": true
   },
   "editor.formatOnSave": false,
-  "cmake.sourceDirectory": "/home/james/Time_Warp_Studio/native"
+  "cmake.sourceDirectory": "${workspaceFolder}/native"
 }
