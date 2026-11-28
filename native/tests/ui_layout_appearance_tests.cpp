@@ -32,12 +32,16 @@ void test_themes() {
     }
     TW_CHECK_EQ(names.size(), 35);
 
+    // A fresh window opens on the warm light scheme, not on the loud dark one
+    // that happens to be first in the menu order.
+    TW_CHECK_EQ(defaultName(), QStringLiteral("Solarized Light"));
+
     // An unknown name is a stale setting, not a crash.
     TW_CHECK_EQ(QString::fromUtf8(byName(QStringLiteral("no such theme")).name),
                 defaultName());
-    // Cycling wraps.
+    // Cycling wraps to the first menu entry, which is not the default.
     TW_CHECK_EQ(QString::fromUtf8(next(QString::fromUtf8(all().back().name)).name),
-                defaultName());
+                QString::fromUtf8(all().front().name));
 
     // These tests share a settings identity between runs, and the theme is a
     // persisted setting: start from "nothing chosen" so "a fresh window is the

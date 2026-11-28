@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cmath>
 #include <iterator>
+#include <string_view>
 
 namespace timewarp::ui::themes {
 
@@ -27,6 +28,27 @@ constexpr std::size_t kThemeCount = std::size(kThemes);
 
 const Theme& at(std::size_t index) { return kThemes[index % kThemeCount]; }
 
+/// The scheme a window with no saved choice opens on.
+///
+/// The table is in menu order, not preference order: the first scheme is the
+/// loud dark one the Python build shipped, and it stays first in the menu. The
+/// default is the warm, low-contrast light scheme instead, because the product
+/// is a writing and learning environment read for long stretches, and because
+/// it is the palette the Contemporary Classic presentation is built from. A
+/// dark scheme is one menu entry away.
+std::size_t defaultIndex() {
+    static const std::size_t index = [] {
+        constexpr std::string_view wanted = "Solarized Light";
+        for (std::size_t candidate = 0; candidate < kThemeCount; ++candidate) {
+            if (wanted == kThemes[candidate].name) {
+                return candidate;
+            }
+        }
+        return std::size_t{0};
+    }();
+    return index;
+}
+
 }  // namespace
 
 const std::vector<Theme>& all() {
@@ -37,7 +59,7 @@ const std::vector<Theme>& all() {
     return table;
 }
 
-QString defaultName() { return QString::fromUtf8(at(0).name); }
+QString defaultName() { return QString::fromUtf8(at(defaultIndex()).name); }
 
 QString canonicalName(const QString& name) {
     for (const Theme& theme : all()) {
@@ -55,10 +77,10 @@ const Theme& byName(const QString& name) {
             return theme;
         }
     }
-    // A name that is not one of the 33 is a stale settings value, not a bug:
+    // A name that is not one of the 35 is a stale settings value, not a bug:
     // launching with a theme this build no longer has must still produce a
     // usable window.
-    return at(0);
+    return at(defaultIndex());
 }
 
 const Theme& next(const QString& name) {
