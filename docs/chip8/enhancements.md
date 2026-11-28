@@ -1,8 +1,7 @@
 # CHIP-8 enhancements
 
-Time Warp Universe 30.0.0 is the current release — 24.0, the golden one, is archived —
-and the machine described in [the machine manual](README.md), its
-[assembler](assembly.md) and its [instruction set](instruction-set.md) are finished
+The machine described in [the machine manual](README.md), its
+[assembler](assembly.md) and its [instruction set](instruction-set.md) is finished
 and validated by the gates in [the testing guide](../maintainer/testing.md). Everything here
 is a **proposal written for after 25.0 and still open** — specified with a way to
 prove each item, so a future release has something to build to.

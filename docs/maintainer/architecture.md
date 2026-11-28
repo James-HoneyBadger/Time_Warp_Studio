@@ -2,8 +2,8 @@
 
 ## Time Warp Universe v31.0.0 — System design
 
-Time Warp Universe 30.0.0 is one process on Linux, or the same process compiled to
-WebAssembly for a browser. Ten interpreters, the Qt 6 window that drives them, the lesson
+The application is one process on Linux, or the same process compiled to WebAssembly
+for a browser. Ten interpreters, the Qt 6 window that drives them, the lesson
 machinery, the SQLite connection and the JSON-RPC server are all libraries in that
 process. Nothing crosses a process boundary
 to run a program, and there is no interpreter anywhere in the tree: the Python reference

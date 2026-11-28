@@ -7,7 +7,7 @@ golden one, is archived — and the machine described in
 that the HB-2 was built from, kept as it was written so that a reader can compare the
 specification with the machine and see what it cost.
 
-**Status at 30.0.0.** All eight proposals are built, as the machine now called the
+**Status.** All eight proposals are built, as the machine now called the
 **HB-2** ([its manual](../hb2/README.md)): the bus and the machine object, the video
 and audio chips, HB DOS 2.0, the input devices, HB-16 with its assembler, disassembler
 and monitor, HB-OS with the desktop, the module bay -- and the window the whole page

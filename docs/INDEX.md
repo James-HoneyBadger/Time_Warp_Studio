@@ -64,10 +64,12 @@ listed here because the Help pane should be able to reach them too.
 | [HB-1 CONFIG](hb1/config.md) | Every setting, every default, the phosphors and the glass |
 | [Inside the HB-1](hb1/inside.md) | How a keystroke becomes ink |
 | [WARP BOARD](hb1/bbs.md) | The bulletin board on the other end of the line |
+| [HB-1 enhancements](hb1/enhancements.md) | Open proposals for the 1982 machine: a cassette, machine-code calls, programmable keys |
 | [The Model 92 proposal](hb1/model-92.md) | The specification the HB-2 was built from |
 | [CHIP-8 Machine Manual](chip8/README.md) | The 1977 virtual machine: the window, the keypad, debugging, sound |
 | [The CHIP-8 assembler](chip8/assembly.md) | Listings: syntax, labels, directives, errors |
 | [The CHIP-8 instruction set](chip8/instruction-set.md) | Every opcode as implemented, quirks and timing |
+| [CHIP-8 enhancements](chip8/enhancements.md) | Open proposals for the machine: breakpoints in its window, a trace, saved states |
 | [CHIP-8 tutorial](tutorials/chip8.md) | Writing a listing from the first instruction |
 | [HB-2 Manual](hb2/README.md) | The 1992 workstation: the bus, the screen, the sound, HB DOS 2.0 |
 | [HB-16](hb2/instruction-set.md) | The HB-2's own processor, instruction by instruction |
