@@ -20,6 +20,9 @@ Gamepad& Gamepad::instance() {
     return pad;
 }
 
+// On non-Linux platforms (macOS, Windows), provide stub implementations for all methods
+#if !defined(__linux__)
+
 Gamepad::~Gamepad() = default;
 
 bool Gamepad::available() { return false; }
@@ -32,10 +35,13 @@ int Gamepad::axis(int) { return 128; }
 
 bool Gamepad::button(int) { return false; }
 
+#endif  // __linux__ check within Emscripten block
+
 }  // namespace timewarp::io
 
-#else
+#else  // __EMSCRIPTEN__
 
+#if defined(__linux__)
 #include <cstdlib>
 #include <fcntl.h>
 #include <linux/joystick.h>
@@ -125,5 +131,6 @@ bool Gamepad::button(int index) {
 }
 
 }  // namespace timewarp::io
+#endif  // __linux__
 
 #endif  // __EMSCRIPTEN__
