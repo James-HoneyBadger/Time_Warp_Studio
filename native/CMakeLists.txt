@@ -58,13 +58,23 @@ option(TIME_WARP_EXPR_WERROR "Treat compiler warnings as errors" ON)
 # `release.yml` verifies the result with `readelf`, so this block and that gate
 # are one decision in two places.
 if(NOT TW_BUILD_WASM AND NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_SYSTEM_NAME MATCHES "Linux")
+        # `-fno-plt` is needed for Ubuntu's GCC to avoid PLT/GOT entries,
+        # but causes `-Wunused-command-line-argument` with Clang. Only apply to GCC on Linux.
+        add_compile_options(-fno-plt)
+    endif()
     add_compile_options(
         -fstack-protector-strong
         -fPIE
         -D_FORTIFY_SOURCE=3
-        -fno-plt
     )
-    add_link_options(-pie -Wl,-z,relro,-z,now)
+    # Link-time hardening options for PIE executables; skip on macOS/Clang as the linker
+    # expects GNU-style `--` prefixes (e.g., `--pie`, `--no-undefined`). Clang's legacy
+    # syntax without `--` triggers "unknown options" errors. The wasm toolchain doesn't
+    # support these anyway, and macOS doesn't need them. Only apply to GCC on Linux.
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_SYSTEM_NAME MATCHES "Linux")
+        add_link_options(-pie -Wl,-z,relro,-z,now)
+    endif()
 endif()
 option(TIME_WARP_EXPR_BUILD_TESTS "Build the test suites" ON)
 

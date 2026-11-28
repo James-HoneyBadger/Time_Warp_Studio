@@ -12,6 +12,9 @@
 // poll a joystick pays for nothing, and a machine with none reports
 // `available() == false` rather than failing the program that asked.
 
+#ifndef GAMEPAD_HPP_
+#define GAMEPAD_HPP_
+
 #pragma once
 
 #include <array>
@@ -74,3 +77,4 @@ private:
 };
 
 }  // namespace timewarp::io
+#endif  // GAMEPAD_HPP_
