@@ -42,6 +42,9 @@ bool is_digit(char character) {
     return character >= '0' && character <= '9';
 }
 
+// Deliberately ASCII-only. The tokenizer processes UTF-8 byte-by-byte: a lead
+// byte such as 0xE2 (the first byte of ⍳) must never be classified as a digit,
+// name char or space. The C library's locale-aware functions are unsafe for this.
 bool is_name_start(char character) {
     return (character >= 'a' && character <= 'z') ||
            (character >= 'A' && character <= 'Z') || character == '_';
