@@ -1,6 +1,6 @@
 # CHIP-8 enhancements
 
-Time Warp Studio 30.0.0 is the current release — 24.0, the golden one, is archived —
+Time Warp Universe 30.0.0 is the current release — 24.0, the golden one, is archived —
 and the machine described in [the machine manual](README.md), its
 [assembler](assembly.md) and its [instruction set](instruction-set.md) are finished
 and validated by the gates in [the testing guide](../maintainer/testing.md). Everything here
@@ -166,11 +166,11 @@ because of the two-pass layout; an unknown constant is an error naming the line.
 ### 8. Hands that reach the machine
 
 **What.** A remappable PC keyboard map, and a gamepad binding for the sixteen keys
-through the `GAMEPAD` support the Studio already has.
+through the `GAMEPAD` support the application already has.
 
 **Why.** The keypad's PC mapping is fixed and documented; a learner with one of the
 many modern controllers lying beside the keyboard expects it to work, and the
-Studio already reads one for other languages.
+The application already reads one for other languages.
 
 **What changes.** A binding table in `Chip8Window`, saved in QSettings, with the
 current map as the default so nothing moves for an existing user.

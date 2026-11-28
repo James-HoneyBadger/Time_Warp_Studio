@@ -72,7 +72,7 @@ git commit -am "Release X.Y.Z"
 git push
 
 # 3. Tag the commit the release is built from
-git tag -a vX.Y.Z -m "Time Warp Studio vX.Y.Z"
+git tag -a vX.Y.Z -m "Time Warp Universe vX.Y.Z"
 git push origin vX.Y.Z
 ```
 
@@ -95,11 +95,11 @@ package page).
 
 | Artifact | Where | What it is |
 | --- | --- | --- |
-| `time-warp-studio-<version>-linux-<arch>.tar.gz` | Release assets | The staged `cmake --install` tree, the example programs and the licence. Unpack into `/` and run `time_warp_ide` |
-| `time-warp-studio_<version>_<arch>.deb`, `time-warp-studio-<version>-1.<arch>.rpm` | Release assets | CPack packages over the same install rules, declaring Qt 6, SQLite and zlib as dependencies, for x86_64 and arm64 |
-| `Time_Warp_Studio-<version>-x86_64.AppImage` | Release assets | One file, no root, Qt bundled by `linuxdeploy`. x86_64 only: the ARM build of the bundling tool is not exercised by this pipeline, and an artifact nobody has run is not one to publish |
-| `Time_Warp_Studio-<version>-x86_64.flatpak` | Release assets | Built against the KDE runtime from `packaging/flatpak/`, so it carries its own Qt and is sandboxed. The desktop entry, icon and AppStream file are named after the application id inside the sandbox, and the application reads `FLATPAK_ID` to associate its window with the entry |
-| `ghcr.io/<owner>/time-warp-studio:<version>` and `:latest` | GitHub Packages | Two-stage build from `packaging/docker/Dockerfile` on Ubuntu 24.04, with Qt 6 in the runtime layer, no interpreter of any kind, `alsa-utils` so `SOUND` can reach a device if one is mounted, and an `ldd` check that fails the build rather than the user if a library is missing |
+| `time-warp-universe-<version>-linux-<arch>.tar.gz` | Release assets | The staged `cmake --install` tree, the example programs and the licence. Unpack into `/` and run `time_warp_ide` |
+| `time-warp-universe_<version>_<arch>.deb`, `time-warp-universe-<version>-1.<arch>.rpm` | Release assets | CPack packages over the same install rules, declaring Qt 6, SQLite and zlib as dependencies, for x86_64 and arm64 |
+| `Time_Warp_Universe-<version>-x86_64.AppImage` | Release assets | One file, no root, Qt bundled by `linuxdeploy`. x86_64 only: the ARM build of the bundling tool is not exercised by this pipeline, and an artifact nobody has run is not one to publish |
+| `Time_Warp_Universe-<version>-x86_64.flatpak` | Release assets | Built against the KDE runtime from `packaging/flatpak/`, so it carries its own Qt and is sandboxed. The desktop entry, icon and AppStream file are named after the application id inside the sandbox, and the application reads `FLATPAK_ID` to associate its window with the entry |
+| `ghcr.io/<owner>/time-warp-universe:<version>` and `:latest` | GitHub Packages | Two-stage build from `packaging/docker/Dockerfile` on Ubuntu 24.04, with Qt 6 in the runtime layer, no interpreter of any kind, `alsa-utils` so `SOUND` can reach a device if one is mounted, and an `ldd` check that fails the build rather than the user if a library is missing |
 
 Every asset carries a `.sha256` beside it. The container tags are manifest lists for
 `linux/amd64` and `linux/arm64`, and the image runs as a non-root `studio` user with uid
@@ -132,7 +132,7 @@ actually asked.
 
   ```bash
   docker run --rm -e QT_QPA_PLATFORM=offscreen -v "$PWD:/work" \
-    ghcr.io/james-honeybadger/time-warp-studio:X.Y.Z \
+    ghcr.io/james-honeybadger/time-warp-universe:X.Y.Z \
     --run --export /work/out.png /work/Examples/logo/mandala.logo
   ```
 
@@ -154,4 +154,4 @@ All three are one-time and none of them is in a file:
 3. **Package visibility** — a package pushed by `GITHUB_TOKEN` starts **private** even when
    the repository is public, and the first pull then fails with `unauthorized` for
    everybody. Set it public once, from the package page or with
-   `gh api --method PATCH /user/packages/container/time-warp-studio -f visibility=public`.
+   `gh api --method PATCH /user/packages/container/time-warp-universe -f visibility=public`.

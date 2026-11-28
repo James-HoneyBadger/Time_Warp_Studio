@@ -1,6 +1,6 @@
 # HB-1 enhancements
 
-Time Warp Studio 30.0.0 is the current release — 24.0, the golden one, is archived —
+Time Warp Universe 30.0.0 is the current release — 24.0, the golden one, is archived —
 and the machine described in [the owner's manual](README.md) is finished and
 validated by the gates in [the testing guide](../maintainer/testing.md). Everything on this
 page was written as a **proposal for after 25.0** and is **still open**: 26.0 and 27.0

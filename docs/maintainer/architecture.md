@@ -1,8 +1,8 @@
 # Architecture
 
-## Time Warp Studio v30.0.0 — System design
+## Time Warp Universe v30.0.0 — System design
 
-Time Warp Studio 30.0.0 is one process on Linux, or the same process compiled to
+Time Warp Universe 30.0.0 is one process on Linux, or the same process compiled to
 WebAssembly for a browser. Ten interpreters, the Qt 6 window that drives them, the lesson
 machinery, the SQLite connection and the JSON-RPC server are all libraries in that
 process. Nothing crosses a process boundary
@@ -29,7 +29,7 @@ user's own shell on a pseudo-terminal (`native/src/ui/pty_session.cpp`), the aud
 handed a WAV through the first of `pw-play`, `paplay`, `aplay`, `ffplay` or `play` that is
 installed (`native/src/ui/sound_player.cpp`), and **Tools** starts one of the three machine
 applications (`main_window_actions.cpp` `launchMachine`). None is on the path a program's
-execution inside the Studio takes.
+execution inside the application takes.
 
 | Library | Sources | Runs in | Role |
 | --- | --- | --- | --- |
@@ -287,9 +287,9 @@ touches it.
 
 There are ten: BASIC, APL, Logo, PILOT, FOCAL, Scheme, COMAL, REXX, Smalltalk and Forth.
 CHIP-8 is not one of them. It was a language row until 28.0 and is a machine of its own
-since 29.0: `timewarp_chip8_engine` holds its assembler and its processor, and the Studio
+since 29.0: `timewarp_chip8_engine` holds its assembler and its processor, and the application
 runs a `.ch8` document through that engine without the document being a registry language.
-The three machines have applications of their own beside the Studio -- `time_warp_hb1`,
+The three machines have applications of their own beside the application -- `time_warp_hb1`,
 `time_warp_hb2` and `time_warp_chip8` -- and each links the machine interface it needs. The
 IDE starts them as processes; their windows are not linked into it.
 
@@ -492,7 +492,7 @@ loop. The surface is documented in [automation](../user/automation.md).
 `time_warp_ide --compile` writes a standalone artifact: the source is embedded as bytes, the
 generated player links `timewarp_lang` or `timewarp_scheme`, and `graphics::RecordingHost`
 writes the drawing as SVG. `./twc` is a small launcher around that option, and the result
-needs neither the Studio nor a second interpreter at run time.
+needs neither the application nor a second interpreter at run time.
 
 ---
 
@@ -542,7 +542,7 @@ maximum-contrast variant of the active theme rather than replacing it.
 
 | What | Where | Note |
 | --- | --- | --- |
-| Window geometry, dock and toolbar state | `QSettings`, `TimeWarpStudio/TimeWarpStudio` | Keys under `layout/` |
+| Window geometry, dock and toolbar state | `QSettings`, `TimeWarpUniverse/TimeWarpUniverse` | Keys under `layout/` |
 | Splitter positions | `QSettings`, `layout/splitters` | A positional array, so reordering it without bumping the count restores the wrong geometry |
 | Tour and coach marks | `QSettings`, `tour/seen` and `tour/coach/<key>` | Per installation, not per window |
 | User content: projects, progress, exports, disks | `~/.time_warp/` | Shared with the removed Python IDE on purpose: content belongs to the user |

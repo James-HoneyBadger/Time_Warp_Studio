@@ -1,6 +1,6 @@
 # Contributing
 
-Time Warp Studio is a C++20 and Qt 6 application for Linux, and a documentation set with
+Time Warp Universe is a C++20 and Qt 6 application for Linux, and a documentation set with
 gates that hold the two together. What a change has to satisfy here is mostly mechanical:
 build, run the gates, and say what you changed.
 
@@ -64,7 +64,7 @@ interpreter loop, and step 5 is the first one that does.
 
 ```bash
 git clone https://github.com/James-HoneyBadger/Time_Warp_Universe.git
-cd Time_Warp_Studio
+cd Time_Warp_Universe
 cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release
 cmake --build native/build -j
 ```
@@ -208,7 +208,7 @@ The documentation has four audiences and an index that is also the application's
 
 | Directory | Audience |
 | --- | --- |
-| `docs/user/` | Someone using the Studio |
+| `docs/user/` | Someone using the application |
 | `docs/languages/` | Someone learning or looking up a language |
 | `docs/maintainer/` | Someone working on the code |
 | `docs/project/` | The archive, and where the project's records live |

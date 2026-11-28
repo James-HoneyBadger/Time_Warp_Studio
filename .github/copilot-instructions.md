@@ -1,4 +1,4 @@
-# Time Warp Studio — notes for coding agents
+# Time Warp Universe — notes for coding agents
 
 **Project:** an old-school programming environment: ten interpreters from 1964–1980, one
 IDE, a debugger in every language, and a turtle canvas. Retro-computing hobbyists are the
@@ -119,7 +119,7 @@ Each fact has one home. The set is organised by audience:
 
 | Directory | Owns |
 | --- | --- |
-| `docs/user/` | Getting started, the Studio's window and panels, the automation API, questions |
+| `docs/user/` | Getting started, the application's window and panels, the automation API, questions |
 | `docs/languages/` | The ten languages, their reference, and one tutorial per language |
 | `docs/lessons/` | The curriculum, the lesson format, and the generated plans |
 | `docs/maintainer/` | Architecture, decisions, testing, roadmap, release, WebAssembly |

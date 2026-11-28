@@ -51,7 +51,7 @@ jobs:
           for required in \
             docs/INDEX.md \
             docs/user/getting-started.md \
-            docs/user/the-studio.md \
+            docs/user/the-ide.md \
             docs/user/automation.md \
             docs/user/faq.md \
             docs/languages/README.md \

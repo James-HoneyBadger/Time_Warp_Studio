@@ -1,6 +1,6 @@
 # Automation
 
-Two surfaces let something other than a person drive the Studio:
+Two surfaces let something other than a person drive the application:
 
 - the **automation API**, JSON-RPC 2.0 over newline-delimited JSON, for a script, a test
   or an editor plugin. `./api` starts it from a checkout; an installed tree has
@@ -33,7 +33,7 @@ the tests drive it without a process.
 
 | Family | Methods |
 | --- | --- |
-| Studio | `studio.info`, `ping`, `studio.shutdown` |
+| Application | `studio.info`, `ping`, `studio.shutdown` |
 | Running | `language.run` |
 | REPL | `repl.create`, `repl.eval`, `repl.reset`, `repl.close` |
 | Debugging | `debug.start`, `debug.snapshot`, `debug.continue`, `debug.step`, `debug.rewind`, `debug.stop`, `debug.close` |
@@ -46,7 +46,8 @@ the tests drive it without a process.
 ## Running a program
 
 `studio.info` takes nothing and reports the API version, the languages this build carries,
-and `features`. `ping` answers; `studio.shutdown` exits the service.
+and `features`. `ping` answers; `studio.shutdown` exits the service. The `studio.` prefix is
+the name the methods shipped under, kept unchanged so an existing client keeps working.
 
 `language.run`:
 
@@ -285,7 +286,7 @@ file types.
 
 `./twc` embeds a program in a generated launcher and links the interpreter; `./twc --help`
 lists the options. The result is a native executable that needs neither an interpreter nor
-the Studio. A drawing program writes an SVG — to `--svg FILE`, or `<program>.svg` beside
+the application. A drawing program writes an SVG — to `--svg FILE`, or `<program>.svg` beside
 the executable — so a compiled program cannot exit silently with nothing to show. A program
 that uses `SQL` takes `--db FILE` at run time (default `$TIME_WARP_SQL_DB`, then a scratch
 database).

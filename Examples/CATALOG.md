@@ -1,6 +1,6 @@
 # Examples
 
-The 77 example programs shipped with Time Warp Studio, across the ten languages,
+The 77 example programs shipped with Time Warp Universe, across the ten languages,
 and the programs that ship for the three machines beside it: eighteen CHIP-8
 listings and nine HB-2 assembly programs.
 
@@ -151,7 +151,7 @@ each demonstrate one idea.
 
 ## The machines
 
-Three programs ship beside the Studio, each an application of its own. Their
+Three programs ship beside the application, each an application of its own. Their
 programs are not written in the ten languages and are run by their machines'
 own gates rather than by `make smoke`.
 

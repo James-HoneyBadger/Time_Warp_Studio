@@ -9,6 +9,11 @@ kind of question and there is no reason to look in two places for the answer:
   that proves each replacement;
 - **the releases** — what each version changed, newest first.
 
+**The name.** The product is Time Warp Universe. It shipped as Time Warp Studio until the
+rename, so the record below — which describes the past — uses the name each release
+carried. "The Studio" in a release entry means the product at that time, not a second
+application.
+
 Everything below describes the past. What the application does now is the
 [documentation set](../INDEX.md); what it does not do yet is the
 [roadmap](../maintainer/roadmap.md).
@@ -91,7 +96,7 @@ what ships.
 
 While the Python reference existed, the C++ engines were compared against it by running both
 and diffing. When it was deleted, that gate could no longer run, so its answers were frozen
-into a corpus: 442 language programs and 192 Scheme programs, each with the program text,
+into a corpus: 444 language programs and 192 Scheme programs, each with the program text,
 what it printed, every drawing call in order, and the variables it left. `make golden-check`
 compares the ports with those answers and imports no Python to do it.
 

@@ -18,7 +18,7 @@ Do **not** open a public issue for a security problem.
 
 1. **GitHub private reporting** (preferred):
    [report a vulnerability](https://github.com/James-HoneyBadger/Time_Warp_Universe/security/advisories/new).
-2. **Email** <james@honey-badger.org> with the subject `[SECURITY] Time Warp Studio`.
+2. **Email** <james@honey-badger.org> with the subject `[SECURITY] Time Warp Universe`.
 
 Include what the vulnerability is and what it affects, how to reproduce it, the version or
 commit, and any mitigation you know of.
@@ -36,7 +36,7 @@ release notes unless you prefer otherwise, and the fix ships as a patch release.
 
 ## What the surface is
 
-Time Warp Studio is an offline desktop application. It ships no server component, binds no
+Time Warp Universe is an offline desktop application. It ships no server component, binds no
 port and listens on nothing. Two things in it reach outside the process, and both are
 deliberate:
 
@@ -50,12 +50,12 @@ Nothing else opens a socket, starts a process or reads a device.
 ### A program is not a sandbox
 
 A program runs in the application's process, with your privileges. It is not a security
-boundary, and the Studio never pretends it is one. Here is what a program can do, and the
+boundary, and the application never pretends it is one. Here is what a program can do, and the
 fence around each:
 
 - **Files.** BASIC's file channel (`OPEN`, `GET #`, `PUT #`) reads and writes what you
   can, but only inside **one directory**: the process's working directory, which is the
-  document's folder when the Studio starts on a file and the launch directory otherwise. A
+  document's folder when the application starts on a file and the launch directory otherwise. A
   name is resolved against it, `..` is followed and then checked, and a path that lands
   outside — including a sibling whose name merely starts the same way — is refused with
   `Path '…' escapes sandbox directory` (`resolve_confined_path` in
@@ -115,7 +115,7 @@ the repository.
 
 ## For users
 
-- Run the Studio in an ordinary user account. Nothing here needs elevated privileges.
+- Run the application in an ordinary user account. Nothing here needs elevated privileges.
 - Keep Qt, SQLite and the rest of the system updated.
 - Load programs from sources you trust, and read a program before running it — the editor
   is right there.

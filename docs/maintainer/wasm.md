@@ -1,6 +1,6 @@
 # The WebAssembly build
 
-The Studio also builds for the browser: the same Qt application, compiled to
+The application also builds for the browser: the same Qt application, compiled to
 WebAssembly, served as one page and one `.wasm` module. Every language runs, the
 debugger pauses, the REPL answers and the 77 example programs travel inside the module.
 The project volume survives a reload because it is written to IndexedDB.
@@ -84,9 +84,9 @@ The executable is the desktop `time_warp_ide`: there is no separate launcher and
 second entry point.
 
 The browser target links with Emscripten Asyncify (`-sASYNCIFY -Os`). Qt's default
-WebAssembly build cannot re-enter its event loop, which the Studio's file dialogs,
+WebAssembly build cannot re-enter its event loop, which the application's file dialogs,
 gallery and other synchronous Qt dialogs use. Asyncify lets those calls yield to browser
-events without changing the desktop dialog paths. The Studio's C++ translation units
+events without changing the desktop dialog paths. The application's C++ translation units
 and final executable also use Emscripten exception catching (`-fexceptions`): the
 interpreters catch program errors and report them as output rather than aborting the
 module. This is Emscripten's JavaScript-based exception implementation; it does not turn
@@ -161,7 +161,7 @@ embedded:
 
 ```html
 <iframe
-  src="https://NAME.github.io/Time_Warp_Studio/?embed=1&lang=logo&code=…&run=1"
+  src="https://NAME.github.io/Time_Warp_Universe/?embed=1&lang=logo&code=…&run=1"
   width="640" height="480" title="A Logo program, running"
   style="border:0"></iframe>
 ```
@@ -215,7 +215,7 @@ every subresource must be same-origin or send `Cross-Origin-Resource-Policy`; on
 deployed site every file beside the worker is same-origin.
 
 The worker's scope is its own directory, so the site works from a project path such as
-`https://name.github.io/Time_Warp_Studio/` as well as from a domain root.
+`https://name.github.io/Time_Warp_Universe/` as well as from a domain root.
 
 `QT_WASM_PTHREAD_POOL_SIZE` is four: enough for the runner, the REPL and the sound
 thread at once, and every worker thread is memory the browser has to start.
@@ -274,7 +274,7 @@ from 1.21 onwards.
 ### The status bar shows an error and the console has more
 
 The bar is one line. Every failure is also written to the browser console with the
-`Time Warp Studio:` prefix, and an Emscripten abort prints the reason there.
+`Time Warp Universe:` prefix, and an Emscripten abort prints the reason there.
 
 ---
 

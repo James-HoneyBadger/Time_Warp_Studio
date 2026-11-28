@@ -1,6 +1,6 @@
 # The HB-1 Model 92
 
-Time Warp Studio 25.0 was the current release when this page was written — 24.0, the
+Time Warp Universe 25.0 was the current release when this page was written — 24.0, the
 golden one, is archived — and the machine described in
 [the owner's manual](README.md) is finished and validated by the gates in
 [the testing guide](../maintainer/testing.md). This page is the **proposal for after 25.0**
@@ -237,7 +237,7 @@ device.
 
 **Why.** A pointer is what the desktop in proposal 7 is for, and a clock is what makes a
 filesystem's timestamps mean anything. Each of these costs one bus page and turns a
-native capability the Studio already has into something the machine can reach.
+native capability the application already has into something the machine can reach.
 
 **What changes.** `hb_input.{hpp,cpp}`, `hb_rtc.{hpp,cpp}`, and register definitions in
 `hb_devices.inc`; `DATE$`/`TIME$` and the joystick statements learn the machine path,
@@ -453,7 +453,7 @@ Written down so it can be argued with:
 - **If the desktop makes the eight processes feel like tabs, cut it.** The IDE already
   has tabs. What a 1992 machine has that a tabbed editor does not is the *cost* of
   preemption — a program that does not get its turn — and if that cannot be felt, the
-  proposal has bought nothing the Studio did not already have.
+  proposal has bought nothing the application did not already have.
 - **If `hb_devices.inc` becomes a second source of truth, stop and fix the first one.**
   The map has exactly one home, or the manual and the bus will disagree within a
   release.

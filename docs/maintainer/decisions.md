@@ -62,10 +62,10 @@ the application was what it was for: write a program, run it, watch it draw, sto
 
 **Their return, at 29.0, as separate applications.** The machines came back, and the
 mistake that took them away was not repeated: each is a program of its own, with its own
-settings scope, its own executable and a Tools entry that starts it. The Studio's language
+settings scope, its own executable and a Tools entry that starts it. The application's language
 table did not grow back to eleven; CHIP-8 stayed out of it, and a `.ch8` document is run by
 the CHIP-8 engine rather than by a language row. The HB-1 keeps its one-socket idea, at the
-ten languages the Studio has, and a machine that needs a second product to exist is the
+ten languages the application has, and a machine that needs a second product to exist is the
 thing the split was for.
 
 **The two-row toolbar, at 28.1.** Two stacked bars plus a third row of function keys made the

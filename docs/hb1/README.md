@@ -9,14 +9,14 @@ SYSTEM READY
 READY.
 ```
 
-This is the manual for the machine the Studio carries: a home computer from a
+This is the manual for the machine the application carries: a home computer from a
 1982 that never happened, where one socket accepted ten language ROMs and the
 disk was measured in sectors because disks were still physical things. The
 machine is real software — everything in this book happens when you type it.
 
-- **Open it:** **Tools > HB-1 Computer...** (`Ctrl+Alt+W`) in the Studio, or
+- **Open it:** **Tools > HB-1 Computer...** (`Ctrl+Alt+W`) in the application, or
   `./native/build/time_warp_hb1`. The machine is an application of its own, not a window
-  inside the Studio.
+  inside the application.
 - **The surrounding story:** [the machines](../MACHINES.md).
 - **The rest of this book:** [ROMs](roms.md) · [HB DOS](hb-dos.md) · [WARP BOARD](bbs.md) ·
   [CONFIG](config.md) · [Inside](inside.md).
@@ -39,7 +39,7 @@ machine is real software — everything in this book happens when you type it.
 | Power | The lamp in the header. Plugging in is not modelled |
 
 The machine is described as 64K because that is what the status line says and
-what the period wanted. What it actually is, is a window onto the Studio's native
+what the period wanted. What it actually is, is a window onto the application's native
 engines with a very good costume on: see [Inside the HB-1](inside.md).
 
 ---
@@ -191,7 +191,7 @@ The status line's `MEM` is a reading rather than a badge: 32K is the free RAM th
 machine actually has, and it says so because the number comes from the map.
 
 A machine of 1982 could not show a character the tube has no glyph for, and neither
-can this one: the Studio's engines prefix messages with an emoji, and the tube drops
+can this one: the application's engines prefix messages with an emoji, and the tube drops
 that prefix and transliterates the typographic punctuation in the banner. What is
 left is ASCII, which is what the machine's character set is.
 
@@ -303,7 +303,7 @@ key is listed in [CONFIG](config.md#where-it-is-stored).
   program outlives the afternoon; that is the lesson.
 
 The disk is separate from both, because it is: one image file,
-`~/.time_warp/disks/HBWARP.dsk`, moved with the rest of the Studio's data by
+`~/.time_warp/disks/HBWARP.dsk`, moved with the rest of the application's data by
 `TIME_WARP_DATA_DIR`. See [HB DOS](hb-dos.md#the-image).
 
 ---
@@ -315,7 +315,7 @@ ROM's program, the phosphor and the configuration, and the disk. Two words write
 as one document and boot from it:
 
 ```basic
-SAVE MACHINE "HV"          ' writes HV.hb1 in the Studio's data directory
+SAVE MACHINE "HV"          ' writes HV.hb1 in the application's data directory
 LOAD MACHINE "HV"          ' cold-boots from it
 SAVE MACHINE "hv.hb1"      ' a name with a .hb1 on it, or a path, is used as given
 ```
@@ -323,7 +323,7 @@ SAVE MACHINE "hv.hb1"      ' a name with a .hb1 on it, or a path, is used as giv
 `SAVE MACHINE` reports how many programs and how many files it wrote, because a
 machine that saved nothing and said "OK" is the failure this project keeps guarding
 against. `LOAD MACHINE` refuses — with a sentence, leaving the machine as it was —
-a file that is not a machine image or one written by a newer Studio
+a file that is not a machine image or one written by a newer application
 (`this machine image is format 3; this build reads up to format 1`).
 
 The image is JSON and reads like one, so a teacher can inspect it, put it in version
@@ -341,7 +341,7 @@ control, or make one by hand:
 }
 ```
 
-`language` is a ROM's protocol key (`basic`, `logo`, `pilot`, … — the ten the Studio
+`language` is a ROM's protocol key (`basic`, `logo`, `pilot`, … — the ten the application
 has), `mode` is `0` TEXT, `1` GRAPHICS or `2` SPLIT (the order of the machine's own
 `ScreenMode`, which is what the number is), and `volume` is the HB DOS volume
 itself — the file it lives in is the reader's business, so a disk handed to somebody
@@ -352,7 +352,7 @@ else is a volume rather than a path on this machine.
 ## Running the machine
 
 The HB-1 is its own application. **Tools > HB-1 Computer...** (`Ctrl+Alt+W`) starts it, and
-so does the executable the build writes beside the Studio:
+so does the executable the build writes beside the application:
 
 ```bash
 cmake --build native/build --target time_warp_hb1   # build the machine

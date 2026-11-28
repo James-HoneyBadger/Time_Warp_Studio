@@ -1,11 +1,11 @@
 # The CHIP-8 assembler
 
-Time Warp Studio assembles CHIP-8 listings: readable text that becomes the bytes a
+Time Warp Universe assembles CHIP-8 listings: readable text that becomes the bytes a
 1977 machine would have been given. This book is the assembler's language. The
 [instruction set](instruction-set.md) says what the assembled bytes do; this says
 how to write them.
 
-A listing is also the format the Studio ships its own CHIP-8 programs in
+A listing is also the format the application ships its own CHIP-8 programs in
 (`Examples/chip8/*.ch8`), which is why they can be read, taught and edited rather
 than being opaque blobs.
 

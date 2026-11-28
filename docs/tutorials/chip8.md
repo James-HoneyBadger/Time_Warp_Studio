@@ -5,7 +5,7 @@ first home computers were taught with. It is not a text language. A program is a
 sequence of two-byte opcodes, and the display is a 64x32 framebuffer of lit and
 unlit pixels.
 
-So Time Warp Studio's CHIP-8 is two things at once:
+So Time Warp Universe's CHIP-8 is two things at once:
 
 - an **assembler**, which turns mnemonics into opcodes, and
 - the **machine**, which runs them.
@@ -209,7 +209,7 @@ same extension covers both the listings in this tutorial and ROMs from elsewhere
 
 The emulator's **ROM Library...** browses a folder of programs you supply: it scans
 subfolders for `.ch8`, `.c8`, `.rom` and `.bin` and remembers the folder after you
-open something. Time Warp Studio ships no third-party ROMs -- most that circulate
+open something. Time Warp Universe ships no third-party ROMs -- most that circulate
 are somebody else's copyright, and several are unlicensed ports of games that still
 are -- so point the library at a folder you have the right to use. The folder is
 never copied into the application or its settings beyond its path.

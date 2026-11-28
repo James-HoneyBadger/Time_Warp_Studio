@@ -96,7 +96,7 @@ second renderer and no second drawing model.
 | The banner, prompt and version | `romFor(language)` — one switch, one table |
 
 `romFor()` is the whole of a ROM's visible personality: a version, a prompt and a
-banner note. Adding a language to the Studio therefore gives it a ROM for free,
+banner note. Adding a language to the application therefore gives it a ROM for free,
 as long as `nativeLanguage()` can hand the prompt a native engine. A language
 with no engine gets `?NO LANGUAGE ROM` rather than a half-working prompt.
 

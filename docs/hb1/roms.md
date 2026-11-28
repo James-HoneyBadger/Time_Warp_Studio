@@ -228,6 +228,6 @@ arrives. See [HB DOS](hb-dos.md#files-and-their-roms).
 
 The socket is the `Language` enum, and a ROM is a row in the machine's table
 (version, prompt and banner note) plus an engine. Adding one is the same work as
-adding a language to the Studio; `docs/maintainer/architecture.md` and `native/README.md`
+adding a language to the application; `docs/maintainer/architecture.md` and `native/README.md`
 have the recipe, and [Inside the HB-1](inside.md) shows where the ROM table
 lives.

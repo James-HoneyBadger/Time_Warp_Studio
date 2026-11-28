@@ -1,11 +1,11 @@
 # Documentation
 
-Time Warp Studio is a desktop programming environment for ten interpreters of the 1964–1980
+Time Warp Universe is a desktop programming environment for ten interpreters of the 1964–1980
 period, built with C++20 and Qt 6 for Linux.
 
 This page is the map, and it is also the table of contents of **Help > Documentation**
 inside the application: the Help pane is built from the headings and tables below, so a page
-listed here is a page you can read from inside the Studio, and one that is not listed is a
+listed here is a page you can read from inside the application, and one that is not listed is a
 page the Help pane does not know about.
 
 The set is organised by who is reading: the four audiences want different things from
@@ -13,14 +13,14 @@ the same application.
 
 ---
 
-## Using the Studio
+## Using the application
 
 For someone with a program to write.
 
 | Guide | What it covers |
 | --- | --- |
 | [Getting started](user/getting-started.md) | Requirements, building, installing, and the first program |
-| [The Studio](user/the-studio.md) | Documents, projects, the REPL bar, debugging, SQL, the terminal, appearance and shortcuts |
+| [The IDE](user/the-ide.md) | Documents, projects, the REPL bar, debugging, SQL, the terminal, appearance and shortcuts |
 | [Automation](user/automation.md) | The JSON-RPC API, the linkable C++ libraries, and compiling a program |
 | [Questions](user/faq.md) | Short answers, with a pointer to the long one |
 
@@ -52,7 +52,7 @@ work.
 
 ## The machines
 
-Three machines ship beside the Studio, each an application of its own. Their manuals are
+Three machines ship beside the application, each an application of its own. Their manuals are
 listed here because the Help pane should be able to reach them too.
 
 | Guide | What it covers |
@@ -111,8 +111,8 @@ listed here because the Help pane should be able to reach them too.
 | --- | --- |
 | Write a program in one of the languages | [Getting started](user/getting-started.md), then the tutorial for that language above |
 | Learn a language's commands | [The reference](languages/reference.md) |
-| Use the editor, the debugger, SQL or the terminal | [The Studio](user/the-studio.md) |
-| Drive the Studio from a script | [Automation](user/automation.md) |
+| Use the editor, the debugger, SQL or the terminal | [The IDE](user/the-ide.md) |
+| Drive the application from a script | [Automation](user/automation.md) |
 | Teach with it | [The curriculum](lessons/README.md) |
 | Understand or change the code | [Architecture](maintainer/architecture.md), then [testing](maintainer/testing.md) |
 | Report a bug or ask for a feature | [.github/SUPPORT.md](../.github/SUPPORT.md) |
@@ -133,6 +133,6 @@ port's record, and what replaced each feature, is in [the history](project/histo
 **The three machines** — the HB-1 home computer, the HB-2 of 1992 and the CHIP-8 virtual
 machine — were removed at 28.0, with the language that ran on the last of them and the four
 manuals that documented them. They returned at 29.0 as applications of their own rather than
-windows inside the IDE, so the Studio kept its ten languages and each machine got a program,
+windows inside the IDE, so the application kept its ten languages and each machine got a program,
 a settings scope and a manual of its own. [The machines](MACHINES.md) is the map; the two
 release entries are in [the history](project/history.md).

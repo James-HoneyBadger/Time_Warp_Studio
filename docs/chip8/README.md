@@ -5,14 +5,14 @@
       1977 — the computer that was never a computer
 ```
 
-CHIP-8 is the other machine in Time Warp Studio, and the older one. It was never
+CHIP-8 is the other machine in Time Warp Universe, and the older one. It was never
 hardware: it was a virtual machine written in 1977 so that the same small program
 could run on a COSMAC VIP, a Telmac, an ETI-660 and everything after them. Four
 kilobytes of memory, sixteen eight-bit registers, a twelve-bit address register,
 a stack, two timers, a sixty-four by thirty-two monochrome screen and sixteen
 keys — and from that, games, tools and a small culture.
 
-It is in the Studio because it is the smallest complete computer worth calling
+It is in the application because it is the smallest complete computer worth calling
 one, and because a learner who has watched a `DRW` light a pixel has understood
 something no amount of prose can supply.
 
@@ -24,7 +24,7 @@ something no amount of prose can supply.
 
 ## Two ways to run a program
 
-The Studio runs CHIP-8 in two places, and they are different on purpose.
+The application runs CHIP-8 in two places, and they are different on purpose.
 
 | | The editor | The CHIP-8 window |
 | --- | --- | --- |
@@ -162,7 +162,7 @@ Three decisions make it behave the way a person expects:
 ### Sound
 
 The buzzer sounds while the sound timer is non-zero, and stops when the machine
-pauses, halts or is reset. It is the same `SoundPlayer` the rest of the Studio
+pauses, halts or is reset. It is the same `SoundPlayer` the rest of the application
 uses.
 
 ---
@@ -190,7 +190,7 @@ and `.bin` under it, recursively, sorted by the path inside the folder — so a
 folder is remembered (`chip8/romFolder`), and the dialog starts at your home
 directory until you pick one.
 
-**The Studio ships no third-party ROMs.** Most CHIP-8 programs that circulate
+**The application ships no third-party ROMs.** Most CHIP-8 programs that circulate
 online are somebody else's copyright, and several are unlicensed ports of games
 that still are; bundling them would be redistribution the project has no right to.
 The library is the lawful half of the problem: you point it at a folder you have

@@ -1,4 +1,4 @@
-# The Studio
+# The IDE
 
 This is the manual for the window: documents, projects, the REPL bar, debugging, SQL,
 the embedded terminal and appearance. The commands a language understands live in the
@@ -63,11 +63,11 @@ it was.
 
 ### The three machines
 
-**Tools** starts the three machine applications, which are programs beside the Studio
+**Tools** starts the three machine applications, which are programs beside the application
 rather than windows inside it: **HB-1 Computer...** (`Ctrl+Alt+W`), **CHIP-8 Emulator...**
 (`Ctrl+Shift+M`) and **HB-2 Model 92...** (`Ctrl+Alt+2`). Each has its own window, its own
-settings and [its own manual](../MACHINES.md); the Studio keeps running while one is open,
-and closing the machine does not close the Studio. A build that did not produce a machine
+settings and [its own manual](../MACHINES.md); the application keeps running while one is open,
+and closing the machine does not close the application. A build that did not produce a machine
 says so when the entry is chosen, rather than doing nothing.
 
 ### Finding things
@@ -159,7 +159,7 @@ program in one cell.
 
 ### The examples gallery
 
-**File > Examples Gallery…** lists every program that ships with the Studio, with the
+**File > Examples Gallery…** lists every program that ships with the application, with the
 drawing it makes as its face. Each thumbnail is the program run headlessly: the same
 engine a Run uses, the same step budget, input answering nothing. A program that loops is
 stopped rather than hung, and one that prints but never draws gets a card naming its
@@ -209,7 +209,7 @@ A project can name one program as its entry point: the program a reader should r
 Relative file names resolve against the **project root** when a program runs as part of a
 project, and against the document's own folder otherwise. That is what lets a program say
 `OPEN "data/words.txt"` and mean the file beside the project rather than whatever
-directory the Studio happened to be launched from.
+directory the application happened to be launched from.
 
 ### The file on disk
 
@@ -302,7 +302,7 @@ on the iteration before it went wrong" without a second run and a print statemen
 
 The Telemetry panel reports what a run cost: steps, engine time, steps per second, last
 line, recursion depth, call stack, output lines, drawing commands, BASIC's memory window,
-and — beside the engine's counters — the Studio's own wall clock and the ink that reached
+and — beside the engine's counters — the application's own wall clock and the ink that reached
 the canvas. It is what distinguishes "the program is slow" from "the program is drawing
 forty thousand tiny segments".
 
@@ -310,7 +310,7 @@ forty thousand tiny segments".
 
 ## SQL and the Database panel
 
-The Studio embeds SQLite. The **Database** panel opens or creates a file, lists its tables,
+The application embeds SQLite. The **Database** panel opens or creates a file, lists its tables,
 shows a table's `CREATE` statement, and runs one statement or a whole script. **Run** is
 `Ctrl+Return`; results appear in a grid with the change count, and a failing statement
 reports its error. The result grid returns at most 1000 rows and says when it truncated.
@@ -327,7 +327,7 @@ The panel and every program share **one connection**, so this works:
 30 SQL SELECT name, score FROM scores
 ```
 
-The `SQL` statement is the Studio's extension rather than a language's, and every
+The `SQL` statement is the application's extension rather than a language's, and every
 line-by-line engine gets it from the shared loop: BASIC, APL, PILOT, FOCAL, COMAL and
 REXX all take `SQL SELECT …`. The whole-program engines supply their own spelling —
 Logo's command `SQL SELECT …`, Scheme's `(sql "…")`, Smalltalk's `SQL run: '…'` — and
@@ -345,7 +345,7 @@ The compiled programs `twc` produces link SQLite too and take `--db FILE`.
 console. It is off until you tick it, and it is a real terminal: the shell runs on a
 pseudo-terminal of its own, so it prints its prompt, colours its output, keeps job
 control and answers a program that asks how wide the window is. What you see is the
-shell's own echo rather than a copy the Studio printed.
+shell's own echo rather than a copy the application printed.
 
 What it is not is a **screen**. The tab is a text transcript, so a program that paints
 with cursor addressing — `vim`, `top`, a full-screen curses interface — starts and has its

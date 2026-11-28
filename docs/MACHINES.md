@@ -1,6 +1,6 @@
 # The machines
 
-Time Warp Studio is a time machine that pretends to be an IDE. Three machines ship
+Time Warp Universe is a time machine that pretends to be an IDE. Three machines ship
 beside it — three applications of their own, not modes of the editor — and they are
 the reason it exists rather than being another editor with a Run button:
 
@@ -16,7 +16,7 @@ the reason it exists rather than being another editor with a Run button:
   of the machine's own, with a desktop, a disk of its own and a prompt.
 
 All three are real programs, each in a window of its own application. The HB-1 and
-the CHIP-8 run the Studio's native engines, and the HB-2 runs nine of them on its own
+the CHIP-8 run the application's native engines, and the HB-2 runs nine of them on its own
 bus as well as an instruction set of its own. None is a screenshot, a theme, or a video of a
 computer: the two home computers are places you can type at, break and come back to,
 and the HB-2 is a machine you can disassemble.
@@ -53,7 +53,7 @@ That single premise decides everything about it:
   program can do is fill 512 sectors and stop.
 
 The result is a machine that feels inevitable and impossible at the same time:
-the constraints are 1982's, the engines are the Studio's, and the only thing
+the constraints are 1982's, the engines are the application's, and the only thing
 missing is the cruelty.
 
 ---
@@ -96,13 +96,13 @@ examples:
 | Languages | All ten, one ROM at a time | One: CHIP-8 opcodes | HB-16 machine code, plus nine of the editor's engines on the ROM socket |
 | Storage | HB DOS 1.0, 512 sectors, one volume | Your own files; the ROM library browses a folder you choose | HB DOS 2.0 with two drives, directories and a sector map, and a cassette |
 | Interaction | A prompt with history, BASIC direct mode, F9 to run | A keypad, 60 frames a second, Run/Step/Reset | A prompt, a monitor, a screen and a listing page; eight processes on a desktop |
-| Where it lives | **Tools > HB-1 Computer...** (`Ctrl+Alt+W`), or the `time_warp_hb1` program beside the Studio | **Tools > CHIP-8 Emulator...** (`Ctrl+Shift+M`), or the `time_warp_chip8` program beside the Studio | **Tools > HB-2 Model 92...** (`Ctrl+Alt+2`), or the `time_warp_hb2` program beside the Studio |
+| Where it lives | **Tools > HB-1 Computer...** (`Ctrl+Alt+W`), or the `time_warp_hb1` program beside the application | **Tools > CHIP-8 Emulator...** (`Ctrl+Shift+M`), or the `time_warp_chip8` program beside the application | **Tools > HB-2 Model 92...** (`Ctrl+Alt+2`), or the `time_warp_hb2` program beside the application |
 | Manual | [HB-1 Owner's Manual](hb1/README.md) | [CHIP-8 Machine Manual](chip8/README.md) | [HB-2 Manual](hb2/README.md) and [HB-16](hb2/instruction-set.md) |
 | Teaches | That a computer is a system: memory, storage, languages, a screen | That a computer is a machine: fetch, decode, execute, 4K at a time | That a system is a set of programs: a bus, a processor, an operating system and a desk to put them on |
 
 They are deliberately different kinds of thing. The HB-1 is a place to live; the
 CHIP-8 is a thing to take apart; the HB-2 is what the same company shipped ten years
-later, and what that decade asked of it. Together they bracket the era the Studio is
+later, and what that decade asked of it. Together they bracket the era the application is
 named for: the chip that made a computer out of almost nothing, the home computer that
 made a computer out of a chip, and the workstation that made it run several programs
 at once.
@@ -112,7 +112,7 @@ at once.
 ## What they share
 
 None of the three is a special case: each is an application of its own, built
-from the same libraries the Studio uses:
+from the same libraries the application uses:
 
 - the HB-1 and the CHIP-8 draw through the same `CanvasCommandQueue` the editor
   drains into the turtle canvas, and the HB-2 composes its own framebuffer from the
@@ -157,7 +157,7 @@ parity gate compares against is a recorded corpus, not a live engine — see
 
 ### Around them
 
-- [The Studio](user/the-studio.md) — the IDE the machines come with: projects, the
+- [The IDE](user/the-ide.md) — the IDE the machines come with: projects, the
   REPL bar, debugging, SQL, automation.
 - [The reference](languages/reference.md) — the command reference for all ten
   languages.

@@ -20,7 +20,7 @@ Three ways in, all the same screen:
   Preferences, which in this window opens the machine's settings instead;
 - `CONFIG` or `SETUP` at the prompt.
 
-The screen is the machine's, not the Studio's. A 1982 computer had a monitor, a
+The screen is the machine's, not the application's. A 1982 computer had a monitor, a
 boot ROM and a keyboard; none of those are editor preferences, and mixing them
 into the IDE's settings would lose that distinction.
 
@@ -154,7 +154,7 @@ session is.
 
 ### Reading the file by hand
 
-The settings file is ordinary Qt settings (`~/.config/TimeWarpStudio/TimeWarpStudio.conf`
+The settings file is ordinary Qt settings (`~/.config/TimeWarpUniverse/TimeWarpUniverse.conf`
 in an installed build). Editing it is allowed and safe enough:
 
 - a value outside the range is clamped (history to 0–500, text sizes to 8–24,
@@ -170,7 +170,7 @@ in an installed build). Editing it is allowed and safe enough:
 - **It cannot change the ROM you are in.** That is the socket on the front panel
   and the machine's session state; CONFIG only decides what the *next* power-on
   does.
-- **It cannot move the disk.** The volume lives with the rest of the Studio's
+- **It cannot move the disk.** The volume lives with the rest of the application's
   data under `TIME_WARP_DATA_DIR`; the machine has exactly one disk, as the period
   did.
 - **It cannot change a program.** No setting rewrites, reformats or re-indents

@@ -1,9 +1,9 @@
 # Getting started
 
-Time Warp Studio is a Linux desktop application built with C++20 and Qt 6. Everything
+Time Warp Universe is a Linux desktop application built with C++20 and Qt 6. Everything
 needed to run all ten languages is in the repository: there is no interpreter to install
 and nothing is fetched at run time. This page takes a machine with a Linux distribution
-on it to a program running in the Studio, and then to a build you can work on.
+on it to a program running in the application, and then to a build you can work on.
 
 If you would rather not build anything, the [front page](../../README.md#install) lists
 the four release formats; come back here for the first program.
@@ -31,7 +31,7 @@ sudo dnf install gcc-c++ cmake qt6-qtbase-devel qt6-qtsvg-devel sqlite-devel zli
 sudo pacman -S base-devel cmake qt6-base qt6-svg sqlite zlib
 ```
 
-Qt 6.2 is the floor; the release builds use 6.8. Without the Svg package the Studio
+Qt 6.2 is the floor; the release builds use 6.8. Without the Svg package the application
 builds and runs, and drawing export offers PNG, JPEG and BMP instead of SVG. Print
 Support comes with the Qt base packages above; a build without it removes **File > Print
 Code** and **File > Print Drawing** rather than leaving dead entries.
@@ -46,7 +46,7 @@ every validation gate are C++ compiled from this tree, and `make tree-check` fai
 
 ```bash
 git clone https://github.com/James-HoneyBadger/Time_Warp_Universe.git
-cd Time_Warp_Studio
+cd Time_Warp_Universe
 cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release
 cmake --build native/build -j
 ```
@@ -66,7 +66,7 @@ binary: `native/build/time_warp_ide` exists because you built it. <!-- doc-claim
 ## Run
 
 `run.sh` builds only if the binary is missing or out of date, then replaces itself with
-the Studio, so arguments and the exit status are the application's:
+the application, so arguments and the exit status are the application's:
 
 ```bash
 ./run.sh                                          # an empty workspace
@@ -95,7 +95,7 @@ Two companion commands sit at the repository root:
 ./api                                     # JSON-RPC on stdin and stdout
 ```
 
-[The Studio](the-studio.md) is the manual for the window itself, and
+[The IDE](the-ide.md) is the manual for the window itself, and
 [automation](automation.md) covers `api` and `twc`.
 
 ---
@@ -197,15 +197,15 @@ These paths have to stay together:
 | `<prefix>/bin/time_warp_api` | the automation service |
 | `<prefix>/bin/time_warp_teach` | validate the curriculum, and bundle or unpack a class |
 | `<prefix>/bin/time_warp_learn` | the learner's command: list, show, start, check, hint |
-| `<prefix>/share/time-warp-studio/lessons.json` | the curriculum the Lessons panel reads |
-| `<prefix>/share/time-warp-studio/snippets.json` | the snippet catalogue |
-| `<prefix>/share/time-warp-studio/examples/` | the programs **File > Open Example** lists |
-| `<prefix>/share/doc/time-warp-studio/` | the documentation **Help > Documentation** reads |
-| `<prefix>/share/applications/time-warp-studio.desktop` | the desktop entry |
-| `<prefix>/share/icons/hicolor/256x256/apps/time-warp-studio.png` | the icon |
+| `<prefix>/share/time-warp-universe/lessons.json` | the curriculum the Lessons panel reads |
+| `<prefix>/share/time-warp-universe/snippets.json` | the snippet catalogue |
+| `<prefix>/share/time-warp-universe/examples/` | the programs **File > Open Example** lists |
+| `<prefix>/share/doc/time-warp-universe/` | the documentation **Help > Documentation** reads |
+| `<prefix>/share/applications/time-warp-universe.desktop` | the desktop entry |
+| `<prefix>/share/icons/hicolor/256x256/apps/time-warp-universe.png` | the icon |
 
 The data goes beside the binary because that is where the application looks,
-`../share/time-warp-studio` relative to itself, so an installed build needs no path
+`../share/time-warp-universe` relative to itself, so an installed build needs no path
 configuration. Two environment variables override it for a development tree:
 `TIME_WARP_LESSONS` names a curriculum and `TIME_WARP_SNIPPETS` a snippet catalogue.
 
@@ -229,7 +229,7 @@ not "fix" it with `-DCMAKE_MAP_IMPORTED_CONFIG_DEBUG=Release`: that breaks
 `OpenGL::OpenGL` and `OpenGL::GLX` in a way that is harder to diagnose.
 
 **The Lessons panel says the curriculum was not found.** It is shipped data,
-`share/time-warp-studio/lessons.json` beside the application, and `TIME_WARP_LESSONS`
+`share/time-warp-universe/lessons.json` beside the application, and `TIME_WARP_LESSONS`
 overrides it. A checkout finds `native/share/lessons.json` from the build tree.
 
 **A guide names a `python3` command.** The guide is out of date. Every check is a C++

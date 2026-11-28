@@ -1,4 +1,4 @@
-# Time Warp Studio
+# Time Warp Universe
 
 Ten languages of 1964–1980 -- BASIC, APL, Logo, PILOT, FOCAL, Forth, Scheme,
 COMAL, REXX and Smalltalk -- in one C++20 and Qt 6 desktop environment, each with its own
@@ -26,8 +26,8 @@ carries a built application for Linux with the Qt runtime inside it: no compiler
 package manager, and no Qt to fetch. The AppImage is the shortest path.
 
 ```bash
-chmod +x Time_Warp_Studio-*-x86_64.AppImage
-./Time_Warp_Studio-*-x86_64.AppImage
+chmod +x Time_Warp_Universe-*-x86_64.AppImage
+./Time_Warp_Universe-*-x86_64.AppImage
 ```
 
 The `.deb`, `.rpm`, Flatpak bundle and tarball that ship in the same release are in the
@@ -62,11 +62,11 @@ the facts that make it fixable.
 
 | You have | Take | Then |
 | --- | --- | --- |
-| a Linux desktop, nothing to install | `Time_Warp_Studio-<version>-x86_64.AppImage` | Make it executable and run it. No root access, no package manager, no Qt to fetch. |
-| any distribution, sandboxed with its own Qt | `Time_Warp_Studio-<version>-x86_64.flatpak` | `flatpak install ./Time_Warp_Studio-<version>-x86_64.flatpak`, then run **Time Warp Studio** from the menu. |
-| Ubuntu, Debian, Mint or Pop!_OS | `time-warp-studio_<version>_amd64.deb`, or `_arm64.deb` | `sudo apt install ./time-warp-studio_<version>_amd64.deb` |
-| Fedora, RHEL or openSUSE | `time-warp-studio-<version>-1.x86_64.rpm`, or `.aarch64.rpm` | `sudo dnf install ./time-warp-studio-<version>-1.x86_64.rpm` |
-| any other Linux, or arm64 | `time-warp-studio-<version>-linux-<arch>.tar.gz` | `tar -xzf … -C / --strip-components=1` |
+| a Linux desktop, nothing to install | `Time_Warp_Universe-<version>-x86_64.AppImage` | Make it executable and run it. No root access, no package manager, no Qt to fetch. |
+| any distribution, sandboxed with its own Qt | `Time_Warp_Universe-<version>-x86_64.flatpak` | `flatpak install ./Time_Warp_Universe-<version>-x86_64.flatpak`, then run **Time Warp Universe** from the menu. |
+| Ubuntu, Debian, Mint or Pop!_OS | `time-warp-universe_<version>_amd64.deb`, or `_arm64.deb` | `sudo apt install ./time-warp-universe_<version>_amd64.deb` |
+| Fedora, RHEL or openSUSE | `time-warp-universe-<version>-1.x86_64.rpm`, or `.aarch64.rpm` | `sudo dnf install ./time-warp-universe-<version>-1.x86_64.rpm` |
+| any other Linux, or arm64 | `time-warp-universe-<version>-linux-<arch>.tar.gz` | `tar -xzf … -C / --strip-components=1` |
 
 `uname -m` reports the architecture, `x86_64` or `aarch64`.
 
@@ -76,7 +76,7 @@ requirements and what to do when a build fails.
 ## A new foundation
 
 Earlier versions were built on a different architecture: a Python application using
-PySide6. The current Studio replaces that codebase with a C++20 and Qt 6 system,
+PySide6. The current application replaces that codebase with a C++20 and Qt 6 system,
 reimplementing the language engines and making the boundaries between interpreters, the
 interface, debugger and canvas explicit. The browser build is the same application carried
 to another platform, not a separate port.
@@ -135,14 +135,14 @@ statement, at a Smalltalk message send, at a Forth token.
 
 ## The three machines
 
-Three machines ship beside the Studio. Each is a complete program with a window, a manual
+Three machines ship beside the application. Each is a complete program with a window, a manual
 and settings of its own — not a mode of the editor — and **Tools** starts them:
 
 | Machine | What it is | Start it |
 | --- | --- | --- |
-| **HB-1** | A 1982 home computer that never happened: one ROM socket, ten language cartridges, a CRT, HB DOS and a prompt | **Tools > HB-1 Computer…** (`Ctrl+Alt+W`), or the `time_warp_hb1` program beside the Studio |
-| **CHIP-8** | The 1977 virtual machine: 64×32 pixels, sixteen keys, four kilobytes and a keypad | **Tools > CHIP-8 Emulator…** (`Ctrl+Shift+M`), or the `time_warp_chip8` program beside the Studio |
-| **HB-2** | The HB-1's 1992 successor: a bus, a framebuffer, four audio channels and HB-16, a processor of its own | **Tools > HB-2 Model 92…** (`Ctrl+Alt+2`), or the `time_warp_hb2` program beside the Studio |
+| **HB-1** | A 1982 home computer that never happened: one ROM socket, ten language cartridges, a CRT, HB DOS and a prompt | **Tools > HB-1 Computer…** (`Ctrl+Alt+W`), or the `time_warp_hb1` program beside the application |
+| **CHIP-8** | The 1977 virtual machine: 64×32 pixels, sixteen keys, four kilobytes and a keypad | **Tools > CHIP-8 Emulator…** (`Ctrl+Shift+M`), or the `time_warp_chip8` program beside the application |
+| **HB-2** | The HB-1's 1992 successor: a bus, a framebuffer, four audio channels and HB-16, a processor of its own | **Tools > HB-2 Model 92…** (`Ctrl+Alt+2`), or the `time_warp_hb2` program beside the application |
 
 A CHIP-8 listing or ROM is also an ordinary document: open a `.ch8` file and press Run to
 assemble it and watch it draw, with gutter breakpoints and a rewind strip like any other
@@ -150,7 +150,7 @@ program. [The machines](docs/MACHINES.md) is the map; each has its own manual.
 
 ---
 
-## What the Studio does
+## What the application does
 
 | Capability | What it covers |
 | --- | --- |
@@ -168,14 +168,14 @@ The manual is in four parts:
 
 | You are | Read |
 | --- | --- |
-| **Using the Studio** | [Getting started](docs/user/getting-started.md), then [the Studio](docs/user/the-studio.md) |
+| **Using the application** | [Getting started](docs/user/getting-started.md), then [the IDE](docs/user/the-ide.md) |
 | **Learning or teaching a language** | [The ten languages](docs/languages/README.md), the [reference](docs/languages/reference.md) and the [curriculum](docs/lessons/README.md) |
 | **Working on the code** | [Architecture](docs/maintainer/architecture.md), [decisions](docs/maintainer/decisions.md), [testing](docs/maintainer/testing.md) |
 | **Following the project** | [Roadmap](docs/maintainer/roadmap.md), [history](docs/project/history.md), [support](.github/SUPPORT.md) |
 
 [docs/INDEX.md](docs/INDEX.md) is the complete map of the documentation, and it is also
 the table of contents of **Help > Documentation** in the application: the help inside the
-Studio is built from the same files as the manuals in the tree.
+application is built from the same files as the manuals in the tree.
 
 ---
 
@@ -197,7 +197,7 @@ Studio is built from the same files as the manuals in the tree.
 - **Ten tutorials**, one per language, under
   [docs/languages/tutorials](docs/languages/tutorials/).
 
-### Help from inside the Studio
+### Help from inside the application
 
 | Key or menu | What it does |
 | --- | --- |

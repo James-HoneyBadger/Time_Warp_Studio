@@ -1,7 +1,7 @@
 # Questions
 
 Short answers, with a pointer to the page that has the long one. If a question here needs a
-procedure, the manual has it: [the Studio](the-studio.md) for the window,
+procedure, the manual has it: [the IDE](the-ide.md) for the window,
 [languages](../languages/README.md) for what each interpreter does,
 [automation](automation.md) for the API.
 
@@ -44,7 +44,7 @@ Qt 6.2 or newer, SQLite and zlib. Or take a release package, which needs none of
 **Does it run on Windows or macOS?** No. It is built, tested and shipped for Linux only, and
 there is no installer or supported path for any other system.
 
-**How do I start it?** `./run.sh` from a checkout, or **Time Warp Studio** from the desktop
+**How do I start it?** `./run.sh` from a checkout, or **Time Warp Universe** from the desktop
 menu once installed.
 
 **It crashes at startup with "Illegal instruction".** That is Qt compiled for a newer CPU
@@ -81,7 +81,7 @@ it. A run that ends that way is reported as stopped, not finished.
 
 **How do I try a command without writing a program?** Type it in the REPL bar under the
 editor. What survives between entries differs by language, and the
-[manual](the-studio.md#the-repl-bar) has the table; BASIC also behaves as a direct-mode
+[manual](the-ide.md#the-repl-bar) has the table; BASIC also behaves as a direct-mode
 interpreter there, storing numbered lines in the editor.
 
 **Can I split the editor?** `Ctrl+\` opens a second pane, and `Ctrl+Alt+B` runs both and
@@ -91,7 +91,7 @@ reports them in one table.
 terminal**. It is a real shell on a pseudo-terminal, and a text transcript rather than a
 screen, so a full-screen curses program has its escape sequences stripped.
 
-**Does the Studio send my code anywhere?** No. Your code stays on the machine.
+**Does the application send my code anywhere?** No. Your code stays on the machine.
 
 **What happens to unsaved changes when the window closes?** You are asked about every
 document with unsaved changes, in both panes, before anything closes. Autosave also keeps
@@ -127,7 +127,7 @@ Forth reach the same canvas through their own words. The reference lists them pe
 
 **Does it have a debugger?** Yes, in all ten. Breakpoints in the gutter, continue, pause,
 step in, over and out, watch expressions, data breakpoints, a Variables panel and a
-telemetry HUD. The [manual](the-studio.md#debugging) covers it.
+telemetry HUD. The [manual](the-ide.md#debugging) covers it.
 
 **Can I go back in time?** A run can be walked backwards if you set **History** before it
 starts: off, 100, 500 or 2000 statements. Scheme cannot — its state is an arena and a
@@ -183,4 +183,4 @@ fully static build and automatic publishing to a distribution repository.
 list the documentation gates check against.
 
 **Is there a plugin system?** No. The automation API is the supported way to drive the
-Studio from outside, and the C++ libraries are the supported way to embed its engines.
+the application from outside, and the C++ libraries are the supported way to embed its engines.

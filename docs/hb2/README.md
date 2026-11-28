@@ -217,13 +217,13 @@ machine in an application of its own. Four pages:
 
 | Page | What it is |
 | --- | --- |
-| **Screen** | The glass. It paints the framebuffer the chip composed, through the DAC, in whichever mode the program chose; click it to give the machine the keyboard, and typing reaches `INT 16`. A gamepad the Studio can see is polled every frame into the joystick registers, so `STICK` and `STRIG` answer with what is in the hand |
+| **Screen** | The glass. It paints the framebuffer the chip composed, through the DAC, in whichever mode the program chose; click it to give the machine the keyboard, and typing reaches `INT 16`. A gamepad the application can see is polled every frame into the joystick registers, so `STICK` and `STRIG` answer with what is in the hand |
 | **Prompt** | The machine's words, below. `HELP` lists them |
 | **Monitor** | The registers, a disassembly at the program counter, and Step, Break and Run-to-breakpoint |
 | **Program** | The listing the machine runs, and the **ROM socket** above it: `HB-16 ASSEMBLER` or one of the nine languages. `Run` assembles and runs a listing, or runs it through the engine in the socket, and it can be saved to `A:` |
 
 The frame timer ticks the machine sixty times a second, stops when the program does,
-and hands the four-channel mixer to the Studio's speaker while anything is sounding.
+and hands the four-channel mixer to the application's speaker while anything is sounding.
 
 ---
 
@@ -284,7 +284,7 @@ when the code halts, and returns what it printed in the order it printed it.
 `STICK(n)` and `STRIG(n)` read the machine's joystick registers whenever a program is on
 the machine — axes `0` and `1` as `0`-`255` centred at `128`, buttons `2` and `3` at full
 scale — so a game needs no `JOYINIT`: the pad is in the machine, not in a host device
-that has to be opened. The window feeds those registers from the Studio's gamepad when
+that has to be opened. The window feeds those registers from the application's gamepad when
 one is present, so a real controller moves a 1992 program.
 
 ## HB-OS

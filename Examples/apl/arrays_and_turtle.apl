@@ -1,4 +1,4 @@
-⍝ APL in Time Warp Studio.
+⍝ APL in Time Warp Universe.
 ⍝
 ⍝ The first half is the language itself: arrays, and the two rules that make APL
 ⍝ unlike anything else here — evaluation is right to left with no precedence, and

@@ -1,6 +1,6 @@
 # Support
 
-Time Warp Studio is maintained by one person in their own time. There is no support
+Time Warp Universe is maintained by one person in their own time. There is no support
 contract and no response-time commitment. Reports and questions from people using it are
 read, and one that includes what the form asks for is answered sooner than one that does
 not.
@@ -25,7 +25,7 @@ Most questions are answered already, and the answer is better than one typed aga
 | --- | --- |
 | [docs/INDEX.md](../docs/INDEX.md) | Every guide, in one table. It is also the table of contents of **Help > Documentation** |
 | [Getting started](../docs/user/getting-started.md) | Requirements, building, and what a failure at each step means |
-| [The Studio](../docs/user/the-studio.md) | Projects, the REPL, debugging, SQL, the terminal, appearance |
+| [The IDE](../docs/user/the-ide.md) | Projects, the REPL, debugging, SQL, the terminal, appearance |
 | [The languages](../docs/languages/reference.md) | Every command, including what each language cannot do |
 | [Questions](../docs/user/faq.md) | The ones that come up most |
 | [Automation](../docs/user/automation.md) | The JSON-RPC methods and the linkable C++ libraries |
@@ -70,7 +70,7 @@ terminal compiler. `./run.sh` is the supported way to build and launch from a ch
   hidden — but it is a Linux binary and links the system Qt 6.
 - **Keeping your programs working across versions.** The languages are reimplementations of
   languages older than most of the people using them, so their semantics are stable. Time
-  Warp Studio's own file formats, settings keys and lesson ids are not yet frozen.
+  Warp application's own file formats, settings keys and lesson ids are not yet frozen.
 - **Homework.** Questions about how a language works, or why a checkpoint checks what it
   checks, are welcome. Questions that amount to "write this for me" are not.
 
