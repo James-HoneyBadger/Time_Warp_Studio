@@ -182,21 +182,15 @@ bool PtySession::start(const QString& program, const QString& directory, int col
         // The parent is a Qt application, which ignores `SIGPIPE` and may have
         // blocked signals; a shell must start from the defaults or a `| head` would
         // not end, and Ctrl+C would do nothing.
-        for (const int signal : {SIGINT, SIGQUIT, SIGTERM, SIGPIPE, SIGCHLD, SIGTSTP,
+        for (const int caught : {SIGINT, SIGQUIT, SIGTERM, SIGPIPE, SIGCHLD, SIGTSTP,
                                  SIGTTIN, SIGTTOU}) {
-#ifdef __linux__
-            ::signal(signal, SIG_DFL);
-#else
-            // On non-Linux platforms, we ignore these signals for the shell.
-#endif
+            ::signal(caught, SIG_DFL);
         }
         sigset_t none;
-#if defined(__linux__)
-        ::sigemptyset(&none);
-#else
-        // On macOS, sigemptyset() doesn't work as expected. Use a workaround.
-        memset(&none, 0, sizeof(none));
-#endif
+        // Unqualified: glibc declares `sigemptyset` as a function, while the
+        // BSDs and macOS provide it as a macro, and `::` is only valid on the
+        // former.
+        sigemptyset(&none);
         ::sigprocmask(SIG_SETMASK, &none, nullptr);
 
         // A folder that has gone is not a reason to refuse to start a shell: it

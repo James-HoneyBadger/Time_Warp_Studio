@@ -10,7 +10,6 @@
 
 #if defined(__linux__)
 
-// Linux implementation with /dev/input access
 #include <cstdlib>
 #include <fcntl.h>
 #include <linux/joystick.h>
@@ -103,9 +102,11 @@ bool Gamepad::button(int index) {
 
 #else  // __linux__
 
-// Non-Linux platforms (macOS, Windows, Emscripten, etc.) provide stub implementations.
-// All public methods must be defined in a shared translation unit since they're
-// used by libtimewarp_lang.a which links against this.
+// The browser has no `/dev/input`, and a host without the Linux joystick header
+// has nothing to decode a device with. `available()` answers false, which is the
+// answer a machine without a gamepad already gives: `STICK` reads a centred stick
+// rather than failing. The definitions still live here because the language
+// library calls them whatever the host.
 
 namespace timewarp::io {
 
