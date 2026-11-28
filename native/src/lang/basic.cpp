@@ -10,6 +10,7 @@
 #include "basic_internal.hpp"
 
 #include "timewarp/io/gamepad.hpp"
+#include "timewarp/lang/calendar.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -59,11 +60,9 @@ std::string clock_time_text() {
 }
 
 std::string clock_date_text() {
-    const std::tm now = local_now();
-    char buffer[32];
-    std::snprintf(buffer, sizeof buffer, "%02d-%02d-%04d", now.tm_mon + 1, now.tm_mday,
-                  now.tm_year + 1900);
-    return buffer;
+    // `DATE$` is ten characters, `MM-DD-YYYY`, and the formatting lives beside
+    // the calendar arithmetic so a month's length is written down once.
+    return calendar::format_us_date(calendar::today_local());
 }
 
 double clock_timer_seconds() {

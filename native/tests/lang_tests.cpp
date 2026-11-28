@@ -205,5 +205,16 @@ int main() {
     test_pilot_unit_reports_a_frame();
     test_comal_procedure_reports_a_frame();
     test_rexx_call_reports_a_frame();
+    test_calendar_leap_years_follow_the_gregorian_rule();
+    test_calendar_month_lengths_include_the_leap_day();
+    test_calendar_month_arithmetic_clamps_to_the_last_day();
+    test_calendar_month_arithmetic_keeps_a_day_that_exists();
+    test_calendar_month_arithmetic_crosses_years_both_ways();
+    test_calendar_day_arithmetic_crosses_month_and_year_ends();
+    test_calendar_weekday_names_the_right_day();
+    test_calendar_next_weekday_is_on_or_after_the_date();
+    test_calendar_iso_dates_round_trip_and_reject_impossible_ones();
+    test_calendar_formats_the_two_shapes_the_product_shows();
+    test_basic_date_dollar_is_a_ten_character_us_date();
     return tw::test::summary("lang_tests");
 }

@@ -200,5 +200,16 @@ void test_comal_procedure_reports_a_frame();
 void test_rexx_call_reports_a_frame();
 void test_a_run_can_be_snapshotted_and_restored();
 void test_history_rewinds_a_finished_run();
+void test_calendar_leap_years_follow_the_gregorian_rule();
+void test_calendar_month_lengths_include_the_leap_day();
+void test_calendar_month_arithmetic_clamps_to_the_last_day();
+void test_calendar_month_arithmetic_keeps_a_day_that_exists();
+void test_calendar_month_arithmetic_crosses_years_both_ways();
+void test_calendar_day_arithmetic_crosses_month_and_year_ends();
+void test_calendar_weekday_names_the_right_day();
+void test_calendar_next_weekday_is_on_or_after_the_date();
+void test_calendar_iso_dates_round_trip_and_reject_impossible_ones();
+void test_calendar_formats_the_two_shapes_the_product_shows();
+void test_basic_date_dollar_is_a_ten_character_us_date();
 
 }  // namespace tw::lang_tests

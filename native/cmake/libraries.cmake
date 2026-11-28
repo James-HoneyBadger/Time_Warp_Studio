@@ -183,6 +183,7 @@ add_library(tw_lang_core OBJECT
     src/lang/raster.cpp
     src/lang/screen_mode.cpp
     src/lang/language.cpp
+    src/lang/calendar.cpp
     src/lang/debug.cpp
     src/lang/watch.cpp
     src/lang/repl.cpp
@@ -330,6 +331,7 @@ if(TIME_WARP_EXPR_BUILD_TESTS)
         tests/lang_tests.cpp
         tests/lang_apl_rexx_smalltalk_tests.cpp
         tests/lang_basic_tests.cpp
+        tests/lang_calendar_tests.cpp
         tests/lang_debugging_tests.cpp
         tests/lang_focal_pilot_comal_tests.cpp
         tests/lang_forth_tests.cpp

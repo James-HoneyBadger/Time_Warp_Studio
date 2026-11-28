@@ -4,6 +4,8 @@
 
 #include "lang/support.hpp"
 
+#include "timewarp/lang/calendar.hpp"
+
 namespace tw::lang_tests {
 
 // ---------------------------------------------------------------------------
@@ -1017,6 +1019,39 @@ void test_basic_exponent_literals_are_numbers() {
     TW_CHECK_EQ(run.output.at(0), run.output.at(1));
     TW_CHECK_EQ(run.output.at(2), std::string{"0.0025"});
     TW_CHECK_EQ(run.output.at(3), std::string{"100"});
+}
+
+// `DATE$` is documented as ten characters, `MM-DD-YYYY`. The formatting comes
+// from the calendar module now, so this asserts the shape and that the month and
+// day it names exist -- the one useful claim a clock-dependent value can make.
+void test_basic_date_dollar_is_a_ten_character_us_date() {
+    const BasicRun run = run_basic(
+        "A$ = DATE$\n"
+        "PRINT LEN(A$)\n"
+        "PRINT A$\n");
+    TW_CHECK(!any_error(run.output));
+    TW_CHECK_EQ(run.output.at(0), std::string{"10"});
+    const std::string& text = run.output.at(1);
+    TW_CHECK_EQ(text.size(), std::size_t{10});
+
+    bool shaped = text.size() == 10 && text[2] == '-' && text[5] == '-';
+    for (const std::size_t index : {std::size_t{0}, std::size_t{1}, std::size_t{3},
+                                    std::size_t{4}, std::size_t{6}, std::size_t{7},
+                                    std::size_t{8}, std::size_t{9}}) {
+        shaped = shaped && text[index] >= '0' && text[index] <= '9';
+    }
+    TW_CHECK(shaped);
+    if (!shaped) {
+        return;
+    }
+
+    const int month = (text[0] - '0') * 10 + (text[1] - '0');
+    const int day = (text[3] - '0') * 10 + (text[4] - '0');
+    const int year =
+        (text[6] - '0') * 1000 + (text[7] - '0') * 100 + (text[8] - '0') * 10 + (text[9] - '0');
+    TW_CHECK(month >= 1 && month <= 12);
+    TW_CHECK(day >= 1);
+    TW_CHECK(day <= timewarp::lang::calendar::days_in_month(year, month));
 }
 
 }  // namespace tw::lang_tests
