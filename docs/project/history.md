@@ -111,6 +111,11 @@ the same commit that changes the behaviour.
 Newest first. The headings are the release numbers; the text under each one is what that
 release changed, in the words it was shipped with.
 
+### [31.0.2] - 2026-11-28
+
+**Maintenance.** The spell-check action moves to 0.70.0 and the CodeQL SARIF uploader to
+4.39.4, both still pinned by commit. No application behaviour changes.
+
 ### [31.0.1] - 2026-11-28
 
 **The first-run window fits its own minimum and opens on the light palette.** At the

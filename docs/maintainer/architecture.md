@@ -1,6 +1,6 @@
 # Architecture
 
-## Time Warp Universe v31.0.1 — System design
+## Time Warp Universe v31.0.2 — System design
 
 The application is one process on Linux, or the same process compiled to WebAssembly
 for a browser. Ten interpreters, the Qt 6 window that drives them, the lesson

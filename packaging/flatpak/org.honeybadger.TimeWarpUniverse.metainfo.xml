@@ -66,6 +66,12 @@
   </keywords>
 
   <releases>
+    <release version="31.0.2" date="2026-11-28">
+      <description>
+        <p>A maintenance release: the spell-check and CodeQL SARIF upload actions are
+        updated to their current pinned commits. No application behaviour changes.</p>
+      </description>
+    </release>
     <release version="31.0.1" date="2026-11-28">
       <description>
         <p>The first-run window fits every control at its 900-pixel minimum and opens
