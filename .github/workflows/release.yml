@@ -319,11 +319,10 @@ jobs:
 
       # The image is named after the product, like every other artifact a release
       # carries, so a rename of the repository cannot move it out from under a
-      # `docker run` somebody wrote down. The repository's own name, lowercased,
-      # is pushed with the same tags as an alias: it is the name the earlier
-      # releases used, so their notes and the scripts written against them keep
-      # resolving -- to this build, rather than to whatever was last published
-      # there.
+      # `docker run` somebody wrote down. The name earlier releases published
+      # under is pushed with the same tags as an alias, so their notes and the
+      # scripts written against them keep resolving -- to this build, rather than
+      # to whatever was last published there.
       - name: Work out the image names
         run: |
           owner="${GITHUB_REPOSITORY_OWNER,,}"
