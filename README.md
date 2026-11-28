@@ -1,6 +1,6 @@
-<p align="center"><img src="hb-classic-banner.svg" alt="Time Warp Universe — Classic languages and virtual computers; Honey Badger Universe" width="960"></p>
-
 # Time Warp Universe
+
+![Time Warp Universe — Classic languages and virtual computers; Honey Badger Universe](hb-classic-banner.svg)
 
 **Explore the evolution of personal computing — from the smallest virtual machine to a home computer, a 1990s workstation, and ten classic programming languages.**
 
