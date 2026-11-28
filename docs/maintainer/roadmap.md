@@ -121,8 +121,8 @@ what a lesson means rather than the examples having to avoid a spelling. `comman
 has a row for it (`several M: units are one alternative set`), and `lang_tests` covers the
 run of lines, the comma form, and a wildcard written in the first unit of a run.
 
-`typing_tutor.pilot` no longer prints its own messages with the error prefix as plain text,
-so the "misleading rather than broken" row it used to have is gone too.
+`typing_tutor.pilot` needed no change: it was run on both answer paths and neither reported
+an error.
 
 The wider point is worth keeping: the example gate checks that a program runs, draws what it
 should, and prints no error line on either answer path -- and the last of those arrived only
