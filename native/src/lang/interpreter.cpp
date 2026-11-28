@@ -499,7 +499,7 @@ void Interpreter::run() {
 }
 
 bool Interpreter::execute_statement(std::string_view text) {
-    // `SQL ...` is the Studio's extension, not a language's statement: every
+    // `SQL ...` is the application's extension, not a language's statement: every
     // line-by-line language gets it from this one place, so BASIC, COMAL, REXX
     // and the rest cannot drift into four spellings of the same idea.
     if (run_sql_statement(text)) {

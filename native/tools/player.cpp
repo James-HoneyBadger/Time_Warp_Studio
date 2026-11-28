@@ -288,12 +288,12 @@ private:
 int main(int argc, char** argv) {
     QApplication app{argc, argv};
     QCoreApplication::setApplicationName(QStringLiteral("Time Warp Player"));
-    QCoreApplication::setOrganizationName(QStringLiteral("Time Warp Studio"));
+    QCoreApplication::setOrganizationName(QStringLiteral("TimeWarpUniverse"));
     QCoreApplication::setApplicationVersion(QString::fromLatin1(TIME_WARP_VERSION));
 
     QCommandLineParser parser;
     parser.setApplicationDescription(
-        QStringLiteral("Runs one Time Warp Studio program and shows it. Opens an "
+        QStringLiteral("Runs one Time Warp Universe program and shows it. Opens an "
                        "artifact written by --compile, or the source file named "
                        "on the command line."));
     parser.addHelpOption();

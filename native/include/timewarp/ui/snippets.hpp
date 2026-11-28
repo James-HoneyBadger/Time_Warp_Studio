@@ -38,7 +38,7 @@ struct Snippet {
 };
 
 /// Where the catalogue lives: `TIME_WARP_SNIPPETS` when it names a file, else
-/// `share/time-warp-studio/snippets.json` beside the binary, else the checkout's
+/// `share/time-warp-universe/snippets.json` beside the binary, else the checkout's
 /// `native/share/snippets.json`. Empty when none of those exist.
 [[nodiscard]] QString snippetRoot();
 

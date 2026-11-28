@@ -50,7 +50,7 @@ EM_JS(int, tw_mount_projects, (), {
         }
         FS.mount(IDBFS, {}, '/home/web_user');
     } catch (error) {
-        console.error('Time Warp Studio: could not mount the project volume', error);
+        console.error('Time Warp Universe: could not mount the project volume', error);
         return 0;
     }
     return 1;
@@ -62,7 +62,7 @@ EM_JS(int, tw_mount_projects, (), {
 /// built, and lets a flush yield to browser events while IndexedDB completes the write.
 EM_ASYNC_JS(int, tw_sync_projects, (int populate), {
     if (window.timeWarpStorageSyncing) {
-        console.error('Time Warp Studio: another storage sync is still in progress');
+        console.error('Time Warp Universe: another storage sync is still in progress');
         return 0;
     }
     window.timeWarpStorageSyncing = true;
@@ -71,7 +71,7 @@ EM_ASYNC_JS(int, tw_sync_projects, (int populate), {
             FS.syncfs(populate !== 0, resolve);
         });
         if (error) {
-            console.error('Time Warp Studio: project storage sync failed', error);
+            console.error('Time Warp Universe: project storage sync failed', error);
             return 0;
         }
         if (populate !== 0 && !FS.analyzePath('/home/web_user/projects').exists) {
@@ -79,7 +79,7 @@ EM_ASYNC_JS(int, tw_sync_projects, (int populate), {
         }
         return 1;
     } catch (error) {
-        console.error('Time Warp Studio: project storage is not mounted', error);
+        console.error('Time Warp Universe: project storage is not mounted', error);
         return 0;
     } finally {
         window.timeWarpStorageSyncing = false;
@@ -96,7 +96,7 @@ EM_JS(void, tw_sync_projects_async, (), {
         FS.syncfs(false, function (error) {
             window.timeWarpStorageSyncing = false;
             if (error) {
-                console.error('Time Warp Studio: automatic storage sync failed', error);
+                console.error('Time Warp Universe: automatic storage sync failed', error);
                 if (typeof window.timeWarpStorageStatus === 'function') {
                     window.timeWarpStorageStatus(
                         'Automatic browser storage save failed; changes may not survive a reload.',
@@ -108,7 +108,7 @@ EM_JS(void, tw_sync_projects_async, (), {
         });
     } catch (error) {
         window.timeWarpStorageSyncing = false;
-        console.error('Time Warp Studio: could not start automatic storage sync', error);
+        console.error('Time Warp Universe: could not start automatic storage sync', error);
         if (typeof window.timeWarpStorageStatus === 'function') {
             window.timeWarpStorageStatus(
                 'Could not start automatic browser storage save; changes may not survive a reload.',
@@ -137,12 +137,12 @@ EM_JS(void, tw_watch_unload, (), {
             FS.syncfs(false, function (error) {
                 window.timeWarpStorageSyncing = false;
                 if (error) {
-                    console.error('Time Warp Studio: could not flush on unload', error);
+                    console.error('Time Warp Universe: could not flush on unload', error);
                 }
             });
         } catch (error) {
             window.timeWarpStorageSyncing = false;
-            console.error('Time Warp Studio: could not flush on unload', error);
+            console.error('Time Warp Universe: could not flush on unload', error);
         }
     });
 });

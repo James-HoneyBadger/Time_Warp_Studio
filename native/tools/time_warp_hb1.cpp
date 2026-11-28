@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// Time Warp HB-1's entry point: a machine of its own, not a mode of the Studio.
+// Time Warp HB-1's entry point: a machine of its own, not a mode of the application.
 
 #include "timewarp/ui/app.hpp"
 #include "timewarp/ui/retro_computer.hpp"

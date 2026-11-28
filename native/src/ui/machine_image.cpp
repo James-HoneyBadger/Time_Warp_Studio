@@ -56,7 +56,7 @@ QJsonObject MachineImage::toJson() const {
     QJsonObject root;
     root.insert(QString::fromLatin1(kFormatKey), kFormat);
     root.insert(QString::fromLatin1(kWrittenByKey),
-                QStringLiteral("Time Warp Studio HB-1 machine image"));
+                QStringLiteral("Time Warp Universe HB-1 machine image"));
     root.insert(QStringLiteral("name"), name);
     root.insert(QStringLiteral("language"), language);
     root.insert(QStringLiteral("mode"), mode);

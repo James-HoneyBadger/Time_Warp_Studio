@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// The Studio's SQL database: one SQLite connection, one lock, one result type.
+// The application's SQL database: one SQLite connection, one lock, one result type.
 //
 // SQLite is an embedded database, which is the right shape for a teaching IDE:
 // a learner's database is a file they can copy, back up or hand in, and there is

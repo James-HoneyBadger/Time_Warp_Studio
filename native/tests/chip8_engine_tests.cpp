@@ -2,7 +2,7 @@
 //
 // The CHIP-8 engine's suite: the assembler, and the machine the listing runs on.
 //
-// CHIP-8 is its own application rather than one of the Studio's languages, so its
+// CHIP-8 is its own application rather than one of the application's languages, so its
 // cases have a binary of their own and the engine is called directly instead of
 // through the registry.
 

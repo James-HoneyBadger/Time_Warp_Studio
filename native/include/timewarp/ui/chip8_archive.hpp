@@ -2,7 +2,7 @@
 //
 // The one download this application offers: a homebrew CHIP-8 archive.
 //
-// The Studio still ships no third-party ROMs, and this does not change that. What it
+// The application still ships no third-party ROMs, and this does not change that. What it
 // changes is who does the fetching, and when: a person presses a button, reads what
 // is about to be downloaded and from where, and gets those files in their own data
 // directory. The repository stays legally as it was.

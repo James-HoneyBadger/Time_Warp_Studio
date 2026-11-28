@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the Studio if it is missing or out of date, then run it.
+# Build the application if it is missing or out of date, then run it.
 #
 #   ./run.sh                         an empty workspace
 #   ./run.sh Examples/logo/mandala.logo

@@ -5,7 +5,7 @@
 // The machine itself is `timewarp::hb2::Machine`, and it is Qt-free on purpose -- the
 // harness and the suite run it with no display. This is the glass: it paints the
 // framebuffer the chip composed, hands the keyboard to the machine's own key device,
-// plays the four-channel mixer through the Studio's speaker, and puts the prompt and
+// plays the four-channel mixer through the application's speaker, and puts the prompt and
 // the monitor on pages beside the screen.
 //
 // It is a machine window rather than a mode of the editor for the same reason the

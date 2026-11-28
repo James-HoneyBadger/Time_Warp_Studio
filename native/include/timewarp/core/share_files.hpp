@@ -48,9 +48,9 @@ namespace timewarp::core {
         return {};
     }
     for (const QString& candidate :
-         {app_dir + QStringLiteral("/../share/time-warp-studio/") + name,
+         {app_dir + QStringLiteral("/../share/time-warp-universe/") + name,
           app_dir + QStringLiteral("/../share/") + name,
-          app_dir + QStringLiteral("/../Resources/share/time-warp-studio/") + name,
+          app_dir + QStringLiteral("/../Resources/share/time-warp-universe/") + name,
           app_dir + QStringLiteral("/../../native/share/") + name}) {
         if (QFileInfo{candidate}.isFile()) {
             return QFileInfo{candidate}.absoluteFilePath();

@@ -11,8 +11,8 @@
   and the release page is where the current ones are.
 -->
 <component type="desktop-application">
-  <id>org.honeybadger.TimeWarpStudio</id>
-  <name>Time Warp Studio</name>
+  <id>org.honeybadger.TimeWarpUniverse</id>
+  <name>Time Warp Universe</name>
   <summary>An old-school programming environment with ten languages</summary>
 
   <metadata_license>CC0-1.0</metadata_license>
@@ -20,7 +20,7 @@
 
   <description>
     <p>
-      Time Warp Studio is a workbench for old-school programming: BASIC, APL, Logo,
+      Time Warp Universe is a workbench for old-school programming: BASIC, APL, Logo,
       PILOT, FOCAL, Scheme, COMAL, REXX, Smalltalk and Forth in one window, each
       with an editor, a debugger and turtle graphics. Every language runs natively
       inside the application.
@@ -28,16 +28,16 @@
     <p>
       A checked curriculum of 20 lessons and 60 checkpoints ships with it for
       teaching, and the whole application is offline: it makes no network call of
-      its own.
+      its own. Formerly called Time Warp Studio.
     </p>
   </description>
 
-  <launchable type="desktop-id">org.honeybadger.TimeWarpStudio.desktop</launchable>
+  <launchable type="desktop-id">org.honeybadger.TimeWarpUniverse.desktop</launchable>
 
-  <url type="homepage">https://github.com/James-HoneyBadger/Time_Warp_Studio</url>
-  <url type="bugtracker">https://github.com/James-HoneyBadger/Time_Warp_Studio/issues</url>
-  <url type="vcs-browser">https://github.com/James-HoneyBadger/Time_Warp_Studio</url>
-  <url type="help">https://github.com/James-HoneyBadger/Time_Warp_Studio/blob/main/docs/USER_GUIDE.md</url>
+  <url type="homepage">https://github.com/James-HoneyBadger/Time_Warp_Universe</url>
+  <url type="bugtracker">https://github.com/James-HoneyBadger/Time_Warp_Universe/issues</url>
+  <url type="vcs-browser">https://github.com/James-HoneyBadger/Time_Warp_Universe</url>
+  <url type="help">https://github.com/James-HoneyBadger/Time_Warp_Universe/blob/main/docs/INDEX.md</url>
 
   <developer id="org.honeybadger">
     <name>James Temple</name>

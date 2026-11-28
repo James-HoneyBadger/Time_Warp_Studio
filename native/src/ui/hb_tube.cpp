@@ -127,7 +127,7 @@ QRect HbTube::cellRect(int row, int column) const {
 QString HbTube::toCharset(const QString& text) {
     // A tube has 256 character codes and no glyph for an emoji or a typographic
     // dash. A machine of the period had the same problem and solved it the same way:
-    // a translation table. The Studio's engines prefix messages with an emoji, so a
+    // a translation table. The application's engines prefix messages with an emoji, so a
     // leading one is dropped rather than shown as `?Error`, and the punctuation that
     // appears in the machine's own banner becomes its ASCII twin.
     QString out;

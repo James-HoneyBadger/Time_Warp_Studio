@@ -29,14 +29,14 @@
 # docs, the desktop entry and the icon -- so the package is simply those paths.
 # The version was read at the top of this file, before any of that needed it.
 
-set(CPACK_PACKAGE_NAME "time-warp-studio")
+set(CPACK_PACKAGE_NAME "time-warp-universe")
 set(CPACK_PACKAGE_VENDOR "James Temple")
 set(CPACK_PACKAGE_CONTACT "James Temple <james@honey-badger.org>")
 set(CPACK_PACKAGE_VERSION "${TIME_WARP_PACKAGE_VERSION}")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY
     "Old-school programming environment: ten languages, an IDE, and three complete machines")
 set(CPACK_PACKAGE_DESCRIPTION
-    "Time Warp Studio is a workbench for old-school programming: BASIC, APL, Logo, \
+    "Time Warp Universe is a workbench for old-school programming: BASIC, APL, Logo, \
 PILOT, FOCAL, Forth, Scheme, COMAL, REXX and Smalltalk in one window, each with an \
 integrated turtle-graphics canvas and a debugger. Inside it are three complete \
 machines: the HB-1, a bespoke 1982 home computer from a parallel universe with a \
@@ -88,7 +88,7 @@ endif()
 # The same pin as the DEB's, for a sharper reason: CPackRPM asks rpmbuild for
 # `%{_target_cpu}` and, when the answer does not come back, writes the *system
 # name* instead -- which is how a release produced
-# `time-warp-studio-16.0.0-Linux.rpm`, an architecture no rpm-based system has.
+# `time-warp-universe-16.0.0-Linux.rpm`, an architecture no rpm-based system has.
 # The architecture also becomes rpmbuild's `--target`, so it is not only a file
 # name.
 if(CMAKE_SYSTEM_PROCESSOR MATCHES "x86_64|AMD64|amd64")
@@ -102,7 +102,7 @@ set(CPACK_RPM_PACKAGE_RELEASE "1")
 # And *this* one is what makes the architecture appear in the name at all. Unless
 # `CPACK_RPM_FILE_NAME` is the literal string `RPM-DEFAULT`, CPackRPM falls back
 # to the old format -- `${CPACK_PACKAGE_FILE_NAME}.rpm`, and CPack builds that
-# from the *system name*, hence `time-warp-studio-16.0.0-Linux.rpm`. With
+# from the *system name*, hence `time-warp-universe-16.0.0-Linux.rpm`. With
 # RPM-DEFAULT it stops pinning a name and lets rpmbuild's own
 # `<name>-<version>-<release>.<arch>.rpm` rule apply, where the architecture is
 # the one pinned above.

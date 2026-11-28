@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compile a Time Warp Studio program into a standalone executable.
+# Compile a Time Warp Universe program into a standalone executable.
 #
 #   ./twc Examples/basic/hello.bas -o hello
 #   ./twc Examples/logo/mandala.logo --title "Mandala"
@@ -33,7 +33,7 @@ case "$1" in
     -h|--help)
         printf 'usage: twc <program> [-o|--output <path>] [--force] [--title <text>]\n'
         printf '\nCompiles one program into a standalone executable. The result runs the\n'
-        printf 'program without the Studio and accepts --svg FILE and --db FILE.\n'
+        printf 'program without the application and accepts --svg FILE and --db FILE.\n'
         exit 0
         ;;
 esac

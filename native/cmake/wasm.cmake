@@ -16,7 +16,7 @@ endif()
 
 # The language engines catch exceptions to turn invalid programs into useful
 # output. Emscripten disables exception catching by default, so compile the
-# Studio's C++ code with its JavaScript-based exception support. Qt itself stays
+# application's C++ code with its JavaScript-based exception support. Qt itself stays
 # on the prebuilt package's default exception model.
 add_compile_options(-fexceptions)
 

@@ -386,7 +386,7 @@ public:
     [[nodiscard]] bool sql_available() const noexcept { return static_cast<bool>(sql_callback_); }
 
     /// Optional hardware hooks for standalone machine applications. Without a bus,
-    /// BASIC keeps using its own sparse memory map, as it does in the Studio.
+    /// BASIC keeps using its own sparse memory map, as it does in the application.
     struct MachineBus {
         std::function<std::uint8_t(int address)> peek;
         std::function<bool(int address, std::uint8_t value)> poke;

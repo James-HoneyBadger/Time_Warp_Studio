@@ -1,4 +1,4 @@
-# Time Warp Studio -- top-level convenience targets.
+# Time Warp Universe -- top-level convenience targets.
 #
 # The product is the Qt application in native/. The real build, test and run
 # logic lives in native/Makefile; this file exists so that plain `make` at the
@@ -18,7 +18,7 @@ FORWARDED := build run test test-debug asan clean distclean info test-list \
         tree-check registry-check structure-check
 
 help:
-	@echo "Time Warp Studio"
+	@echo "Time Warp Universe"
 	@echo ""
 	@echo "The IDE is the Qt application in $(NATIVE)/. Targets that forward to it:"
 	@echo "  build         Build the Qt IDE (Release)"

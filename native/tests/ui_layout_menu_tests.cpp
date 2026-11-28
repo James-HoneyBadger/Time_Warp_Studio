@@ -155,7 +155,7 @@ void test_menu_structure() {
     }
     // Debug is absent on purpose: a menu with nothing to put in it is a promise
     // the window cannot keep. Tools is there because the three machines are
-    // applications beside the Studio and each has a launcher.
+    // applications beside the application and each has a launcher.
     TW_CHECK_EQ(titles.join(QLatin1Char('|')).toStdString(),
                 std::string{"&File|&Project|&Edit|&Run|&View|&Tools|&Help"});
 
@@ -179,7 +179,7 @@ void test_menu_structure() {
     }
 }
 
-/// The three machines are applications beside the Studio, not windows inside it.
+/// The three machines are applications beside the application, not windows inside it.
 /// The entries are the documented way to reach them, and each one is connected --
 /// the structure test above cannot see a receiver, only that an action exists.
 void test_the_tools_menu_launches_the_three_machines() {

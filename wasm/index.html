@@ -25,7 +25,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Time Warp Studio</title>
+  <title>Time Warp Universe</title>
   <style>
     /* The canvas is the application: everything else is a strip over it, so the layout
        is a viewport-sized grid with the status bar as the only row that can grow. */
@@ -110,10 +110,10 @@
          the element it is given and treats that element as a QScreen, so this is a
          plain block rather than a canvas the page made itself. -->
     <div id="qt-screen" tabindex="0" role="application"
-         aria-label="Time Warp Studio"></div>
+         aria-label="Time Warp Universe"></div>
     <div id="tw-status" role="status" aria-live="polite">
       <div id="tw-spinner" aria-hidden="true"></div>
-      <span id="tw-status-text">Loading Time Warp Studio…</span>
+      <span id="tw-status-text">Loading Time Warp Universe…</span>
     </div>
   </div>
 
@@ -170,7 +170,7 @@
         statusText.textContent = message;
         // The whole message in the console as well: the bar is one line, and the reason
         // an Emscripten module failed to load is usually four.
-        console.error("Time Warp Studio: " + message);
+        console.error("Time Warp Universe: " + message);
       }
 
       // The threaded module asks for `SharedArrayBuffer` before it can draw anything,

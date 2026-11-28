@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// The SQLite backing a compiled Studio program.
+// The SQLite backing a compiled program.
 //
 // A compiled program that uses `SQL` still needs a database. This is a small
 // executor over the SQLite C API -- columns, rows, a change count, and the same
@@ -8,7 +8,7 @@
 // chooses the file at run time; without it the program uses `TIME_WARP_SQL_DB`,
 // and without either it gets a scratch database that lasts for one run.
 //
-// Only plain SQLite is linked: no Qt, no Studio.
+// Only plain SQLite is linked: no Qt, no IDE.
 
 #pragma once
 

@@ -63,7 +63,7 @@ EM_ASYNC_JS(char*, tw_fetch_text, (const char* urlUtf8), {
         stringToUTF8(text, buffer, bytes);
         return buffer;
     } catch (error) {
-        console.error('Time Warp Studio: could not fetch notebook', error);
+        console.error('Time Warp Universe: could not fetch notebook', error);
         return 0;
     }
 });

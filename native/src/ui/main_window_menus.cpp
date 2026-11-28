@@ -541,7 +541,7 @@ void MainWindow::buildMenuBar() {
     // -- Tools -------------------------------------------------------------
     //
     // The machines are applications of their own, not windows of this one, so each
-    // entry starts the executable built beside the Studio. A build that did not
+    // entry starts the executable built beside the application. A build that did not
     // produce it says so rather than offering an entry that does nothing.
     QMenu* tools = bar->addMenu(tr("&Tools"));
     tools->setObjectName(QStringLiteral("toolsMenu"));
@@ -600,15 +600,16 @@ void MainWindow::buildMenuBar() {
     // its own so the two cannot disagree about which key opens the table.
     add(help, tr("&Keyboard Shortcuts"), {}, [this] { showShortcutHelp(); })
         ->setObjectName(QStringLiteral("shortcutsAction"));
-    add(help, tr("&About Time Warp Studio"), {}, [this] {
+    add(help, tr("&About Time Warp Universe"), {}, [this] {
         QMessageBox::about(
-            this, tr("About Time Warp Studio"),
-            tr("<b>Time Warp Studio</b> %1"
+            this, tr("About Time Warp Universe"),
+            tr("<b>Time Warp Universe</b> %1"
                "<p>A programming environment for ten languages: BASIC, APL, Logo, "
                "PILOT, FOCAL, Scheme, COMAL, REXX, Smalltalk and Forth, with an "
                "integrated turtle graphics canvas."
                "<p>Everything runs in this process: no account, no telemetry, and "
-               "nothing sent unless you ask it to.")
+               "nothing sent unless you ask it to."
+               "<p>Formerly called Time Warp Studio.")
                 .arg(timewarp::ui::version()));
     });
     add(help, tr("About &Qt"), {}, [this] { QMessageBox::aboutQt(this); });

@@ -2,7 +2,7 @@
 //
 // Draws the application icon and writes it in the one format the package uses:
 //
-//   packaging/linux/time-warp-studio.png     the desktop entry's icon
+//   packaging/linux/time-warp-universe.png     the desktop entry's icon
 //
 // This is the C++ successor to `Scripts/generate_icon.py`, and it draws the same
 // design from the same geometry: a dark field, ten concentric rings (one per
@@ -242,7 +242,7 @@ struct IconFile {
         return std::nullopt;
     }
     std::vector<IconFile> files;
-    files.push_back({fs::path{"packaging"} / "linux" / "time-warp-studio.png", *png});
+    files.push_back({fs::path{"packaging"} / "linux" / "time-warp-universe.png", *png});
     return files;
 }
 

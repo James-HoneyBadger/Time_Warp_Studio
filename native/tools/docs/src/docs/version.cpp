@@ -134,9 +134,9 @@ std::optional<std::string> updated_text(const Copy& copy, const std::string& con
         return no_match();
     }
 
-    // `(?m)^## Time Warp Studio v[0-9.]+ ` -- the architecture guide's title, which
+    // `(?m)^## Time Warp Universe v[0-9.]+ ` -- the architecture guide's title, which
     // is the one heading that states the version.
-    constexpr std::string_view kTitle = "## Time Warp Studio v";
+    constexpr std::string_view kTitle = "## Time Warp Universe v";
     for (std::size_t at = content.find(kTitle); at != std::string::npos;
          at = content.find(kTitle, at + 1)) {
         if (at != 0 && content[at - 1] != '\n') {

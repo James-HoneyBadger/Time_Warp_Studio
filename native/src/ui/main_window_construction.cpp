@@ -89,7 +89,7 @@ using namespace detail;
 
 MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     setObjectName(QStringLiteral("mainWindow"));
-    setWindowTitle(tr("Time Warp Studio v%1").arg(TIME_WARP_VERSION));
+    setWindowTitle(tr("Time Warp Universe v%1").arg(TIME_WARP_VERSION));
     setMinimumSize(kMinimumWindowWidth, kMinimumWindowHeight);
     // Before the widget tree: the first document is created while the UI is being
     // built, and it has to be born with the user's font and tab width rather than

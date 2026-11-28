@@ -71,7 +71,7 @@ timewarp_enable_warnings(time_warp_gates)
 # ---------------------------------------------------------------------------
 #
 # `time_warp_icon` draws the application icon and writes the committed asset the
-# package carries -- `packaging/linux/time-warp-studio.png`.
+# package carries -- `packaging/linux/time-warp-universe.png`.
 # It replaced `Scripts/generate_icon.py`, and it is the one tool here that links
 # no Qt at all: its only dependency is zlib, for the CRC-32 and the deflate stream
 # a PNG is made of. `--check` compares what it would write with what is on disk so

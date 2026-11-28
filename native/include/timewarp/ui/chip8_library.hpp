@@ -3,7 +3,7 @@
 // The CHIP-8 ROM library: a folder of programs the user supplies, and the dialog
 // that browses it.
 //
-// Time Warp Studio ships no third-party ROMs. Most CHIP-8 programs that circulate
+// Time Warp Universe ships no third-party ROMs. Most CHIP-8 programs that circulate
 // online are somebody else's copyright, and several are unlicensed ports of games
 // that still are; bundling them would be redistribution the project has no right
 // to. The library is the lawful half: the user points it at a folder they have the

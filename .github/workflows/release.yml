@@ -40,7 +40,7 @@ env:
   QT_QPA_PLATFORM: offscreen
   # `IMAGE_NAME` is not set here: `github.repository` keeps the case of the owner
   # and the repository, and an OCI repository name must be lowercase, so
-  # `ghcr.io/James-HoneyBadger/Time_Warp_Studio` gets all the way to buildx and
+  # `ghcr.io/James-HoneyBadger/Time_Warp_Universe` gets all the way to buildx and
   # fails there ("repository name must be lowercase"). Each job that needs it
   # lowercases it into `GITHUB_ENV` first, and names the image after the product
   # rather than the repository -- see the step.
@@ -184,12 +184,12 @@ jobs:
       - name: Package
         run: |
           version="${{ needs.verify.outputs.version }}"
-          name="time-warp-studio-${version}-linux-${{ matrix.arch }}"
+          name="time-warp-universe-${version}-linux-${{ matrix.arch }}"
           mkdir -p "dist/$name"
           # The payload is the staged tree, minus the leading `stage/`, plus the
           # files that make it usable without the repository -- the licence and
           # the two READMEs. The example programs are already in the staged tree,
-          # at /usr/share/time-warp-studio/examples, because the tarball is
+          # at /usr/share/time-warp-universe/examples, because the tarball is
           # unpacked into `/` and the install tree is what it ships.
           cp -a stage/usr "dist/$name/"
           cp LICENSE README.md "dist/$name/"
@@ -206,7 +206,7 @@ jobs:
           cd native/build
           cpack -G "DEB;RPM"
           cd ../..
-          mv native/build/time-warp-studio_*.deb native/build/time-warp-studio-*.rpm dist/ 2>/dev/null || true
+          mv native/build/time-warp-universe_*.deb native/build/time-warp-universe-*.rpm dist/ 2>/dev/null || true
           # One file per artifact, matching the tarball's: a single combined
           # checksum file is one more thing to open before you can verify a
           # download.
@@ -242,10 +242,10 @@ jobs:
           if [ -x /usr/lib/qt6/bin/qmake ]; then
             export QMAKE=/usr/lib/qt6/bin/qmake
           fi
-          export OUTPUT="Time_Warp_Studio-${version}-x86_64.AppImage"
+          export OUTPUT="Time_Warp_Universe-${version}-x86_64.AppImage"
           ./linuxdeploy --appdir AppDir --plugin qt \
-            --desktop-file AppDir/usr/share/applications/time-warp-studio.desktop \
-            --icon-file AppDir/usr/share/icons/hicolor/256x256/apps/time-warp-studio.png \
+            --desktop-file AppDir/usr/share/applications/time-warp-universe.desktop \
+            --icon-file AppDir/usr/share/icons/hicolor/256x256/apps/time-warp-universe.png \
             --output appimage
           mv ./*.AppImage "dist/$OUTPUT"
           ( cd dist && sha256sum "$OUTPUT" > "$OUTPUT.sha256" )
@@ -294,13 +294,13 @@ jobs:
       - name: Build
         uses: flatpak/flatpak-github-actions/flatpak-builder@79327416609af08178ad73b352877e51450790b3 # v6
         with:
-          bundle: Time_Warp_Studio-${{ needs.verify.outputs.version }}-x86_64.flatpak
-          manifest-path: packaging/flatpak/org.honeybadger.TimeWarpStudio.yml
+          bundle: Time_Warp_Universe-${{ needs.verify.outputs.version }}-x86_64.flatpak
+          manifest-path: packaging/flatpak/org.honeybadger.TimeWarpUniverse.yml
           cache-key: flatpak-builder-${{ hashFiles('native/**', 'packaging/flatpak/**') }}
 
       - name: Checksum the bundle
-        run: sha256sum "Time_Warp_Studio-${{ needs.verify.outputs.version }}-x86_64.flatpak" > \
-          "Time_Warp_Studio-${{ needs.verify.outputs.version }}-x86_64.flatpak.sha256"
+        run: sha256sum "Time_Warp_Universe-${{ needs.verify.outputs.version }}-x86_64.flatpak" > \
+          "Time_Warp_Universe-${{ needs.verify.outputs.version }}-x86_64.flatpak.sha256"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -327,7 +327,7 @@ jobs:
       - name: Work out the image names
         run: |
           owner="${GITHUB_REPOSITORY_OWNER,,}"
-          echo "IMAGE_NAME=ghcr.io/${owner}/time-warp-studio" >> "$GITHUB_ENV"
+          echo "IMAGE_NAME=ghcr.io/${owner}/time-warp-universe" >> "$GITHUB_ENV"
           echo "ALIAS_IMAGE_NAME=ghcr.io/${owner}/time_warp_studio" >> "$GITHUB_ENV"
 
       - name: Log in to GitHub Packages
@@ -367,7 +367,7 @@ jobs:
             ${{ env.ALIAS_IMAGE_NAME }}:${{ needs.verify.outputs.version }}
             ${{ env.ALIAS_IMAGE_NAME }}:latest
           labels: |
-            org.opencontainers.image.title=Time Warp Studio
+            org.opencontainers.image.title=Time Warp Universe
             org.opencontainers.image.description=An old-school programming environment: ten languages and a full IDE
             org.opencontainers.image.version=${{ needs.verify.outputs.version }}
             org.opencontainers.image.licenses=AGPL-3.0-only
@@ -397,7 +397,7 @@ jobs:
       - name: Work out the image names
         run: |
           owner="${GITHUB_REPOSITORY_OWNER,,}"
-          echo "IMAGE_NAME=ghcr.io/${owner}/time-warp-studio" >> "$GITHUB_ENV"
+          echo "IMAGE_NAME=ghcr.io/${owner}/time-warp-universe" >> "$GITHUB_ENV"
           echo "ALIAS_IMAGE_NAME=ghcr.io/${owner}/time_warp_studio" >> "$GITHUB_ENV"
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -439,11 +439,11 @@ jobs:
 
           | If you… | Download | What happens |
           | --- | --- | --- |
-          | just want to try it, on Intel/AMD | \`Time_Warp_Studio-${version}-x86_64.AppImage\` | One file. Make it executable and double-click it. Nothing is installed and no root password is asked for. |
-          | want it sandboxed, with its own Qt, on any distribution | \`Time_Warp_Studio-${version}-x86_64.flatpak\` | \`flatpak install ./Time_Warp_Studio-${version}-x86_64.flatpak\`, then run **Time Warp Studio** from the menu. The runtime is shared with the other Flatpaks you have. |
-          | use Ubuntu, Debian, Mint or Pop!_OS | \`time-warp-studio_${version}_amd64.deb\` (or \`_arm64.deb\`) | Double-click it, or \`sudo apt install ./time-warp-studio_${version}_amd64.deb\`. Appears in the application menu. |
-          | use Fedora, RHEL or openSUSE | \`time-warp-studio-${version}-1.x86_64.rpm\` (or \`.aarch64.rpm\`) | \`sudo dnf install ./time-warp-studio-${version}-1.x86_64.rpm\` |
-          | want no desktop integration, or you are on Linux arm64 | \`time-warp-studio-${version}-linux-<arch>.tar.gz\` | \`tar -xzf time-warp-studio-${version}-linux-<arch>.tar.gz -C / --strip-components=1\` |
+          | just want to try it, on Intel/AMD | \`Time_Warp_Universe-${version}-x86_64.AppImage\` | One file. Make it executable and double-click it. Nothing is installed and no root password is asked for. |
+          | want it sandboxed, with its own Qt, on any distribution | \`Time_Warp_Universe-${version}-x86_64.flatpak\` | \`flatpak install ./Time_Warp_Universe-${version}-x86_64.flatpak\`, then run **Time Warp Universe** from the menu. The runtime is shared with the other Flatpaks you have. |
+          | use Ubuntu, Debian, Mint or Pop!_OS | \`time-warp-universe_${version}_amd64.deb\` (or \`_arm64.deb\`) | Double-click it, or \`sudo apt install ./time-warp-universe_${version}_amd64.deb\`. Appears in the application menu. |
+          | use Fedora, RHEL or openSUSE | \`time-warp-universe-${version}-1.x86_64.rpm\` (or \`.aarch64.rpm\`) | \`sudo dnf install ./time-warp-universe-${version}-1.x86_64.rpm\` |
+          | want no desktop integration, or you are on Linux arm64 | \`time-warp-universe-${version}-linux-<arch>.tar.gz\` | \`tar -xzf time-warp-universe-${version}-linux-<arch>.tar.gz -C / --strip-components=1\` |
           | want it in a container | \`${IMAGE_NAME}:${version}\` | \`docker run --rm -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix ${IMAGE_NAME}:${version}\` |
 
           Checksums are beside every file (\`.sha256\`). The AppImage needs glibc
@@ -468,7 +468,7 @@ jobs:
           fi
 
           gh release create "$tag" \
-            --title "Time Warp Studio $version" \
+            --title "Time Warp Universe $version" \
             --notes-file release-notes.md \
             dist/*.tar.gz dist/*.deb dist/*.rpm dist/*.AppImage dist/*.flatpak \
             dist/*.sha256

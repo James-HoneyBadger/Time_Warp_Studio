@@ -244,7 +244,7 @@ GalleryDialog::GalleryDialog(QWidget* parent) : QDialog(parent) {
 
     auto* layout = new QVBoxLayout{this};
     auto* hint = new QLabel{
-        tr("Every program that ships with the Studio. Double-click one to open it."), this};
+        tr("Every program that ships with the application. Double-click one to open it."), this};
     hint->setWordWrap(true);
     layout->addWidget(hint);
 

@@ -196,7 +196,7 @@ void ArchiveFetcher::requestNext() {
     request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
                          QNetworkRequest::NoLessSafeRedirectPolicy);
     request.setHeader(QNetworkRequest::UserAgentHeader,
-                      QStringLiteral("TimeWarpStudio/%1 (+CHIP-8 archive)")
+                      QStringLiteral("TimeWarpUniverse/%1 (+CHIP-8 archive)")
                           .arg(QLatin1String{TIME_WARP_VERSION}));
     request.setTransferTimeout(30000);
     if (request.url().isEmpty()) {

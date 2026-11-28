@@ -275,7 +275,7 @@ Hb2Window::Hb2Window(QWidget* parent)
     setWindowTitle(tr("\U0001F5A5 HB-2 Model 92"));
     resize(880, 640);
 
-    // The machine keeps its disk, its cassette and its bay beside the Studio's other
+    // The machine keeps its disk, its cassette and its bay beside the application's other
     // user data, so what was typed at it is there next time.
     const QString home = timewarp::ui::dataDirFor(QStringLiteral("hb2"));
     if (!home.isEmpty()) {
@@ -597,7 +597,7 @@ void Hb2Window::mixAudio() {
     }
     const std::vector<std::uint8_t> frame = audio.mix(368);
     pcm_.insert(pcm_.end(), frame.begin(), frame.end());
-    // Half a second at a time: the Studio's speaker is a player process, so handing it
+    // Half a second at a time: the application's speaker is a player process, so handing it
     // sixty buffers a second would be worse than the sound.
     if (pcm_.size() >= 11025) {
         sound_->playPcm(pcm_, timewarp::hb2::Audio::kSampleRate);

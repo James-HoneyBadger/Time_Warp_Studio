@@ -119,7 +119,7 @@ void test_window_frame_properties() {
     MainWindow window;
 
     TW_CHECK_EQ(window.minimumSize(), QSize(900, 600));
-    TW_CHECK(window.windowTitle().startsWith(QStringLiteral("Time Warp Studio v")));
+    TW_CHECK(window.windowTitle().startsWith(QStringLiteral("Time Warp Universe v")));
     TW_CHECK_EQ(window.objectName(), QStringLiteral("mainWindow"));
     // One stylesheet, scoped by object name, so it must be present.
     TW_CHECK(!window.styleSheet().isEmpty());
@@ -338,18 +338,18 @@ void test_the_desktop_entry_follows_the_packaging() {
     announce("identity: the desktop entry");
     qunsetenv("FLATPAK_ID");
     timewarp::ui::applyApplicationIdentity();
-    TW_CHECK_EQ(QGuiApplication::desktopFileName(), QStringLiteral("time-warp-studio"));
+    TW_CHECK_EQ(QGuiApplication::desktopFileName(), QStringLiteral("time-warp-universe"));
 
-    qputenv("FLATPAK_ID", QByteArray{"org.honey-badger.TimeWarpStudio"});
+    qputenv("FLATPAK_ID", QByteArray{"org.honey-badger.TimeWarpUniverse"});
     timewarp::ui::applyApplicationIdentity();
     TW_CHECK_EQ(QGuiApplication::desktopFileName(),
-                QStringLiteral("org.honey-badger.TimeWarpStudio"));
+                QStringLiteral("org.honey-badger.TimeWarpUniverse"));
 
     // An empty variable is the same as none: a session that exports an empty string
     // must not leave the window with no desktop entry at all.
     qputenv("FLATPAK_ID", QByteArray{});
     timewarp::ui::applyApplicationIdentity();
-    TW_CHECK_EQ(QGuiApplication::desktopFileName(), QStringLiteral("time-warp-studio"));
+    TW_CHECK_EQ(QGuiApplication::desktopFileName(), QStringLiteral("time-warp-universe"));
 }
 
 void test_function_key_bar_is_fixed_height() {    announce("function key bar");

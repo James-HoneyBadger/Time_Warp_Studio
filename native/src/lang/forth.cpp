@@ -809,7 +809,7 @@ void ForthMachine::run_primitive(Primitive primitive, const char* name) {
         case Primitive::Poke: {
             // `POKE ( value address -- )`. On a machine with a bus the write lands in
             // the machine's own memory, which is what makes a ROM a language of *this*
-            // computer rather than a program running beside it; in the Studio it goes
+            // computer rather than a program running beside it; in the application it goes
             // to the program's own 64K, so a poke and a peek still agree.
             const long long address = pop(name);
             const long long value = pop(name);

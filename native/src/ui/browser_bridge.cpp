@@ -26,7 +26,7 @@ EM_JS(int, tw_browser_download,
               setTimeout(function () { URL.revokeObjectURL(url); }, 0);
               return 1;
           } catch (error) {
-              console.error('Time Warp Studio: download failed', error);
+              console.error('Time Warp Universe: download failed', error);
               return 0;
           }
       });

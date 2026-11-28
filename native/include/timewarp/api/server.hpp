@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// The Studio's automation API: JSON-RPC 2.0 over newline-delimited JSON.
+// The application's automation API: JSON-RPC 2.0 over newline-delimited JSON.
 //
 // The surface is deliberately transport-neutral. `time_warp_api` speaks it on
 // stdin/stdout, which is enough for a shell pipeline, a test, or an editor

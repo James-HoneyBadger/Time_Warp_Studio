@@ -14,12 +14,12 @@
 # an Arch base could only ever be amd64: an ARM laptop or a Raspberry Pi had to
 # emulate every instruction.
 #
-#   docker build -f packaging/docker/Dockerfile -t time-warp-studio .
-#   docker run --rm -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix time-warp-studio
+#   docker build -f packaging/docker/Dockerfile -t time-warp-universe .
+#   docker run --rm -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix time-warp-universe
 #
 # Headless, for a teacher rendering pictures from a script:
 #
-#   docker run --rm -v "$PWD:/work" time-warp-studio \
+#   docker run --rm -v "$PWD:/work" time-warp-universe \
 #     --run --export /work/mandala.png /work/mandala.logo
 
 FROM ubuntu:24.04 AS build
@@ -63,7 +63,7 @@ FROM ubuntu:24.04
 # `LABEL` below runs in this one.
 ARG VERSION=0.0.0
 
-LABEL org.opencontainers.image.title="Time Warp Studio" \
+LABEL org.opencontainers.image.title="Time Warp Universe" \
       org.opencontainers.image.description="An old-school programming environment: ten languages and a full IDE" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
       org.opencontainers.image.version="${VERSION}"
@@ -94,10 +94,10 @@ RUN userdel --remove ubuntu 2>/dev/null || true; \
 
 COPY --from=build /out/usr /usr
 # The example programs are already in that tree, at
-# /usr/share/time-warp-studio/examples, because the install rules carry them --
+# /usr/share/time-warp-universe/examples, because the install rules carry them --
 # which is also where File > Open Example looks. Copying /src/Examples over the
 # top as well would be a second source of truth for one set of files.
-COPY --from=build /src/LICENSE /usr/share/licenses/time-warp-studio/LICENSE
+COPY --from=build /src/LICENSE /usr/share/licenses/time-warp-universe/LICENSE
 
 # A library the binary links and this stage forgot fails here, as a build that
 # names it, rather than in a user's `docker run`.

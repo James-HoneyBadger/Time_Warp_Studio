@@ -55,10 +55,10 @@ QString examplesDir() {
         return QFileInfo{from_environment}.absoluteFilePath();
     }
     const QString app_dir = QApplication::applicationDirPath();
-    // `bin/time_warp_ide` -> `share/time-warp-studio/examples`, which is the
+    // `bin/time_warp_ide` -> `share/time-warp-universe/examples`, which is the
     // destination CMakeLists.txt installs them to.
     const QString installed =
-        app_dir + QStringLiteral("/../share/time-warp-studio/examples");
+        app_dir + QStringLiteral("/../share/time-warp-universe/examples");
     if (QFileInfo{installed}.isDir()) {
         return QFileInfo{installed}.absoluteFilePath();
     }

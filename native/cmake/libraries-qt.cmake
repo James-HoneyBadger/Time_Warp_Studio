@@ -808,20 +808,20 @@ if(TIME_WARP_QT_FOUND)
         # ---- install ------------------------------------------------------
         # Four things have to arrive together for an installed tree to work:
         #   bin/time_warp_ide                         the application
-        #   share/time-warp-studio/                    the examples, the lesson
+        #   share/time-warp-universe/                    the examples, the lesson
         #                                              curriculum and the snippet
         #                                              catalogue, which is where
         #                                              `app_paths.cpp`,
         #                                              `snippets.cpp` and
         #                                              `help_browser.cpp` look
-        #                                              (`../share/time-warp-studio`
+        #                                              (`../share/time-warp-universe`
         #                                              relative to the binary), so an
         #                                              installed build needs no path
         #                                              configuration
         #   share/applications + share/icons           the desktop entry and the
         #                                              icon: the identity of a Linux
         #                                              application
-        #   share/doc/time-warp-studio                 the guides the help window
+        #   share/doc/time-warp-universe                 the guides the help window
         #                                              reads and the licence
         include(GNUInstallDirs)
         set(TIME_WARP_SHARE_DIR "${CMAKE_INSTALL_DATADIR}")
@@ -869,49 +869,49 @@ if(TIME_WARP_QT_FOUND)
         # and a build tree offer the same snippets.
         install(
             FILES ${CMAKE_CURRENT_SOURCE_DIR}/share/snippets.json
-            DESTINATION ${TIME_WARP_SHARE_DIR}/time-warp-studio
+            DESTINATION ${TIME_WARP_SHARE_DIR}/time-warp-universe
         )
         # The curriculum is shipped data too: the Lessons panel and the teacher's
         # command read the same file, so a package and a checkout teach the same
         # course.
         install(
             FILES ${CMAKE_CURRENT_SOURCE_DIR}/share/lessons.json
-            DESTINATION ${TIME_WARP_SHARE_DIR}/time-warp-studio
+            DESTINATION ${TIME_WARP_SHARE_DIR}/time-warp-universe
         )
         # The command table: the Reference page reads it, and it is the same file
         # `time_warp_gates commands` drives, so a package's reference shows what the
         # gate proved. It was development data until the page existed.
         install(
             FILES ${CMAKE_CURRENT_SOURCE_DIR}/share/command_rows.json
-            DESTINATION ${TIME_WARP_SHARE_DIR}/time-warp-studio
+            DESTINATION ${TIME_WARP_SHARE_DIR}/time-warp-universe
         )
         if(TARGET time_warp_chip8)
             install(
                 FILES ${CMAKE_CURRENT_SOURCE_DIR}/share/chip8_archive.json
-                DESTINATION ${TIME_WARP_SHARE_DIR}/time-warp-studio
+                DESTINATION ${TIME_WARP_SHARE_DIR}/time-warp-universe
             )
         endif()
         # The documentation browser reads these. `docsRoot()` looks in
-        # `share/doc/time-warp-studio` first, so a package and a checkout show the
+        # `share/doc/time-warp-universe` first, so a package and a checkout show the
         # same pages; without this rule an installed help window would explain
         # that the documentation is missing.
         install(
             DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../docs/
-            DESTINATION ${TIME_WARP_SHARE_DIR}/doc/time-warp-studio
+            DESTINATION ${TIME_WARP_SHARE_DIR}/doc/time-warp-universe
         )
         # The licence travels with the application rather than in a dialog in
         # front of the disk image (see CPACK_DMG_SLA_USE_RESOURCE_FILE_LICENSE),
         # so this copy is the one a user can read after installing.
         install(
             FILES ${CMAKE_CURRENT_SOURCE_DIR}/../LICENSE
-            DESTINATION ${TIME_WARP_SHARE_DIR}/doc/time-warp-studio
+            DESTINATION ${TIME_WARP_SHARE_DIR}/doc/time-warp-universe
         )
         install(
-            FILES ${CMAKE_CURRENT_SOURCE_DIR}/../packaging/linux/time-warp-studio.desktop
+            FILES ${CMAKE_CURRENT_SOURCE_DIR}/../packaging/linux/time-warp-universe.desktop
             DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
         )
         install(
-            FILES ${CMAKE_CURRENT_SOURCE_DIR}/../packaging/linux/time-warp-studio.png
+            FILES ${CMAKE_CURRENT_SOURCE_DIR}/../packaging/linux/time-warp-universe.png
             DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/256x256/apps
         )
         # The example programs travel with the install tree rather than beside
@@ -923,7 +923,7 @@ if(TIME_WARP_QT_FOUND)
         # contents and gives `examples/logo`, which is the shape the menu reads.
         install(
             DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../Examples/
-            DESTINATION ${TIME_WARP_SHARE_DIR}/time-warp-studio/examples
+            DESTINATION ${TIME_WARP_SHARE_DIR}/time-warp-universe/examples
         )
 
         # ---- Qt on the machine --------------------------------------------

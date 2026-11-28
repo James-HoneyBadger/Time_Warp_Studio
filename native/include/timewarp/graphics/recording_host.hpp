@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// The drawing surface a compiled Studio program carries with it.
+// The drawing surface a compiled program carries with it.
 //
 // A generated executable is not the IDE: there is no window, no canvas and no
 // Qt. What it still has is the turtle, and a program that draws must not exit

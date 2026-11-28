@@ -799,7 +799,7 @@ private:
     /// directories that happened to exist when the window was created.
     void rebuildExamplesMenu();
     /// Starts one of the three machine applications, which are executables beside
-    /// the Studio rather than windows inside it. Returns false when the build did
+    /// the application rather than windows inside it. Returns false when the build did
     /// not produce it, so the caller can say so instead of doing nothing.
     bool launchMachine(const QString& programme, const QString& argument = {});
     /// Opens an example program as a document.

@@ -2,7 +2,7 @@
 //
 // The bulletin board on the other end of the HB-1's telephone line.
 //
-// A 1982 home computer with a modem had one thing the rest of this Studio does not:
+// A 1982 home computer with a modem had one thing the rest of this application does not:
 // other people. The board is local -- a JSON file under `~/.time_warp/bbs` -- because
 // a teaching machine must not need a network to demonstrate what a network was for,
 // and because a board nobody can reach is a better classroom prop than a server

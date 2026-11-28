@@ -1,8 +1,8 @@
-# Time Warp Studio -- native C++/Qt6 IDE
+# Time Warp Universe -- native C++/Qt6 IDE
 #
 #     make                 release build
 #     make debug           debug build, in its own tree so you can keep both
-#     make test            build, then run all 20 test suites
+#     make test            build, then run all 28 test suites
 #     make run             build, then launch the IDE
 #     make screenshot      render the window offscreen to a PNG (no display needed)
 #     make install         install to PREFIX (default /usr/local)
@@ -28,7 +28,7 @@
 #     components exist.
 #   * a compile definition generated from ../VERSION, and the re-configure that
 #     has to happen when that file changes.
-#   * seventeen test binaries registered with CTest, each with its own include
+#   * twenty-eight test binaries registered with CTest, each with its own include
 #     path.
 #
 # All of that lives in CMakeLists.txt and is what CI exercises. Duplicating it

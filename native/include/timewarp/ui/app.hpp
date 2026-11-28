@@ -18,7 +18,7 @@ namespace timewarp::ui {
 ///
 /// **The settings identity is deliberately *not* the removed PySide6 build's.**
 /// That build used `TimeWarp` / `IDE`, so its file was
-/// `~/.config/TimeWarp/IDE.conf`; this one is `~/.config/TimeWarpStudio/TimeWarpStudio.conf`.
+/// `~/.config/TimeWarp/IDE.conf`; this one is `~/.config/TimeWarpUniverse/TimeWarpUniverse.conf`.
 ///
 /// The two schemas are unrelated — that build stored `geometry`, `windowState` and
 /// dock state for its own widget tree, this build stores `layout/...` — so sharing
@@ -30,8 +30,15 @@ namespace timewarp::ui {
 ///
 /// Carrying a user's preferences across would be a *migration*, not a shared file:
 /// read the old settings once, translate the theme name and recent files, write this
-/// build's own keys. Nothing reads the old file today, so an ex-user arrives with
-/// default settings and their own files.
+/// build's own keys. Nothing reads the PySide6 file, so an ex-user of that build
+/// arrives with default settings and their own files.
+///
+/// **The product was renamed, and its own settings move with it.** Until the rename
+/// this build used `TimeWarpStudio`/`TimeWarpStudio`; the first call after the rename
+/// copies that scope's keys into `TimeWarpUniverse`/`TimeWarpUniverse` when this
+/// build has not written the new scope yet. That is a copy of this build's own schema,
+/// not a translation of the unrelated PySide6 one, and it runs once: a scope the user
+/// has already used is never overwritten.
 ///
 /// **User *content* is a different question, and the answer is the opposite.**
 /// That build kept projects, lesson progress and exports under `~/.time_warp`, and
@@ -43,14 +50,14 @@ void applyApplicationIdentity();
 /// Applies the identity for one of the project's other applications.
 ///
 /// The machines are processes of their own, so each needs its own settings scope:
-/// one file shared between the Studio and three machines would have their window
+/// one file shared between the application and three machines would have their window
 /// layouts and ROM folders overwriting each other. The organisation is the suite,
 /// the application name is the program, and *desktopName* is the desktop entry the
 /// window belongs to, so the dock matches the launcher.
 ///
-/// The Studio's identity is unchanged by this: its own call keeps
-/// `TimeWarpStudio`/`TimeWarpStudio`, because renaming that scope would strand the
-/// settings of everyone who already runs it.
+/// The machines keep the application name they shipped with, so only the
+/// organisation changes; their settings are copied from the former
+/// `TimeWarpStudio` suite scope the same way the application's are.
 void applyApplicationIdentity(const QString& applicationName, const QString& desktopName);
 
 /// The project version, from the repository's `VERSION` file via CMake, so the

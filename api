@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the Studio's JSON-RPC API on stdin/stdout.
+# Start the application's JSON-RPC API on stdin/stdout.
 # The implementation is native/tools/time_warp_api.cpp; this keeps the command
 # at the repository root, beside ./run.sh and ./twc.
 set -euo pipefail

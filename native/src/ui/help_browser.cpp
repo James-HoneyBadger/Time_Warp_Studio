@@ -62,15 +62,15 @@ QString docsRoot() {
         return QStringLiteral(":/docs");
     }
     const QString app_dir = QCoreApplication::applicationDirPath();
-    // Installed (`share/doc/time-warp-studio` beside bin/), then a build tree
+    // Installed (`share/doc/time-warp-universe` beside bin/), then a build tree
     // (`native/build/time_warp_ide` two levels below the checkout's `docs/`).
     // `INDEX.md` is the marker: a directory without one is not a documentation
     // tree, and an empty pane would not say which path was wrong.
     for (const QString& candidate :
-         {app_dir + QStringLiteral("/../share/doc/time-warp-studio"),
-          // A macOS bundle: Contents/MacOS/Time Warp Studio beside
-          // Contents/Resources/share/doc/time-warp-studio.
-          app_dir + QStringLiteral("/../Resources/share/doc/time-warp-studio"),
+         {app_dir + QStringLiteral("/../share/doc/time-warp-universe"),
+          // A macOS bundle: Contents/MacOS/Time Warp Universe beside
+          // Contents/Resources/share/doc/time-warp-universe.
+          app_dir + QStringLiteral("/../Resources/share/doc/time-warp-universe"),
           app_dir + QStringLiteral("/../../docs"),
           app_dir + QStringLiteral("/../../../docs")}) {
         if (QFileInfo{candidate + QStringLiteral("/INDEX.md")}.isFile()) {
@@ -387,7 +387,7 @@ HelpBrowserDialog::HelpBrowserDialog(QWidget* parent)
                           "<p>Install the documentation with the application, or set "
                           "<code>TIME_WARP_DOCS</code> to a checkout's <code>docs</code> "
                           "directory.</p>")
-                           .arg(root_.isEmpty() ? tr("share/doc/time-warp-studio")
+                           .arg(root_.isEmpty() ? tr("share/doc/time-warp-universe")
                                                 : root_.toHtmlEscaped()));
         status_->setText(tr("No documentation was found."));
     }

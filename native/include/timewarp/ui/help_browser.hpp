@@ -10,7 +10,7 @@
 //
 // Ported from `mixins/help_mixin.py`, minus the five hand-coded entry points the
 // old implementation had. The resolver follows `snippetRoot()`: an environment
-// override for a test, then the installed `share/doc/time-warp-studio`, then the
+// override for a test, then the installed `share/doc/time-warp-universe`, then the
 // checkout's `docs/`, so a build tree and a package show the same pages.
 
 #pragma once
@@ -48,7 +48,7 @@ struct HelpSection {
 /// `TIME_WARP_DOCS` when it is set, even if it turns out not to contain an
 /// index: an explicit override that silently falls back would make "the docs are
 /// missing" impossible to reproduce or to test. Otherwise the installed
-/// `share/doc/time-warp-studio` beside the binary, then the checkout's `docs/`.
+/// `share/doc/time-warp-universe` beside the binary, then the checkout's `docs/`.
 /// Empty when none of those has an `INDEX.md`.
 [[nodiscard]] QString docsRoot();
 
