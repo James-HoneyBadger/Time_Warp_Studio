@@ -35,7 +35,10 @@
 /// as a malloc'd UTF-8 buffer the caller frees; an empty string when there is no
 /// location (a worker, or a test harness without a page).
 EM_JS(char*, tw_browser_query_string, (), {
-    var search = (typeof location !== 'undefined') ? location.search : '';
+    // Double quotes: an empty single-quoted string is an empty character
+    // constant to the C preprocessor, and `-Werror` rejects it before
+    // Emscripten can stringify the body.
+    var search = (typeof location !== 'undefined') ? location.search : "";
     var bytes = lengthBytesUTF8(search) + 1;
     var buffer = _malloc(bytes);
     stringToUTF8(search, buffer, bytes);
