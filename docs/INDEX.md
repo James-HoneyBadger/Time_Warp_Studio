@@ -66,6 +66,7 @@ work.
 | [Decisions](maintainer/decisions.md) | Why the code is shaped the way it is, and what was tried and removed |
 | [Testing](maintainer/testing.md) | The suites, the example and command gates, the parity corpora, and what each is worth |
 | [Roadmap](maintainer/roadmap.md) | What is built, what is deliberately not, and what is known to be wrong |
+| [Enhancement report](maintainer/enhancement-report.md) | The refinement pass: what was verified, the known limitations, and the remaining roadmap |
 | [Release](maintainer/release.md) | The version, the procedure, and what a release contains |
 | [WebAssembly](maintainer/wasm.md) | The browser build: the target, the page, the storage, and the workflow |
 
