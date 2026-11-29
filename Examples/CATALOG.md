@@ -36,14 +36,6 @@ each demonstrate one idea.
 | `basic/space_simulation.bas` | Simulation-style loops and state |
 | `basic/statistics.bas` | Basic statistics calculations |
 | `basic/observatory.bas` | Five orbital radii read from DATA and drawn as concentric paths |
-| `hb1/tube_writer.bas` | The screen is memory: characters and colours written with `POKE` into `$8000`/`$9000`, read back with `PEEK`, and a turtle frame round the result |
-| `hb1/ram_probe.bas` | The 32K below the screen: a pattern written across it, three cells read back, and one bar drawn per byte |
-| `hb1/frame_clock.bas` | Both clocks: the frame counter in registers `$A006`/`$A007`, and `ON TIMER` interrupting a loop, with one spoke per interrupt |
-| `hb1/colour_chart.bas` | The phosphor ramp: sixteen steps of brightness written into the attribute byte, as ink, as paper, and as a strip |
-| `hb1/sound_board.bas` | The machine's voice, asked for on purpose: eight notes as `SOUND frequency, ticks`, with a block poked into the tube for each |
-| `hb1/memory_map.bas` | The map, read rather than believed: four `PEEK`s from four regions, the hole that answers zero, and the ROM that refuses a write |
-| `hb1/canvas_lines.bas` | The other surface: axes, eight filled bars and two circles on the 320 x 200 canvas, with the tube narrating beside it |
-| `hb1/sprite_lab.bas` | A sprite made out of nothing: drawn with `PSET`, taken with `GET`, and `PUT` a hundred and twenty times across the frame |
 
 ## PILOT
 
@@ -75,7 +67,6 @@ each demonstrate one idea.
 | `logo/spirograph.logo` | Spirograph-style curves |
 | `logo/turtle_3d.logo` | Perspective-inspired turtle drawing |
 | `logo/constellation.logo` | A twelve-ray compass rose built from a reusable turtle procedure |
-| `hb1/turtle_garden.logo` | The HB-1 in another ROM: a house, a sun and two flowers, in Logo |
 
 ## COMAL
 

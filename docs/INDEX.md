@@ -81,7 +81,7 @@ work.
 | [Code of conduct](../CODE_OF_CONDUCT.md) | What is expected in this project's spaces |
 | [Support](../.github/SUPPORT.md) | Where to ask, and what is supported |
 | [CI and deployment](../.github/DEPLOYMENT.md) | What each workflow checks, and the settings it needs |
-| [Examples](../Examples/CATALOG.md) | The 77 programs that ship, and the gate that runs them |
+| [Examples](../Examples/CATALOG.md) | The 68 programs that ship, and the gate that runs them |
 
 ---
 
