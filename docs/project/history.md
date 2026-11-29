@@ -111,6 +111,12 @@ the same commit that changes the behaviour.
 Newest first. The headings are the release numbers; the text under each one is what that
 release changed, in the words it was shipped with.
 
+### [32.0.1] - 2026-11-29
+
+A patch over the 32.0.0 release: the migration records gain the evidence for the
+completed Kestrel DOS transfers, and the document test suite's comments no longer
+describe the removed Python IDE.
+
 ### [32.0.0] - 2026-11-28
 
 **The product returns to its original identity as Time Warp Studio.** The HB-1, HB-2 and
