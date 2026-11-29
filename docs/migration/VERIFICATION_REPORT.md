@@ -23,7 +23,7 @@ this report and [the removal manifest](REMOVAL_MANIFEST.md).
 | Source CI at head | `Release`, `Lint Docs`, `Security`, `Docs`, `WebAssembly Pages` — all green |
 | Source local test | 26 of 28 CTest suites pass; 2 fail on macOS-host-only assertions (see 1.2) |
 | HB Computers commit | `a2c21a6aef838747e4087a3f363161cd713f7042` (2026-11-28) |
-| HB Computers tests | `cargo test --workspace --locked` — **147 passed, 0 failed** |
+| HB Computers tests | `cargo test --workspace --locked` — **147 passed, 0 failed** at audit; the lock and two-step `FORMAT` transfers each add a regression test (HB_Computers #4, #5) |
 | COSMAC VIP (CHIP-8) commit | `f6a80969387161a5536b97e878d279d2b8e62fa9` (2026-11-28) |
 | COSMAC VIP tests | `pytest` — **373 passed, 1 skipped** |
 
@@ -123,7 +123,7 @@ behaviour*, not code.
 
 | Source feature | Kestrel status | Classification |
 | --- | --- | --- |
-| 512-sector, 256-byte disk, catalogue, lock bit | Kestrel DOS 1.0: 512 × 256-byte sectors, 32-entry directory, volume header | Verified destination equivalent |
+| 512-sector, 256-byte disk, catalogue, lock bit | Kestrel DOS 1.0: 512 × 256-byte sectors, 32-entry directory, volume header; per-file `LOCK`/`UNLOCK` and a two-step `FORMAT` | Verified destination equivalent (lock and format added in HB_Computers #4, #5) |
 | ROM socket (one language at a time) | 16 KiB language socket; BASIC, monitor, PILOT, diagnostics ROMs | Adapted (4 ROMs, not 10) |
 | Interactive prompt / direct mode | Kestrel BASIC prompt, monitor `HELP`-less words | Verified destination equivalent |
 | BASIC line editor (`AUTO`, `RENUM`, `TRON`) | `RENUM` is explicitly absent ("no renumbering"); `TRON`/`AUTO` not present | Intentionally preserved in archive |
