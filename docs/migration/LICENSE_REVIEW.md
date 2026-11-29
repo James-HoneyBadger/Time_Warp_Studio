@@ -6,6 +6,13 @@ A factual record of the licensing state of the machine-specific sources in Time
 Warp Universe and the attribution in the destination repositories. This review
 records what is; it does not change any licence header.
 
+**Resolution (32.0.0).** The maintainer standardised on AGPL-3.0-only. The
+machine sources that carried `MIT` headers were removed with the machines, so the
+inconsistency this review recorded no longer exists: every source file remaining
+in the tree carries `SPDX-License-Identifier: AGPL-3.0-only`, matching the
+repository `LICENSE` and the Flatpak metadata. The sections below stand as the
+record of what was found before that resolution.
+
 ## 1. Repository licence
 
 Time Warp Universe's [`LICENSE`](../../LICENSE) is the **GNU Affero General Public

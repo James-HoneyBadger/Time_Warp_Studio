@@ -74,11 +74,9 @@ authority over publication.
 ## For the maintainer
 
 Before publication, run the full Linux matrix in
-[`docs/maintainer/release.md`](docs/maintainer/release.md) and confirm the two
-open decisions in the audit:
-
-1. The licence reconciliation (AGPL repository licence versus the MIT per-file
-   SPDX headers in the removed machine sources), set out in
-   [`docs/migration/LICENSE_REVIEW.md`](docs/migration/LICENSE_REVIEW.md).
-2. The repository rename to `Time_Warp_Studio`, which GitHub performs with a
-   history-preserving redirect and which must not be done until approved.
+[`docs/maintainer/release.md`](docs/maintainer/release.md). The licence
+reconciliation is resolved: the tree is uniformly AGPL-3.0-only, recorded in
+[`docs/migration/LICENSE_REVIEW.md`](docs/migration/LICENSE_REVIEW.md). The one
+remaining decision is the repository rename to `Time_Warp_Studio`, which GitHub
+performs with a history-preserving redirect and which must not be done until
+approved.
