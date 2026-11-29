@@ -1,6 +1,6 @@
 # Architecture
 
-## Time Warp Studio v32.0.0 — System design
+## Time Warp Studio v32.0.1 — System design
 
 The application is one process on Linux, or the same process compiled to WebAssembly
 for a browser. Ten interpreters, the Qt 6 window that drives them, the lesson

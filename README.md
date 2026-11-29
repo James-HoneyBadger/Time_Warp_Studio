@@ -14,7 +14,7 @@ executable.
 [![Languages](https://img.shields.io/badge/languages-10-blue)](#the-ten-languages)
 [![Platform](https://img.shields.io/badge/platform-Linux-green)](docs/user/getting-started.md)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-32.0.0-orange)](https://github.com/James-HoneyBadger/Time_Warp_Universe)
+[![Version](https://img.shields.io/badge/Version-32.0.1-orange)](https://github.com/James-HoneyBadger/Time_Warp_Universe)
 
 ## What is here
 

@@ -66,6 +66,13 @@
   </keywords>
 
   <releases>
+    <release version="32.0.1" date="2026-11-29">
+      <description>
+        <p>A patch over 32.0.0: the migration records gain the evidence for the
+        completed Kestrel DOS transfers, and the document test suite's comments
+        no longer describe the removed Python IDE.</p>
+      </description>
+    </release>
     <release version="32.0.0" date="2026-11-28">
       <description>
         <p>The product returns to its original identity as Time Warp Studio: the
