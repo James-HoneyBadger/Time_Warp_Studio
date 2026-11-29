@@ -18,7 +18,7 @@ int main(int argc, char** argv) {
             std::strcmp(argv[index], "-h") == 0) {
             std::printf(
                 "Usage: %s\n\n"
-                "Speaks the Time Warp Universe JSON-RPC API on stdin/stdout.\n"
+                "Speaks the Time Warp Studio JSON-RPC API on stdin/stdout.\n"
                 "Each line is one request; each response is one line.\n"
                 "See docs/API.md for the methods.\n",
                 argv[0]);

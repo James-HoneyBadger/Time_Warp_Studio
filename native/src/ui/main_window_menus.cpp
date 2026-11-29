@@ -560,10 +560,10 @@ void MainWindow::buildMenuBar() {
     // its own so the two cannot disagree about which key opens the table.
     add(help, tr("&Keyboard Shortcuts"), {}, [this] { showShortcutHelp(); })
         ->setObjectName(QStringLiteral("shortcutsAction"));
-    add(help, tr("&About Time Warp Universe"), {}, [this] {
+    add(help, tr("&About Time Warp Studio"), {}, [this] {
         QMessageBox::about(
-            this, tr("About Time Warp Universe"),
-            tr("<b>Time Warp Universe</b> %1"
+            this, tr("About Time Warp Studio"),
+            tr("<b>Time Warp Studio</b> %1"
                "<p>A programming environment for ten languages: BASIC, APL, Logo, "
                "PILOT, FOCAL, Scheme, COMAL, REXX, Smalltalk and Forth, with an "
                "integrated turtle graphics canvas."

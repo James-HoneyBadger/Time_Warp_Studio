@@ -190,7 +190,7 @@ void normalisePdfMetadata(QByteArray& pdf) {
         // sizes above are in points, so the text stays the same physical size.
         writer.setResolution(300);
         writer.setTitle(title);
-        writer.setCreator(QStringLiteral("Time Warp Universe"));
+        writer.setCreator(QStringLiteral("Time Warp Studio"));
 
         QTextDocument document;
         document.setDefaultFont(codeFont(9));
@@ -262,7 +262,7 @@ void normalisePdfMetadata(QByteArray& pdf) {
 [[nodiscard]] QString lessonMarkdown(const LessonSession& session) {
     QStringList lines;
     lines << QStringLiteral("# Lesson session: %1")
-                 .arg(session.lessonTitle.isEmpty() ? QStringLiteral("Time Warp Universe")
+                 .arg(session.lessonTitle.isEmpty() ? QStringLiteral("Time Warp Studio")
                                                     : session.lessonTitle);
     if (!session.lessonDescription.isEmpty()) {
         lines << QString{} << session.lessonDescription;
@@ -329,7 +329,7 @@ void normalisePdfMetadata(QByteArray& pdf) {
                 "<p style=\"font-family:'Helvetica',sans-serif;font-size:9pt;"
                 "color:#666666;margin-bottom:12pt\">%2 &middot; %3 &middot; "
                 "checkpoint %4 of %5</p>")
-                .arg((session.lessonTitle.isEmpty() ? QStringLiteral("Time Warp Universe")
+                .arg((session.lessonTitle.isEmpty() ? QStringLiteral("Time Warp Studio")
                                                     : session.lessonTitle)
                          .toHtmlEscaped(),
                      session.language.toHtmlEscaped(), humanStatus(session.status).toHtmlEscaped(),

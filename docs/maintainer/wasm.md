@@ -274,7 +274,7 @@ from 1.21 onwards.
 ### The status bar shows an error and the console has more
 
 The bar is one line. Every failure is also written to the browser console with the
-`Time Warp Universe:` prefix, and an Emscripten abort prints the reason there.
+`Time Warp Studio:` prefix, and an Emscripten abort prints the reason there.
 
 ---
 

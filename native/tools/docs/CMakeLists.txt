@@ -21,7 +21,7 @@ cmake_minimum_required(VERSION 3.20)
 
 project(time_warp_docs
     VERSION 1.0.0
-    DESCRIPTION "Time Warp Universe documentation gates (links, claims, version, markdown)"
+    DESCRIPTION "Time Warp Studio documentation gates (links, claims, version, markdown)"
     LANGUAGES CXX
 )
 

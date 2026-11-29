@@ -102,7 +102,7 @@ int main(int argc, char* argv[]) {
 
     QCommandLineParser parser;
     parser.setApplicationDescription(
-        QStringLiteral("Time Warp Universe \u2014 an old-school programming "
+        QStringLiteral("Time Warp Studio \u2014 an old-school programming "
                        "environment for BASIC, APL, Logo, PILOT, FOCAL, Scheme, "
                        "COMAL, REXX, Smalltalk and Forth."));
     parser.addHelpOption();

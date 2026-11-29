@@ -36,7 +36,7 @@ set(CPACK_PACKAGE_VERSION "${TIME_WARP_PACKAGE_VERSION}")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY
     "Old-school programming environment: ten languages, an IDE, a debugger and a turtle-graphics canvas")
 set(CPACK_PACKAGE_DESCRIPTION
-    "Time Warp Universe is a workbench for old-school programming: BASIC, APL, Logo, \
+    "Time Warp Studio is a workbench for old-school programming: BASIC, APL, Logo, \
 PILOT, FOCAL, Forth, Scheme, COMAL, REXX and Smalltalk in one window, each with an \
 integrated turtle-graphics canvas and a debugger. Every language runs natively in \
 C++, including the lesson check and the classroom.")

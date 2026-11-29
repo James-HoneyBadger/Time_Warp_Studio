@@ -861,7 +861,7 @@ void MainWindow::updateTabLabel(CodeEditor* editor) {
 }
 
 void MainWindow::refreshDocumentState() {
-    const QString base = tr("Time Warp Universe v%1").arg(TIME_WARP_VERSION);
+    const QString base = tr("Time Warp Studio v%1").arg(TIME_WARP_VERSION);
     CodeEditor* editor = currentEditor();
     if (editor == nullptr) {
         setWindowTitle(base);

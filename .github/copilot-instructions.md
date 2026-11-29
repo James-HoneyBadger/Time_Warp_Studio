@@ -1,4 +1,4 @@
-# Time Warp Universe — notes for coding agents
+# Time Warp Studio — notes for coding agents
 
 **Project:** an old-school programming environment: ten interpreters from 1964–1980, one
 IDE, a debugger in every language, and a turtle canvas. Retro-computing hobbyists are the

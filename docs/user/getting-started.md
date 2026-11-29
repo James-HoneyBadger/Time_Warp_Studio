@@ -1,6 +1,6 @@
 # Getting started
 
-Time Warp Universe is a Linux desktop application built with C++20 and Qt 6. Everything
+Time Warp Studio is a Linux desktop application built with C++20 and Qt 6. Everything
 needed to run all ten languages is in the repository: there is no interpreter to install
 and nothing is fetched at run time. This page takes a machine with a Linux distribution
 on it to a program running in the application, and then to a build you can work on.

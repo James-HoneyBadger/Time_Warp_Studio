@@ -1,6 +1,6 @@
 # Contributing
 
-Time Warp Universe is a C++20 and Qt 6 application for Linux, and a documentation set with
+Time Warp Studio is a C++20 and Qt 6 application for Linux, and a documentation set with
 gates that hold the two together. What a change has to satisfy here is mostly mechanical:
 build, run the gates, and say what you changed.
 

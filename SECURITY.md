@@ -4,8 +4,8 @@
 
 | Version | Supported |
 | --- | --- |
-| 28.x | Yes |
-| 27.x and earlier | No |
+| 32.x | Yes |
+| 31.x and earlier | No |
 
 The application is the Qt build in `native/`, and every language it runs is a C++ executor
 in that build. The Python reference engine the ports were judged against was deleted at
@@ -18,7 +18,7 @@ Do **not** open a public issue for a security problem.
 
 1. **GitHub private reporting** (preferred):
    [report a vulnerability](https://github.com/James-HoneyBadger/Time_Warp_Universe/security/advisories/new).
-2. **Email** <james@honey-badger.org> with the subject `[SECURITY] Time Warp Universe`.
+2. **Email** <james@honey-badger.org> with the subject `[SECURITY] Time Warp Studio`.
 
 Include what the vulnerability is and what it affects, how to reproduce it, the version or
 commit, and any mitigation you know of.
@@ -36,7 +36,7 @@ release notes unless you prefer otherwise, and the fix ships as a patch release.
 
 ## What the surface is
 
-Time Warp Universe is an offline desktop application. It ships no server component, binds no
+Time Warp Studio is an offline desktop application. It ships no server component, binds no
 port and listens on nothing. Two things in it reach outside the process, and both are
 deliberate:
 

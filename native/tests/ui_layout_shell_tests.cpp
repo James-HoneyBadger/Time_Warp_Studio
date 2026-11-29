@@ -121,7 +121,7 @@ void test_window_frame_properties() {
     MainWindow window;
 
     TW_CHECK_EQ(window.minimumSize(), QSize(900, 600));
-    TW_CHECK(window.windowTitle().startsWith(QStringLiteral("Time Warp Universe v")));
+    TW_CHECK(window.windowTitle().startsWith(QStringLiteral("Time Warp Studio v")));
     TW_CHECK_EQ(window.objectName(), QStringLiteral("mainWindow"));
     // One stylesheet, scoped by object name, so it must be present.
     TW_CHECK(!window.styleSheet().isEmpty());

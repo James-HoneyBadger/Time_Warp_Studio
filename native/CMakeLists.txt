@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 #
-# Standalone build for the Time Warp Universe native engines, gates and Qt
+# Standalone build for the Time Warp Studio native engines, gates and Qt
 # application. No Python is involved in building or running any of it.
 #
 #   cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release
@@ -30,7 +30,7 @@ include(cmake/wasm-toolchain.cmake)
 # disagree. Do not set this to the release number expecting the About box to follow.
 project(timewarp_expr
     VERSION 1.0.0
-    DESCRIPTION "Time Warp Universe expression lexer and evaluator (C++20 port)"
+    DESCRIPTION "Time Warp Studio expression lexer and evaluator (C++20 port)"
     LANGUAGES CXX
 )
 

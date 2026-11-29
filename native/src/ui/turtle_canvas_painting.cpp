@@ -120,7 +120,7 @@ QByteArray TurtleCanvas::renderSvg(QString* error) const {
         generator.setOutputDevice(&buffer);
         generator.setSize(canvas);
         generator.setViewBox(QRect{QPoint{0, 0}, canvas});
-        generator.setTitle(tr("Time Warp Universe drawing"));
+        generator.setTitle(tr("Time Warp Studio drawing"));
         generator.setDescription(tr("Turtle graphics, exported as vectors"));
 
         QPainter painter{&generator};

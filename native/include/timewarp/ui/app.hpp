@@ -16,6 +16,12 @@ namespace timewarp::ui {
 /// Applies the organisation name, application name and version to
 /// `QCoreApplication`. Call once, before anything constructs a `QSettings`.
 ///
+/// **The settings scope is a compatibility identifier, not the product name.**
+/// The product's display name is Time Warp Studio, but its settings live at
+/// `~/.config/TimeWarpUniverse/TimeWarpUniverse.conf`: the scope is kept so an
+/// installation that upgrades in place keeps its themes, recent files and window
+/// state without a migration step.
+///
 /// **The settings identity is deliberately *not* the removed PySide6 build's.**
 /// That build used `TimeWarp` / `IDE`, so its file was
 /// `~/.config/TimeWarp/IDE.conf`; this one is `~/.config/TimeWarpUniverse/TimeWarpUniverse.conf`.
@@ -46,19 +52,6 @@ namespace timewarp::ui {
 /// an implementation: a program written in one build opens in the other. Only
 /// settings are private.
 void applyApplicationIdentity();
-
-/// Applies the identity for one of the project's other applications.
-///
-/// The machines are processes of their own, so each needs its own settings scope:
-/// one file shared between the application and three machines would have their window
-/// layouts and ROM folders overwriting each other. The organisation is the suite,
-/// the application name is the program, and *desktopName* is the desktop entry the
-/// window belongs to, so the dock matches the launcher.
-///
-/// The machines keep the application name they shipped with, so only the
-/// organisation changes; their settings are copied from the former
-/// `TimeWarpStudio` suite scope the same way the application's are.
-void applyApplicationIdentity(const QString& applicationName, const QString& desktopName);
 
 /// The project version, from the repository's `VERSION` file via CMake, so the
 /// window title and the packaged version cannot drift apart.

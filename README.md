@@ -1,10 +1,10 @@
-# Time Warp Universe
+# Time Warp Studio
 
-![Time Warp Universe — Classic languages and a unified development studio; Honey Badger Universe](hb-classic-banner.svg)
+![Time Warp Studio — Ten classic languages, one modern workstation; Honey Badger Universe](hb-classic-banner.svg)
 
 **A native, offline programming and educational workstation for ten classic programming languages, with integrated debugging, interactive graphics, executable generation and hands-on computing education.**
 
-Time Warp Universe is a classic-language development and educational workstation.
+Time Warp Studio is a classic-language development and educational workstation.
 Ten historical languages run as native libraries inside one C++20 / Qt 6
 environment, each keeping its own execution model while sharing an editor, a
 debugger, a turtle-graphics canvas, project tools and a SQL database. Write a
@@ -14,7 +14,7 @@ executable.
 [![Languages](https://img.shields.io/badge/languages-10-blue)](#the-ten-languages)
 [![Platform](https://img.shields.io/badge/platform-Linux-green)](docs/user/getting-started.md)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-31.0.2-orange)](https://github.com/James-HoneyBadger/Time_Warp_Universe)
+[![Version](https://img.shields.io/badge/Version-32.0.0-orange)](https://github.com/James-HoneyBadger/Time_Warp_Universe)
 
 ## What is here
 
@@ -62,7 +62,7 @@ guide](docs/maintainer/wasm.md) describes.
 | You have | Take | Then |
 | --- | --- | --- |
 | a Linux desktop, nothing to install | `Time_Warp_Universe-<version>-x86_64.AppImage` | Make it executable and run it. No root access, no package manager, no Qt to fetch. |
-| any distribution, sandboxed with its own Qt | `Time_Warp_Universe-<version>-x86_64.flatpak` | `flatpak install ./Time_Warp_Universe-<version>-x86_64.flatpak`, then run **Time Warp Universe** from the menu. |
+| any distribution, sandboxed with its own Qt | `Time_Warp_Universe-<version>-x86_64.flatpak` | `flatpak install ./Time_Warp_Universe-<version>-x86_64.flatpak`, then run **Time Warp Studio** from the menu. |
 | Ubuntu, Debian, Mint or Pop!_OS | `time-warp-universe_<version>_amd64.deb`, or `_arm64.deb` | `sudo apt install ./time-warp-universe_<version>_amd64.deb` |
 | Fedora, RHEL or openSUSE | `time-warp-universe-<version>-1.x86_64.rpm`, or `.aarch64.rpm` | `sudo dnf install ./time-warp-universe-<version>-1.x86_64.rpm` |
 | any other Linux, or arm64 | `time-warp-universe-<version>-linux-<arch>.tar.gz` | `tar -xzf … -C / --strip-components=1` |

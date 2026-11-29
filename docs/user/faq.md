@@ -44,7 +44,7 @@ Qt 6.2 or newer, SQLite and zlib. Or take a release package, which needs none of
 **Does it run on Windows or macOS?** No. It is built, tested and shipped for Linux only, and
 there is no installer or supported path for any other system.
 
-**How do I start it?** `./run.sh` from a checkout, or **Time Warp Universe** from the desktop
+**How do I start it?** `./run.sh` from a checkout, or **Time Warp Studio** from the desktop
 menu once installed.
 
 **It crashes at startup with "Illegal instruction".** That is Qt compiled for a newer CPU

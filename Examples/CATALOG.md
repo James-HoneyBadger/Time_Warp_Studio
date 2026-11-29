@@ -1,6 +1,6 @@
 # Examples
 
-The 68 example programs shipped with Time Warp Universe, across the ten languages.
+The 68 example programs shipped with Time Warp Studio, across the ten languages.
 
 Each language has a **showcase** — the first row of its section — that exercises the
 language's whole surface: its statements, its data types, its control flow, the

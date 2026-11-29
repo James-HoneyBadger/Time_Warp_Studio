@@ -72,7 +72,7 @@ git commit -am "Release X.Y.Z"
 git push
 
 # 3. Tag the commit the release is built from
-git tag -a vX.Y.Z -m "Time Warp Universe vX.Y.Z"
+git tag -a vX.Y.Z -m "Time Warp Studio vX.Y.Z"
 git push origin vX.Y.Z
 ```
 

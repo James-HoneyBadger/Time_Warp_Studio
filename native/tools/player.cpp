@@ -293,7 +293,7 @@ int main(int argc, char** argv) {
 
     QCommandLineParser parser;
     parser.setApplicationDescription(
-        QStringLiteral("Runs one Time Warp Universe program and shows it. Opens an "
+        QStringLiteral("Runs one Time Warp Studio program and shows it. Opens an "
                        "artifact written by --compile, or the source file named "
                        "on the command line."));
     parser.addHelpOption();

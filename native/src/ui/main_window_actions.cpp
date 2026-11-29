@@ -463,7 +463,7 @@ void MainWindow::showShortcutHelp() {
     box->setWindowTitle(tr("Keyboard Shortcuts"));
     box->setIcon(QMessageBox::Information);
     box->setTextFormat(Qt::RichText);
-    box->setText(tr("<p><b>Time Warp Universe</b> keys. The bar along the bottom of "
+    box->setText(tr("<p><b>Time Warp Studio</b> keys. The bar along the bottom of "
                     "the window is this table's source, and its badge cycles the "
                     "three layers.</p>"
                     "<table><tr><td valign=\"top\">%1</td>"
@@ -1003,7 +1003,7 @@ void MainWindow::printDrawing() {
         return;
     }
     QPrinter printer{QPrinter::HighResolution};
-    printer.setDocName(tr("Time Warp Universe drawing"));
+    printer.setDocName(tr("Time Warp Studio drawing"));
     QPrintDialog dialog{&printer, this};
     dialog.setWindowTitle(tr("Print drawing"));
     if (dialog.exec() != QDialog::Accepted) {
