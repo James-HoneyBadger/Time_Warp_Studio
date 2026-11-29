@@ -168,14 +168,15 @@ dropped.
 ## 4. Archival branch and tag
 
 The original consolidation plan called for a preservation branch and an annotated
-archival tag. **Neither exists** in Time Warp Universe at the time of this audit:
-the branches are `main`, `identity/time-warp-universe` and
-`recover/phoenix-20261128`, and the tags stop at `v31.0.2` with no archival tag.
+archival tag. At the time of the audit neither existed; they have since been
+created and pushed, pinned to the pre-consolidation release:
 
-The source is nonetheless recoverable: `main` at `228796b8` is the complete
-31.0.2 release with every machine subsystem intact, and the remote is untouched.
-This is recorded as an **unresolved item** for the maintainer: the archival tag
-should be created before any removal begins.
+- Branch `archive/time-warp-universe` at `228796b8` (Release 31.0.2).
+- Annotated tag `archive/time-warp-universe-31.0.2` at `228796b8`, recording that
+  this snapshot is the source of record for the HB-1, HB-2 and CHIP-8 systems.
+
+Both are new refs in the `archive/` namespace; no existing branch or tag was
+overwritten or force-pushed. The source remains recoverable from `main` as well.
 
 ---
 
@@ -211,7 +212,8 @@ should be created before any removal begins.
 1. The AGPL repository licence versus MIT per-file SPDX headers in the machine
    sources must be reconciled before the machine code is removed or further
    redistributed, and the COSMAC VIP `NOTICE`'s "MIT licensed" statement should be
-   confirmed against that decision.
+   confirmed against that decision. The precise census and the options are in
+   [LICENSE_REVIEW.md](LICENSE_REVIEW.md).
 2. HB Computers should add a short provenance note acknowledging the HB-1 and
    HB-2 designs as the source of the Kestrel family's concepts.
 
@@ -221,9 +223,9 @@ should be created before any removal begins.
 
 | Gap | Severity | Resolution |
 | --- | --- | --- |
-| No archival branch or tag in Time Warp Universe | High | Create before removal; maintainer decision |
+| No archival branch or tag in Time Warp Universe | High | **Resolved** — `archive/time-warp-universe` branch and annotated tag `archive/time-warp-universe-31.0.2` created and pushed at `228796b8` |
 | No `docs/migration/` inventory in the source tree | Medium | This report and its siblings are the inventory |
-| AGPL vs MIT SPDX inconsistency | High | Maintainer decision (see 5.4) |
+| AGPL vs MIT SPDX inconsistency | High | Maintainer decision — see [LICENSE_REVIEW.md](LICENSE_REVIEW.md) |
 | HB Computers has no TWU attribution | Low | Add a provenance note |
 | HB-1 features not in Kestrel (WARP BOARD, machine voice, CRT costume, `RENUM`) | Medium | Preserved in archive; documented as destination limitations |
 | HB-2 graphics/audio/multitasking not in Kestrel 16 | Medium | Preserved in archive; documented as destination limitations |
@@ -262,7 +264,8 @@ well-evidenced. The HB-1 → Kestrel and HB-2 → Kestrel 16 transfers are desig
 migrations whose differences are documented, with several HB-1 and HB-2 features
 intentionally retained in the archive rather than reimplemented.
 
-The stop condition is met: **nothing has been removed**, and removal is blocked on
-two maintainer decisions — reconciling the licence inconsistency, and creating the
-archival branch and tag. The removal manifest below identifies exactly what may
-be removed once those are resolved.
+The stop condition is met: **nothing has been removed**. The archival branch and
+tag now exist, and removal is blocked on one remaining maintainer decision —
+reconciling the licence inconsistency, which
+[LICENSE_REVIEW.md](LICENSE_REVIEW.md) sets out. The removal manifest below
+identifies exactly what may be removed once that decision is made.

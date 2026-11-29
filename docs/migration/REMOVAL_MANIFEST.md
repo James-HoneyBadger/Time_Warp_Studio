@@ -1,11 +1,12 @@
 # Removal Manifest
 
 Exact files and build targets that may be removed from Time Warp Universe **after**
-the maintainer approves this report and resolves the two blockers recorded in
-[VERIFICATION_REPORT.md](VERIFICATION_REPORT.md):
-
-1. the AGPL-versus-MIT licence inconsistency (section 5.4), and
-2. creation of the archival branch and annotated tag (section 4).
+the maintainer approves this report and resolves the remaining blocker recorded in
+[VERIFICATION_REPORT.md](VERIFICATION_REPORT.md): the AGPL-versus-MIT licence
+inconsistency, set out in [LICENSE_REVIEW.md](LICENSE_REVIEW.md). The archival
+branch (`archive/time-warp-universe`) and annotated tag
+(`archive/time-warp-universe-31.0.2`) already exist and pin the pre-consolidation
+release.
 
 Nothing below has been removed. This manifest is the proposed scope of removal,
 not a change already made.
