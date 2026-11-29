@@ -130,10 +130,9 @@ void test_the_native_host_blits_a_sprite() {
 void test_running_basic_prints_natively() {
     announce("running basic natively");
     QTemporaryDir dir;
-    // BASIC was the last port. This covers the window's routing now that
-    // `executor_for` answers for it -- editor text -> native runner -> console
-    // and badge. (The old version skipped when no Python was found, which hid
-    // the routing on exactly the machines that needed it least.)
+    // BASIC was the last engine to move to the native runner. This covers the
+    // window's routing now that `executor_for` answers for it -- editor text ->
+    // native runner -> console and badge.
     const QString path = writeFile(dir, QStringLiteral("hello.bas"),
                                    QByteArray{"10 PRINT \"HELLO FROM BASIC\"\n20 END\n"});
     TW_CHECK(!path.isEmpty());

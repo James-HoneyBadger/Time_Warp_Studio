@@ -22,9 +22,9 @@ void test_a_fresh_window_has_one_real_document() {
     announce("fresh window document");
     MainWindow window;
 
-    // The Python calls `new_file()` while building the UI. Without the equivalent
-    // the editor pane is an empty box and the tab strip is invisible, which reads
-    // as a broken column rather than as an IDE with no document open.
+    // The window calls `new_file()` while building the UI. Without it the editor
+    // pane is an empty box and the tab strip is invisible, which reads as a broken
+    // column rather than as an IDE with no document open.
     TW_CHECK_EQ(window.editorTabs()->count(), 1);
     TW_CHECK(currentEditorOf(window) != nullptr);
     TW_CHECK_EQ(window.editorTabs()->tabText(0), QStringLiteral("untitled"));
