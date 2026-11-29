@@ -60,9 +60,16 @@ audit under [`docs/migration/`](docs/migration/), the enhancement report, the
 migration guide, the release note in the project history, and the security policy
 version correction.
 
+**Optional packaging material (task 16).** The Flathub manifest already exists as
+`packaging/flatpak/org.honeybadger.TimeWarpUniverse.yml` and its metainfo. An AUR
+`PKGBUILD` is not prepared yet: it must name a release tarball and tag, neither of
+which exists until the maintainer approves the release, so a draft would be a
+broken recipe. It is recorded here rather than claimed as shipped.
+
 **Deliberately not done:** no release tag, no publication to any package
-repository, no remote repository rename, and no removal of historical releases or
-archival tags. The maintainer retains final authority over publication.
+repository (including AUR and Flathub), no remote repository rename, and no
+removal of historical releases or archival tags. The maintainer retains final
+authority over publication.
 
 ## For the maintainer
 
