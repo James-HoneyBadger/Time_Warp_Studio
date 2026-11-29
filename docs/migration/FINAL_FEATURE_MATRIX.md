@@ -42,7 +42,7 @@ destination, its classification and the evidence. The classification vocabulary:
 | Source feature | Source files | Destination equivalent | Adaptation | Tests | Status | Classification |
 | --- | --- | --- | --- | --- | --- | --- |
 | 512-sector, 256-byte disk | `native/src/ui/retro_computer_dos.cpp`, `hb_dos.cpp` | Kestrel DOS 1.0 (512 × 256 sectors, 32-entry directory) | Format is a different, documented layout | `tests/roms.rs`, `tests/samples.rs` | Complete | Verified destination equivalent |
-| Catalogue, lock bit, `INIT` twice | `retro_computer_dos.cpp` | directory + volume header; no per-file lock | Lock bit not present | `tests/roms.rs` | Complete | Adapted |
+| Catalogue, lock bit, `INIT` twice | `retro_computer_dos.cpp` | directory + volume header; per-file `LOCK`/`UNLOCK`, and `FORMAT` asks twice | Lock bit and two-step format added to Kestrel DOS 1.0 (HB_Computers #4, #5) | `kestrel-machine` lock and format tests | Complete | Adapted |
 | ROM socket | `native/src/ui/retro_computer_machine.cpp` | 16 KiB socket; BASIC, monitor, PILOT, diagnostics | Four ROMs, not ten | `tests/socket_rom.rs` | Complete | Adapted |
 | Ten language ROMs | `native/src/lang/*` (via HB-1 UI) | not claimed | Ten languages remain in Time Warp Studio | language suites | N/A | Shared concept |
 | Interactive prompt, direct mode | `retro_computer_ui.cpp` | Kestrel BASIC prompt | — | `tests/emulator.rs`, `tests/samples.rs` | Complete | Verified destination equivalent |
