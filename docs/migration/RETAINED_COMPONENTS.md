@@ -14,7 +14,7 @@ them is machine-specific, and none may be removed by the consolidation.
 - `native/src/lang/comal.cpp` — COMAL
 - `native/src/lang/logo.cpp` — Logo
 - `native/src/lang/apl.cpp` — APL
-- `native/src/lang/scheme.cpp` — Scheme (entry; the machine is `native/src/scheme/`)
+- `native/src/scheme/` — Scheme, on its explicit-stack machine
 - `native/src/lang/rexx.cpp` — REXX
 - `native/src/lang/smalltalk.cpp` — Smalltalk
 - `native/src/lang/forth.cpp` — Forth
@@ -89,7 +89,6 @@ languages; it is not modified.
 - `docs/user/`, `docs/languages/`, `docs/lessons/`, `docs/maintainer/`,
   `docs/project/`, `docs/INDEX.md` — with machine sections removed and counts
   corrected
-- `docs/tutorials/` — **except** `chip8.md`
 
 ## 7. Build targets that remain
 

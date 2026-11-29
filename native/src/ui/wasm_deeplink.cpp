@@ -197,19 +197,6 @@ bool applyDeepLink(MainWindow* window, const DeepLink& link, QString* error) {
         }
     }
 
-    if (!link.machine.isEmpty()) {
-        // The machines are separate desktop executables, not windows of the
-        // browser build, and there is nothing to start them from. The link is
-        // understood; it is the build that cannot honour it.
-        if (error != nullptr) {
-            *error = QCoreApplication::translate(
-                "wasm_deeplink",
-                "the link asked for the %1 machine, which is a desktop "
-                "application and not part of the browser build")
-                         .arg(link.machine);
-        }
-    }
-
     return applied;
 }
 

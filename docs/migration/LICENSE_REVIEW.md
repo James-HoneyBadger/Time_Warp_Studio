@@ -1,3 +1,5 @@
+<!-- history: all -->
+
 # Licence and Provenance Review
 
 A factual record of the licensing state of the machine-specific sources in Time

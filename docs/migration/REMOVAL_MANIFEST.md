@@ -1,3 +1,5 @@
+<!-- history: all -->
+
 # Removal Manifest
 
 Exact files and build targets that may be removed from Time Warp Universe **after**

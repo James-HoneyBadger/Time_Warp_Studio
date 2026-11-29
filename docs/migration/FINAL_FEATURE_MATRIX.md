@@ -1,3 +1,5 @@
+<!-- history: all -->
+
 # Final Feature Migration Matrix
 
 Every machine-specific feature of Time Warp Universe, its source files, its

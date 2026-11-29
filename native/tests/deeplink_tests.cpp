@@ -36,8 +36,8 @@ void test_example() {
 
 void test_example_is_percent_decoded() {
     const DeepLink link =
-        parseDeepLink(QStringLiteral("?example=chip8%2Fpong.ch8"));
-    TW_CHECK_EQ(link.example, QStringLiteral("chip8/pong.ch8"));
+        parseDeepLink(QStringLiteral("?example=basic%2Fhello.bas"));
+    TW_CHECK_EQ(link.example, QStringLiteral("basic/hello.bas"));
 }
 
 void test_shared_program() {
@@ -103,12 +103,6 @@ void test_theme_does_not_corrupt_base64_code() {
     TW_CHECK_EQ(link.source, QString::fromUtf8(source));
 }
 
-void test_machine_is_lowercased() {
-    const DeepLink link = parseDeepLink(QStringLiteral("?machine=HB1"));
-    TW_CHECK_EQ(link.machine, QStringLiteral("hb1"));
-    TW_CHECK(!link.isEmpty());
-}
-
 void test_autorun_is_a_run_spelling() {
     const DeepLink autorun = parseDeepLink(QStringLiteral("?example=logo%2Fmandala.logo&autorun=1"));
     TW_CHECK(autorun.run);
@@ -131,7 +125,6 @@ int main() {
     test_parameters_before_the_question_mark_are_accepted();
     test_theme_plus_is_a_space();
     test_theme_does_not_corrupt_base64_code();
-    test_machine_is_lowercased();
     test_autorun_is_a_run_spelling();
     return tw::test::summary("deeplink");
 }

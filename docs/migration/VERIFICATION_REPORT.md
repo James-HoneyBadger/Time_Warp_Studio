@@ -1,3 +1,5 @@
+<!-- history: all -->
+
 # Migration Verification Report
 
 Independent engineering review of the consolidation of the HB-1, HB-2 and CHIP-8

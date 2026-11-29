@@ -1,125 +1,44 @@
 # Time Warp Universe
 
-![Time Warp Universe — Classic languages and virtual computers; Honey Badger Universe](hb-classic-banner.svg)
+![Time Warp Universe — Classic languages and a unified development studio; Honey Badger Universe](hb-classic-banner.svg)
 
-**Explore the evolution of personal computing — from the smallest virtual machine to a home computer, a 1990s workstation, and ten classic programming languages.**
+**A native, offline programming and educational workstation for ten classic programming languages, with integrated debugging, interactive graphics, executable generation and hands-on computing education.**
 
-Time Warp Universe is a working collection of computing environments, not merely
-an IDE with retro styling. It brings together historical language runtimes, an
-implementation of the CHIP-8 virtual machine, and two original fictional
-computer systems from an alternative history of personal computing. Write a
-program, boot a computer, experiment with its memory and storage, or trace the
-instructions of a processor.
+Time Warp Universe is a classic-language development and educational workstation.
+Ten historical languages run as native libraries inside one C++20 / Qt 6
+environment, each keeping its own execution model while sharing an editor, a
+debugger, a turtle-graphics canvas, project tools and a SQL database. Write a
+program, step through it, watch it draw, and turn it into a standalone
+executable.
 
 [![Languages](https://img.shields.io/badge/languages-10-blue)](#the-ten-languages)
 [![Platform](https://img.shields.io/badge/platform-Linux-green)](docs/user/getting-started.md)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/Version-31.0.2-orange)](https://github.com/James-HoneyBadger/Time_Warp_Universe)
 
-## Explore the universe
+## What is here
 
-| Environment | What you can explore |
+| Surface | What you can do |
 | --- | --- |
-| [CHIP-8 — 1977](docs/chip8/README.md) | A compact historical virtual machine: registers, memory, opcodes, graphics, timers and a keypad. |
-| [HB-1 — an alternative 1982](docs/hb1/README.md) | A fictional home computer with ten language ROMs, a configurable CRT, interactive prompt and HB DOS 1.0. |
-| [HB-2 Model 92 — an alternative 1992](docs/hb2/README.md) | A fictional workstation with its own HB-16 processor, bus, video and audio hardware, storage and multitasking environment. |
 | [Language studio](docs/user/the-ide.md) | Ten native interpreters, a shared programming environment, debugger, turtle graphics and project tools. |
 | [Learning laboratory](docs/lessons/README.md) | Executable lessons, examples, notebooks and language tutorials for learning by experimentation. |
+| [Automation](docs/user/automation.md) | A local JSON-RPC API, command-line tools and standalone executable generation. |
 
-The HB-1 and HB-2 are original software computer designs, not emulations of
-historical commercial hardware. CHIP-8, by contrast, is an implementation of
-a historical virtual machine. Each machine runs as its own application; the
-IDE is another way to explore the shared language engines, not the entire
-universe.
-
-## The three machines
-
-### CHIP-8 — 1977: computing in four kilobytes
-
-A small virtual machine makes the fundamentals visible: sixteen registers,
-a stack, timers, sixteen keys and a 64 × 32 monochrome display. Assemble a
-listing, run a ROM, inspect memory, step through instructions or experiment
-with SuperChip high-resolution graphics. A dedicated machine window provides
-live keyboard input and sound.
-
-Start with **Tools > CHIP-8 Emulator…** (`Ctrl+Shift+M`) or the
-`time_warp_chip8` executable.
-
-[Machine manual](docs/chip8/README.md) ·
-[Assembler](docs/chip8/assembly.md) ·
-[Instruction set](docs/chip8/instruction-set.md) ·
-[Hands-on tutorial](docs/tutorials/chip8.md)
-
-### HB-1 — 1982: the home computer that never was
-
-Imagine a home computer with one ROM socket and ten interchangeable language
-environments instead of a single dialect of BASIC. Switch ROMs, work at a
-persistent prompt, write programs, draw on the graphics display, and manage
-a finite disk using HB DOS 1.0. Its CRT appearance is configurable, and its
-period-inspired controls sit over the native language engines and modern
-debugging facilities.
-
-```text
-*** HB-1 ***
-BASIC V2.0 ROM  ·  64K RAM SYSTEM
-(C) 1982 HB SYSTEMS  ·  BASIC INTERPRETER
-HB DOS 1.0  ·  VOLUME HBWARP
-SYSTEM READY
-READY.
-```
-
-The 64K model is a deliberate abstraction over native engines rather than a
-cycle-accurate hardware emulator. The disk models 512 sectors of 256 bytes
-and retains its contents in a portable JSON image.
-
-Start with **Tools > HB-1 Computer…** (`Ctrl+Alt+W`) or
-`time_warp_hb1`.
-
-[Owner's manual](docs/hb1/README.md) · [ROM library](docs/hb1/roms.md) ·
-[HB DOS](docs/hb1/hb-dos.md) · [WARP BOARD](docs/hb1/bbs.md) ·
-[Inside the machine](docs/hb1/inside.md)
-
-### HB-2 Model 92 — 1992: a computer architecture of its own
-
-Ten years later in the fictional HB Systems timeline, the HB-2 moves beyond
-the HB-1's language-driven abstraction. It implements a processor and a
-machine bus, with addressable memory and peripherals. Assembly programs can
-operate on the machine's actual emulated devices.
-
-| Subsystem | HB-2 specification |
-| --- | --- |
-| Processor | HB-16: 16-bit data, 24-bit addressing, eight registers, counted cycles |
-| Memory | 1 MiB RAM; compatibility memory map in MODE 0 |
-| Video | Text, 320 × 200 × 256 and 640 × 480 × 16 modes; blitter and 16 sprites |
-| Audio | Four channels of 8-bit PCM, waveform bank and envelopes |
-| Peripherals | Pointer, joysticks, real-time clock and serial port |
-| Storage | HB DOS 2.0, two drives, directories, sector map and cassette |
-| Software | Monitor, prompt, assembly language, nine language ROM engines and a multitasking desktop |
-
-Explore the memory map, assemble a program, manipulate video or sound, or
-watch multiple tasks make progress. The [Model 92 proposal](docs/hb1/model-92.md)
-documents the design that became the implemented machine.
-
-Start with **Tools > HB-2 Model 92…** (`Ctrl+Alt+2`) or
-`time_warp_hb2`.
-
-[Owner's manual](docs/hb2/README.md) ·
-[HB-16 instruction set](docs/hb2/instruction-set.md) ·
-[Assembly examples](Examples/hb2/)
-
-For a comparison of all three systems and their shared implementation, see
-[The machines](docs/MACHINES.md).
+The CHIP-8, HB-1 and HB-2 computer systems have moved to their own projects: the
+[Kestrel family](https://github.com/James-HoneyBadger/HB_Computers) and the
+[COSMAC VIP](https://github.com/James-HoneyBadger/CHIP-8). Their original
+implementations are preserved in this repository's `archive/time-warp-universe`
+branch and `archive/time-warp-universe-31.0.2` tag, and the transfer is recorded
+in [the migration report](docs/migration/VERIFICATION_REPORT.md).
 
 ## Choose an expedition
 
 | If you want to… | Start here |
 | --- | --- |
-| Understand how a tiny processor-like virtual machine executes instructions | Step through a CHIP-8 listing and inspect registers. |
-| Revisit interactive home computing | Boot HB-1, select a language ROM and experiment at the prompt. |
-| Explore computer architecture and systems programming | Open HB-2 and work through its assembly examples and memory map. |
 | Compare programming paradigms | Try the ten language tutorials and run equivalent programs. |
 | Teach programming or computing history | Use the curriculum, examples, notebooks and debugger. |
 | Embed or automate a language engine | Explore the C++ libraries, compiler and JSON-RPC API. |
+| Run a simulated computer | Use the [Kestrel family](https://github.com/James-HoneyBadger/HB_Computers) or the [COSMAC VIP](https://github.com/James-HoneyBadger/CHIP-8) — separate projects. |
 
 ## Quick start (no compile)
 
@@ -217,9 +136,7 @@ application is built from the same files as the manuals in the tree.
 
 ## What ships with it
 
-- **77 example programs** across the ten languages, plus eighteen CHIP-8 listings and nine
-  HB-2 assembly programs, each run by a gate. The nine HB-1 programs are among the 77, in
-  the machine's BASIC and Logo ROMs. **File > Examples
+- **68 example programs** across the ten languages, each run by a gate. **File > Examples
   Gallery…** lists them with the drawing each program makes; the picture is the program
   run headlessly, not a stored image. The catalogue is
   [Examples/CATALOG.md](Examples/CATALOG.md).
@@ -247,7 +164,7 @@ application is built from the same files as the manuals in the tree.
 
 ## Five-minute smoke test
 
-Three programs demonstrate the shared language studio and debugger. For machine-specific exercises, use the manuals above.
+Three programs demonstrate the shared language studio and debugger.
 
 1. **Turtle graphics.** Open `Examples/logo/mandala.logo` from **File > Open Example** and
    press **F9**. The canvas fills with a colour-cycled mandala -- nested loops, procedures
@@ -330,23 +247,21 @@ one to keep in step with the project.
 ### Description
 
 ```text
-A retro-computing universe: original HB-1 and HB-2 computer systems, CHIP-8,
-ten classic language engines, a unified debugger and hands-on computing education.
+A native, offline programming and educational workstation for ten classic
+programming languages, with integrated debugging, interactive graphics,
+executable generation and hands-on computing education.
 ```
 
 ### Topics
 
 ```text
-retro-computing
-computer-architecture
-virtual-machine
-chip8
-emulator
-computer-history
 ide
 interpreter
 debugger
 turtle-graphics
+programming-language
+computer-history
+education
 basic
 logo
 pilot

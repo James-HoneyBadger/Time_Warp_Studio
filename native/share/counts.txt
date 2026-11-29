@@ -10,8 +10,8 @@
 # the same commit, exactly like unbuilt.txt.
 #
 # One row: label | value | page:phrase, `;`-separated, `#` starts a comment.
-suites | 28 | docs/maintainer/roadmap.md:28 CTest suites; docs/maintainer/testing.md:There are 28 suites; docs/user/getting-started.md:the 28 suites; CONTRIBUTING.md:the 28 C++ suites; docs/maintainer/release.md:the 28 C++ suites
+suites | 24 | docs/maintainer/roadmap.md:24 CTest suites; docs/maintainer/testing.md:There are 24 suites; docs/user/getting-started.md:the 24 suites; CONTRIBUTING.md:the 24 C++ suites; docs/maintainer/release.md:the 24 C++ suites
 golden | 636 | docs/maintainer/roadmap.md:636 programs; docs/maintainer/release.md:636 programs; docs/maintainer/testing.md:636 programs; CONTRIBUTING.md:636 programs; .github/copilot-instructions.md:636 programs
 command-rows | 535 | docs/maintainer/roadmap.md:535 command rows
-smoke | 94 | docs/maintainer/roadmap.md:94 example programs; docs/user/getting-started.md:the 94 example programs; docs/maintainer/release.md:94 example programs
-examples | 77 | .github/copilot-instructions.md:77 programs in the ten languages; docs/maintainer/roadmap.md:with 77 example programs
+smoke | 67 | docs/maintainer/roadmap.md:67 example programs; docs/user/getting-started.md:the 67 example programs; docs/maintainer/release.md:67 example programs
+examples | 68 | .github/copilot-instructions.md:68 programs in the ten languages; docs/maintainer/roadmap.md:with 68 example programs

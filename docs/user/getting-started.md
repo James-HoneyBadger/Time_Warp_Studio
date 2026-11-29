@@ -161,8 +161,8 @@ the program itself is not there yet.
 ## Check the build
 
 ```bash
-ctest --test-dir native/build --output-on-failure   # the 28 suites
-make smoke                                          # the 94 example programs it runs
+ctest --test-dir native/build --output-on-failure   # the 24 suites
+make smoke                                          # the 67 example programs it runs
 make command-matrix                                 # one row per command
 make repl-matrix                                    # the same rows through the REPL
 ./native/build/time_warp_teach validate             # every lesson solution and starter

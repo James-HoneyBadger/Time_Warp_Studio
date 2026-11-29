@@ -1184,28 +1184,6 @@ void MainWindow::copyDrawingToClipboard() {
     setExecutionState(tr("ready"), tr("Copied the drawing"));
 }
 
-bool MainWindow::launchMachine(const QString& programme, const QString& argument) {
-#ifdef __EMSCRIPTEN__
-    // The browser build has no sibling executables to start: the application is the
-    // whole page.
-    static_cast<void>(programme);
-    static_cast<void>(argument);
-    return false;
-#else
-    // Beside the application, because that is where the build writes all four programs
-    // and an installed package puts them.
-    const QString path = QCoreApplication::applicationDirPath() + QLatin1Char('/') + programme;
-    if (!QFileInfo{path}.isExecutable()) {
-        return false;
-    }
-    QStringList arguments;
-    if (!argument.isEmpty()) {
-        arguments << argument;
-    }
-    return QProcess::startDetached(path, arguments);
-#endif
-}
-
 QPlainTextEdit* MainWindow::editTarget() const {
     // Focus first. Falling back to the current document keeps the menu useful
     // when focus is somewhere that is not a text widget at all -- the toolbar,

@@ -42,7 +42,6 @@
 #include <QStringList>
 
 #include "timewarp/graphics/recording_host.hpp"
-#include "timewarp/lang/chip8.hpp"
 #include "timewarp/lang/interpreter.hpp"
 #include "timewarp/lang/language.hpp"
 #include "timewarp/scheme/machine.hpp"
@@ -52,9 +51,6 @@ namespace {
 
 struct Options {
     timewarp::lang::Language language = timewarp::lang::Language::Basic;
-    /// CHIP-8 is a machine of its own rather than a row in the registry, so its key
-    /// is accepted here beside the ten and dispatched to its own entry point.
-    bool chip8 = false;
     bool json = false;
     bool quiet = false;
     std::string path;
@@ -71,7 +67,7 @@ int usage() {
                  "       time_warp_check --language <key> [--json] [--input FILE] -   (stdin)\n"
                  "\n"
                  "  --language  basic, apl, logo, pilot, focal, scheme,\n"
-                 "              comal, rexx, smalltalk, forth, chip8\n"
+                 "              comal, rexx, smalltalk, forth\n"
                  "  --json      line-delimited JSON, in the shape the harnesses read\n"
                  "  --quiet     print nothing when the program ran cleanly\n"
                  "  --input     answer the program's prompts from FILE, one line each;\n"
@@ -195,18 +191,13 @@ int main(int argc, char** argv) {
                 return usage();
             }
             const std::string_view key{argv[++index]};
-            if (key == "chip8") {
-                options.chip8 = true;
-            } else {
-                const auto language = timewarp::lang::language_from_key(key);
-                if (!language.has_value()) {
-                    std::fprintf(stderr, "time_warp_check: unknown language: %s\n",
-                                 argv[index]);
-                    return 2;
-                }
-                options.chip8 = false;
-                options.language = *language;
+            const auto language = timewarp::lang::language_from_key(key);
+            if (!language.has_value()) {
+                std::fprintf(stderr, "time_warp_check: unknown language: %s\n",
+                             argv[index]);
+                return 2;
             }
+            options.language = *language;
         } else if (argument == "--input") {
             if (index + 1 >= argc) {
                 return usage();
@@ -318,11 +309,6 @@ int main(int argc, char** argv) {
         timewarp::scheme::Machine machine{arena, host};
         report(machine.execute(source));
         steps = machine.steps();
-    } else if (options.chip8) {
-        // CHIP-8 belongs to its own application, so its assembler and machine are a
-        // library rather than a registry row; the interpreter is still the caller's,
-        // because the debugger that can pause and rewind is the one inside it.
-        report(timewarp::lang::execute_chip8(interpreter, source, host));
     } else {
         interpreter.load_program(source);
         interpreter.run();
