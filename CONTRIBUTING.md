@@ -1,6 +1,6 @@
 # Contributing
 
-Time Warp Universe is a C++20 and Qt 6 application for Linux, and a documentation set with
+Time Warp Studio is a C++20 and Qt 6 application for Linux, and a documentation set with
 gates that hold the two together. What a change has to satisfy here is mostly mechanical:
 build, run the gates, and say what you changed.
 
@@ -95,7 +95,7 @@ Everything is C++ built from this tree. There is no interpreter to install and n
 `make tree-check` fails if a `.py` file or a Python tool's configuration file reappears.
 
 ```bash
-make test              # the 28 C++ suites
+make test              # the 24 C++ suites
 make test-all          # test, smoke, both command matrices, the corpus, curriculum and docs
 make smoke             # every example program through the native engines
 make command-matrix    # every command-table row as a program

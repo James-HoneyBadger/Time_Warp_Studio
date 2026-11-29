@@ -66,7 +66,7 @@ EM_ASYNC_JS(char*, tw_fetch_text, (const char* urlUtf8), {
         stringToUTF8(text, buffer, bytes);
         return buffer;
     } catch (error) {
-        console.error('Time Warp Universe: could not fetch notebook', error);
+        console.error('Time Warp Studio: could not fetch notebook', error);
         return 0;
     }
 });
@@ -194,19 +194,6 @@ bool applyDeepLink(MainWindow* window, const DeepLink& link, QString* error) {
             }
         } else {
             window->applyTheme(name);
-        }
-    }
-
-    if (!link.machine.isEmpty()) {
-        // The machines are separate desktop executables, not windows of the
-        // browser build, and there is nothing to start them from. The link is
-        // understood; it is the build that cannot honour it.
-        if (error != nullptr) {
-            *error = QCoreApplication::translate(
-                "wasm_deeplink",
-                "the link asked for the %1 machine, which is a desktop "
-                "application and not part of the browser build")
-                         .arg(link.machine);
         }
     }
 

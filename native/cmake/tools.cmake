@@ -24,7 +24,7 @@
 
 add_executable(time_warp_check tools/check.cpp)
 target_link_libraries(time_warp_check PRIVATE ${TIME_WARP_QT}::Core timewarp::lang
-                                  timewarp::scheme timewarp::chip8_engine)
+                                  timewarp::scheme)
 timewarp_enable_warnings(time_warp_check)
 
 # ---------------------------------------------------------------------------

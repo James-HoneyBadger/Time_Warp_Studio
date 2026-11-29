@@ -2,7 +2,7 @@
 
 The application also builds for the browser: the same Qt application, compiled to
 WebAssembly, served as one page and one `.wasm` module. Every language runs, the
-debugger pauses, the REPL answers and the 77 example programs travel inside the module.
+debugger pauses, the REPL answers and the 68 example programs travel inside the module.
 The project volume survives a reload because it is written to IndexedDB.
 
 This is a build target, not a second application. No interpreter knows about the browser,
@@ -274,7 +274,7 @@ from 1.21 onwards.
 ### The status bar shows an error and the console has more
 
 The bar is one line. Every failure is also written to the browser console with the
-`Time Warp Universe:` prefix, and an Emscripten abort prints the reason there.
+`Time Warp Studio:` prefix, and an Emscripten abort prints the reason there.
 
 ---
 

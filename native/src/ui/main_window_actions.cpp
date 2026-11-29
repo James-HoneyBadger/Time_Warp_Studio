@@ -463,7 +463,7 @@ void MainWindow::showShortcutHelp() {
     box->setWindowTitle(tr("Keyboard Shortcuts"));
     box->setIcon(QMessageBox::Information);
     box->setTextFormat(Qt::RichText);
-    box->setText(tr("<p><b>Time Warp Universe</b> keys. The bar along the bottom of "
+    box->setText(tr("<p><b>Time Warp Studio</b> keys. The bar along the bottom of "
                     "the window is this table's source, and its badge cycles the "
                     "three layers.</p>"
                     "<table><tr><td valign=\"top\">%1</td>"
@@ -1003,7 +1003,7 @@ void MainWindow::printDrawing() {
         return;
     }
     QPrinter printer{QPrinter::HighResolution};
-    printer.setDocName(tr("Time Warp Universe drawing"));
+    printer.setDocName(tr("Time Warp Studio drawing"));
     QPrintDialog dialog{&printer, this};
     dialog.setWindowTitle(tr("Print drawing"));
     if (dialog.exec() != QDialog::Accepted) {
@@ -1182,28 +1182,6 @@ void MainWindow::copyDrawingToClipboard() {
     }
     QGuiApplication::clipboard()->setImage(turtle_canvas_->renderedDrawing());
     setExecutionState(tr("ready"), tr("Copied the drawing"));
-}
-
-bool MainWindow::launchMachine(const QString& programme, const QString& argument) {
-#ifdef __EMSCRIPTEN__
-    // The browser build has no sibling executables to start: the application is the
-    // whole page.
-    static_cast<void>(programme);
-    static_cast<void>(argument);
-    return false;
-#else
-    // Beside the application, because that is where the build writes all four programs
-    // and an installed package puts them.
-    const QString path = QCoreApplication::applicationDirPath() + QLatin1Char('/') + programme;
-    if (!QFileInfo{path}.isExecutable()) {
-        return false;
-    }
-    QStringList arguments;
-    if (!argument.isEmpty()) {
-        arguments << argument;
-    }
-    return QProcess::startDetached(path, arguments);
-#endif
 }
 
 QPlainTextEdit* MainWindow::editTarget() const {

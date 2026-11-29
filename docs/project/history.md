@@ -9,10 +9,10 @@ kind of question and there is no reason to look in two places for the answer:
   that proves each replacement;
 - **the releases** — what each version changed, newest first.
 
-**The name.** The product is Time Warp Universe. It shipped as Time Warp Studio until the
-rename, so the record below — which describes the past — uses the name each release
-carried. "The Studio" in a release entry means the product at that time, not a second
-application.
+**The name.** The product is Time Warp Studio. It shipped as Time Warp Universe from 29.0
+to 31.0, and before that as Time Warp Studio, so the record below — which describes the
+past — uses the name each release carried. "The Studio" in a release entry means the
+product at that time, not a second application.
 
 Everything below describes the past. What the application does now is the
 [documentation set](../INDEX.md); what it does not do yet is the
@@ -110,6 +110,26 @@ the same commit that changes the behaviour.
 
 Newest first. The headings are the release numbers; the text under each one is what that
 release changed, in the words it was shipped with.
+
+### [32.0.0] - 2026-11-28
+
+**The product returns to its original identity as Time Warp Studio.** The HB-1, HB-2 and
+CHIP-8 computer systems move to the HB Computers and COSMAC VIP projects, and the
+application becomes the focused classic-language workstation: ten native language engines,
+a shared editor, an integrated debugger, turtle graphics, the curriculum and the
+automation tools. The machine-specific libraries, windows, applications, tests, examples
+and documents are removed; every language-level facility they used — `PEEK`, `POKE`,
+`STICK`, `STRIG`, `SYS`, sound and the canvas — remains.
+
+Existing settings, projects and documents are preserved: the settings scope stays
+`TimeWarpUniverse`, and the user data directory stays `~/.time_warp`. The package name,
+the Flatpak application id and the executable names are kept as compatibility
+identifiers, documented in [the migration guide](../maintainer/migration.md).
+
+The change is recorded in the migration audit under
+[`docs/migration/`](../migration/VERIFICATION_REPORT.md), and the complete pre-removal
+implementation is preserved in the `archive/time-warp-universe` branch and the annotated
+tag `archive/time-warp-universe-31.0.2`.
 
 ### [31.0.2] - 2026-11-28
 

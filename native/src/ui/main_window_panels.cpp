@@ -793,7 +793,7 @@ void MainWindow::announceFinishedRun(bool completed, const QString& error) {
     const CodeEditor* editor = currentEditor();
     const QString body =
         runNotificationBody(editor != nullptr ? nameOf(editor) : QString{}, completed, error);
-    static_cast<void>(notifyDesktop(tr("Time Warp Universe"), body));
+    static_cast<void>(notifyDesktop(tr("Time Warp Studio"), body));
 }
 
 

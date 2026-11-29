@@ -67,7 +67,7 @@ bool notifyDesktop(const QString& title, const QString& body, int timeout_ms) {
     // window for the twenty-five seconds the default would.
     constexpr int kCallTimeoutMs = 2000;
     const QDBusReply<uint> reply =
-        service.call(QStringLiteral("Notify"), QStringLiteral("Time Warp Universe"),
+        service.call(QStringLiteral("Notify"), QStringLiteral("Time Warp Studio"),
                      // The id of the box this replaces, so two runs in a row leave
                      // one notification rather than two.
                      lastNotificationId(), QStringLiteral("time-warp-universe"), title,

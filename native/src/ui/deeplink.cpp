@@ -46,7 +46,7 @@ QString parameterOf(const QStringList& pairs, const QString& name) {
 
 bool DeepLink::isEmpty() const {
     return example.isEmpty() && language.isEmpty() && source.isEmpty() &&
-           notebook.isEmpty() && theme.isEmpty() && machine.isEmpty() && !run;
+           notebook.isEmpty() && theme.isEmpty() && !run;
 }
 
 DeepLink parseDeepLink(const QString& rawQuery) {
@@ -92,11 +92,6 @@ DeepLink parseDeepLink(const QString& rawQuery) {
         // replacement would corrupt a shared program.
         QString name = theme;
         link.theme = name.replace(QLatin1Char('+'), QLatin1Char(' '));
-    }
-
-    const QString machine = parameterOf(pairs, QStringLiteral("machine"));
-    if (!machine.isEmpty()) {
-        link.machine = machine.toLower();
     }
 
     // `run=1` is the canonical spelling; `autorun=1` is accepted because the

@@ -12,15 +12,15 @@
 -->
 <component type="desktop-application">
   <id>org.honeybadger.TimeWarpUniverse</id>
-  <name>Time Warp Universe</name>
-  <summary>An old-school programming environment with ten languages</summary>
+  <name>Time Warp Studio</name>
+  <summary>Ten classic languages, one modern workstation</summary>
 
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>AGPL-3.0-only</project_license>
 
   <description>
     <p>
-      Time Warp Universe is a workbench for old-school programming: BASIC, APL, Logo,
+      Time Warp Studio is a workbench for old-school programming: BASIC, APL, Logo,
       PILOT, FOCAL, Scheme, COMAL, REXX, Smalltalk and Forth in one window, each
       with an editor, a debugger and turtle graphics. Every language runs natively
       inside the application.
@@ -66,6 +66,15 @@
   </keywords>
 
   <releases>
+    <release version="32.0.0" date="2026-11-28">
+      <description>
+        <p>The product returns to its original identity as Time Warp Studio: the
+        HB-1, HB-2 and CHIP-8 computer systems move to the HB Computers and
+        COSMAC VIP projects, and the application is now the focused classic-language
+        workstation — ten languages, an integrated debugger, turtle graphics and
+        the curriculum. Existing settings, projects and documents are preserved.</p>
+      </description>
+    </release>
     <release version="31.0.2" date="2026-11-28">
       <description>
         <p>A maintenance release: the spell-check and CodeQL SARIF upload actions are

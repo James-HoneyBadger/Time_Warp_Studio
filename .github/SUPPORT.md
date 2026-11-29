@@ -1,6 +1,6 @@
 # Support
 
-Time Warp Universe is maintained by one person in their own time. There is no support
+Time Warp Studio is maintained by one person in their own time. There is no support
 contract and no response-time commitment. Reports and questions from people using it are
 read, and one that includes what the form asks for is answered sooner than one that does
 not.

@@ -74,9 +74,9 @@ We do not document the languages and then leave them to hope. Three gates hold t
 - **The parity corpus** compares the engines with the answers the deleted Python reference
   gave: 444 language programs and 192 Scheme programs, 636 in all, every drawing call in
   order.
-- **The example gate** runs the 77 programs in the ten languages and the eighteen CHIP-8
-  listings — 94, because `basic/star_patrol.bas` is run by `lang_tests` instead. It fails
-  when a program that should draw produces no ink, and when a program reports an error.
+- **The example gate** runs the 68 programs in the ten languages — 67, because
+  `basic/star_patrol.bas` is run by `lang_tests` instead. It fails when a program that
+  should draw produces no ink, and when a program reports an error.
 
 [Testing](../maintainer/testing.md) says what each gate is worth. It also says where a
 recording is weaker than the differential it replaced.

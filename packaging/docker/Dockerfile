@@ -63,7 +63,7 @@ FROM ubuntu:24.04
 # `LABEL` below runs in this one.
 ARG VERSION=0.0.0
 
-LABEL org.opencontainers.image.title="Time Warp Universe" \
+LABEL org.opencontainers.image.title="Time Warp Studio" \
       org.opencontainers.image.description="An old-school programming environment: ten languages and a full IDE" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
       org.opencontainers.image.version="${VERSION}"

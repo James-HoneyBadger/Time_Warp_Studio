@@ -94,18 +94,6 @@ void applyApplicationIdentity() {
     migrateSettingsFrom(QStringLiteral("TimeWarpStudio"), QStringLiteral("TimeWarpStudio"));
 }
 
-void applyApplicationIdentity(const QString& applicationName, const QString& desktopName) {
-    QCoreApplication::setOrganizationName(QStringLiteral("TimeWarpUniverse"));
-    QCoreApplication::setApplicationName(applicationName);
-    QCoreApplication::setApplicationVersion(version());
-    if (!desktopName.isEmpty()) {
-        QGuiApplication::setDesktopFileName(desktopName);
-    }
-    // The machines keep the application name they shipped with; only the suite's
-    // organisation changed, so their own settings move from the old suite scope.
-    migrateSettingsFrom(QStringLiteral("TimeWarpStudio"), applicationName);
-}
-
 QString version() { return QString::fromUtf8(TIME_WARP_VERSION); }
 
 }  // namespace timewarp::ui
