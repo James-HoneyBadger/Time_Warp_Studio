@@ -108,12 +108,13 @@ void test_user_data_lives_where_the_environment_says() {
     TW_CHECK(timewarp::ui::dataDirFor(QStringLiteral("../elsewhere")).isEmpty());
     TW_CHECK(timewarp::ui::dataDirFor(QStringLiteral("/etc")).isEmpty());
 
-    // `~` expands the way the Python engine expands it.
+    // `~` expands to the home directory.
     qputenv("TIME_WARP_DATA_DIR", "~/tw-probe");
     TW_CHECK_EQ(timewarp::ui::dataDir().toStdString(),
                 (QDir::homePath() + QStringLiteral("/tw-probe")).toStdString());
 
-    // And unset it is the reference engine's directory, not the current one.
+    // And unset it is the product's own directory under the home folder, not the
+    // current one.
     scratch.restoreDataDir();
     TW_CHECK_EQ(timewarp::ui::dataDir().toStdString(),
                 (QDir::homePath() + QStringLiteral("/.time_warp")).toStdString());

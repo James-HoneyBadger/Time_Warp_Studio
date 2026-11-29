@@ -17,9 +17,10 @@ void test_language_mapping() {
     using timewarp::ui::languageFromKey;
     using timewarp::ui::settingsKey;
 
-    // Every extension the Python registry knows, both spellings of each. A file
-    // the Python IDE calls BASIC has to be BASIC here too, or the two disagree
-    // about what they are running.
+    // Every extension the one registry table knows, both spellings of each. The
+    // table in `lang/registry.hpp` is the only place these are written down, and
+    // this mapping has to agree with it, or a file opens as one language and
+    // runs as another.
     TW_CHECK(languageForFile(QStringLiteral("hello.bas")) == Language::Basic);
     TW_CHECK(languageForFile(QStringLiteral("hello.bsc")) == Language::Basic);
     TW_CHECK(languageForFile(QStringLiteral("hello.pilot")) == Language::Pilot);
@@ -91,9 +92,9 @@ void test_editor_widget() {
     CodeEditor editor;
     TW_CHECK_EQ(editor.objectName(), QStringLiteral("codeEditor"));
 
-    // A tab is four spaces wide. The point is not the number but that it is the
-    // same number as the Python editor's: a file re-saved by either must not
-    // reflow.
+    // A tab is four spaces wide. The point is not the number but that it is one
+    // fixed number everywhere the program shows or saves text, so a file saved
+    // and reopened does not reflow.
     editor.setPlainText(QStringLiteral("x"));
     TW_CHECK(editor.tabStopDistance() > 0.0);
 
