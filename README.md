@@ -2,7 +2,7 @@
 
 *Honey Badger Universe LLC*
 
-![Time Warp Studio — Ten classic languages, one modern workstation; Honey Badger Universe](hb-classic-banner.svg)
+![Time Warp Studio — Ten classic languages, one modern workstation; Honey Badger Universe LLC](hb-classic-banner.svg)
 
 **A native, offline programming and educational workstation for ten classic programming languages, with integrated debugging, interactive graphics, executable generation and hands-on computing education.**
 
