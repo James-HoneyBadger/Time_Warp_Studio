@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT License"}
 authors = [
-    {name = "Honey Badger Universe", email = "contact@honeybadgeruniverse.com"}
+    {name = "Honey Badger Universe LLC", email = "contact@honeybadgeruniverse.com"}
 ]
 keywords = ["interpreter", "turtle-graphics", "educational", "programming", "languages", "ide", "tkinter", "multi-language"]
 classifiers = [

@@ -3,7 +3,7 @@
 Time Warp Classic Launcher
 Simple launcher script for Time Warp Classic
 
-Copyright © 2025–2026 Honey Badger Universe
+Copyright © 2025–2026 Honey Badger Universe LLC
 """
 
 import os

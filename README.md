@@ -1,4 +1,4 @@
-<p align="center"><img src="hb-classic-banner.svg" alt="Time Warp Classic — A back-to-basics programming environment; Honey Badger Universe" width="960"></p>
+<p align="center"><img src="hb-classic-banner.svg" alt="Time Warp Classic — A back-to-basics programming environment; Honey Badger Universe LLC" width="960"></p>
 
 # Time Warp Classic
 
@@ -301,4 +301,4 @@ Moore (Forth). And to everyone keeping old machines and old languages running.
 
 MIT. See [LICENSE](LICENSE).
 
-© 2025–2026 Honey Badger Universe
+© 2025–2026 Honey Badger Universe LLC

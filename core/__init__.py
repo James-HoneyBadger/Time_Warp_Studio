@@ -2,7 +2,7 @@
 Time Warp Classic Core Module
 ==============================
 
-Copyright © 2025–2026 Honey Badger Universe. All rights reserved.
+Copyright © 2025–2026 Honey Badger Universe LLC. All rights reserved.
 
 Core functionality for Time Warp Classic, providing the main interpreter engine
 and language execution capabilities.
@@ -35,7 +35,7 @@ Usage:
 """
 
 __version__ = "1.7.0"
-__author__ = "Honey Badger Universe"
+__author__ = "Honey Badger Universe LLC"
 
 from .interpreter import Time_WarpInterpreter
 from . import languages

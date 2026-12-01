@@ -282,6 +282,6 @@ def show_about(parent):
         "  PILOT \u2022 BASIC \u2022 Logo \u2022 Pascal\n"
         "  Prolog \u2022 Forth \u2022 Perl \u2022 Python \u2022 JavaScript\n\n"
         f"{sep}\n"
-        "Copyright \u00a9 2025\u20132026 Honey Badger Universe"
+        "Copyright \u00a9 2025\u20132026 Honey Badger Universe LLC"
     )
     messagebox.showinfo("Time Warp Classic", about_text)

@@ -13,7 +13,7 @@ Usage:
     python3 run.py --no-install    # Skip dependency installation
     python3 run.py --help          # Show this help message
 
-Copyright © 2025–2026 Honey Badger Universe
+Copyright © 2025–2026 Honey Badger Universe LLC
 """
 
 import os

@@ -5,7 +5,7 @@ Time Warp Classic - Multi-Language Programming Environment
 A back-to-basics Tkinter IDE for 9 vintage + modern languages
 with integrated turtle graphics.
 
-Copyright © 2025–2026 Honey Badger Universe. All rights reserved.
+Copyright © 2025–2026 Honey Badger Universe LLC. All rights reserved.
 
 Supports: PILOT, BASIC, Logo, Pascal, Prolog, Forth, Perl, Python, JavaScript
 

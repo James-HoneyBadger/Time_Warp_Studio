@@ -1,7 +1,7 @@
 #!/bin/bash
 # Time Warp Classic Launch Script
 # This script launches Time Warp Classic GUI
-# Copyright © 2025–2026 Honey Badger Universe
+# Copyright © 2025–2026 Honey Badger Universe LLC
 
 echo "🚀 Launching Time Warp Classic..."
 

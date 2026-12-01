@@ -11,7 +11,7 @@ REM Usage: run.bat [--clean] [--no-install]
 REM   --clean      Delete and recreate the virtual environment
 REM   --no-install Skip dependency installation
 REM
-REM Copyright © 2025–2026 Honey Badger Universe
+REM Copyright © 2025–2026 Honey Badger Universe LLC
 REM ============================================================================
 
 setlocal enabledelayedexpansion

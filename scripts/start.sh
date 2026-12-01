@@ -1,6 +1,6 @@
 #!/bin/bash
 # Time Warp Classic Simple Launcher
-# Copyright © 2025–2026 Honey Badger Universe
+# Copyright © 2025–2026 Honey Badger Universe LLC
 
 echo "🚀 Starting Time Warp Classic..."
 

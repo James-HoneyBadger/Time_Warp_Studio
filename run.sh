@@ -11,7 +11,7 @@
 #   --clean      Delete and recreate the virtual environment
 #   --no-install Skip dependency installation
 #
-# Copyright © 2025–2026 Honey Badger Universe
+# Copyright © 2025–2026 Honey Badger Universe LLC
 ################################################################################
 
 # Get script directory (do NOT set -e; we handle errors per-step)
