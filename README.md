@@ -14,7 +14,7 @@ executable.
 [![Languages](https://img.shields.io/badge/languages-10-blue)](#the-ten-languages)
 [![Platform](https://img.shields.io/badge/platform-Linux-green)](docs/user/getting-started.md)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-32.0.1-orange)](https://github.com/James-HoneyBadger/Time_Warp_Studio)
+[![Version](https://img.shields.io/badge/Version-32.0.1-orange)](https://github.com/James-HoneyBadger/TimeWarpStudio)
 
 ## What is here
 
@@ -25,9 +25,9 @@ executable.
 | [Automation](docs/user/automation.md) | A local JSON-RPC API, command-line tools and standalone executable generation. |
 
 The CHIP-8, HB-1 and HB-2 computer systems have moved to their own projects: the
-[Kestrel family](https://github.com/James-HoneyBadger/HB_Computers) and the
-[COSMAC VIP](https://github.com/James-HoneyBadger/CHIP-8). Their original
-implementations are preserved in the [migration archive](https://github.com/James-HoneyBadger/Time_Warp_Studio/tree/archive/time-warp-universe). The transfer is recorded in the [migration report](docs/migration/VERIFICATION_REPORT.md).
+[Kestrel family](https://github.com/James-HoneyBadger/HB_Kestrel) and the
+[COSMAC VIP](https://github.com/James-HoneyBadger/CHIP8). Their original
+implementations are preserved in the [migration archive](https://github.com/James-HoneyBadger/TimeWarpStudio/tree/archive/time-warp-universe). The transfer is recorded in the [migration report](docs/migration/VERIFICATION_REPORT.md).
 
 ## Choose an expedition
 
@@ -36,11 +36,11 @@ implementations are preserved in the [migration archive](https://github.com/Jame
 | Compare programming paradigms | Try the ten language tutorials and run equivalent programs. |
 | Teach programming or computing history | Use the curriculum, examples, notebooks and debugger. |
 | Embed or automate a language engine | Explore the C++ libraries, compiler and JSON-RPC API. |
-| Run a simulated computer | Use the [Kestrel family](https://github.com/James-HoneyBadger/HB_Computers) or the [COSMAC VIP](https://github.com/James-HoneyBadger/CHIP-8) — separate projects. |
+| Run a simulated computer | Use the [Kestrel family](https://github.com/James-HoneyBadger/HB_Kestrel) or the [COSMAC VIP](https://github.com/James-HoneyBadger/CHIP8) — separate projects. |
 
 ## Quick start (no compile)
 
-Each [release](https://github.com/James-HoneyBadger/Time_Warp_Studio/releases/latest)
+Each [release](https://github.com/James-HoneyBadger/TimeWarpStudio/releases/latest)
 carries a built application for Linux with the Qt runtime inside it: no compiler, no
 package manager, and no Qt to fetch. The AppImage is the shortest path. Download the x86_64 AppImage and substitute
 its exact filename for DOWNLOADED_FILE.AppImage below.
