@@ -29,7 +29,7 @@ oversights.
 | Flatpak application id | `org.honeybadger.TimeWarpUniverse` | The Flatpak id is the stable key the sandbox and the data paths hang from |
 | Executable names | `time_warp_ide`, `time_warp_check`, `time_warp_gates`, `time_warp_api`, `time_warp_learn`, `time_warp_teach`, `twc` | Scripts and the build tree call them by name |
 | Release artifact names | `Time_Warp_Universe-<version>-…` | The release page and install instructions name them; renaming the artifacts breaks bookmarks and scripts |
-| Repository URL | `github.com/James-HoneyBadger/Time_Warp_Universe` | The repository is not renamed yet; a rename is a separate decision with GitHub's history-preserving redirect |
+| Repository URL | `github.com/James-HoneyBadger/Time_Warp_Studio` | Canonical repository name; the old GitHub repository URL redirects. GitHub Pages uses the new path; update external embeds. |
 
 ## What was removed
 

@@ -23,7 +23,7 @@ body:
         empty, and what would a learner understand after it that they do not
         understand now?**
 
-        See [the language reference](https://github.com/James-HoneyBadger/Time_Warp_Universe/blob/main/docs/languages/reference.md)
+        See [the language reference](https://github.com/James-HoneyBadger/Time_Warp_Studio/blob/main/docs/languages/reference.md)
         for what each language is taught for.
 
   - type: input
@@ -97,7 +97,7 @@ body:
     attributes:
       label: Before submitting
       options:
-        - label: I checked the [language list](https://github.com/James-HoneyBadger/Time_Warp_Universe#the-ten-languages) and this is not already supported.
+        - label: I checked the [language list](https://github.com/James-HoneyBadger/Time_Warp_Studio#the-ten-languages) and this is not already supported.
           required: true
         - label: I searched the existing issues for the same language.
           required: true

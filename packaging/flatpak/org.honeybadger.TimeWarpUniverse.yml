@@ -14,7 +14,7 @@
 # below, because Flathub builds from a checkout rather than from a working tree:
 #
 #   - type: git
-#     url: https://github.com/James-HoneyBadger/Time_Warp_Universe.git
+#     url: https://github.com/James-HoneyBadger/Time_Warp_Studio.git
 #     tag: v31.0.2
 id: org.honeybadger.TimeWarpUniverse
 runtime: org.kde.Platform

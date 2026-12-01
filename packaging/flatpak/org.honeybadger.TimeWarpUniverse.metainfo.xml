@@ -34,10 +34,10 @@
 
   <launchable type="desktop-id">org.honeybadger.TimeWarpUniverse.desktop</launchable>
 
-  <url type="homepage">https://github.com/James-HoneyBadger/Time_Warp_Universe</url>
-  <url type="bugtracker">https://github.com/James-HoneyBadger/Time_Warp_Universe/issues</url>
-  <url type="vcs-browser">https://github.com/James-HoneyBadger/Time_Warp_Universe</url>
-  <url type="help">https://github.com/James-HoneyBadger/Time_Warp_Universe/blob/main/docs/INDEX.md</url>
+  <url type="homepage">https://github.com/James-HoneyBadger/Time_Warp_Studio</url>
+  <url type="bugtracker">https://github.com/James-HoneyBadger/Time_Warp_Studio/issues</url>
+  <url type="vcs-browser">https://github.com/James-HoneyBadger/Time_Warp_Studio</url>
+  <url type="help">https://github.com/James-HoneyBadger/Time_Warp_Studio/blob/main/docs/INDEX.md</url>
 
   <developer id="org.honeybadger">
     <name>James Temple</name>

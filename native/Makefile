@@ -1,4 +1,4 @@
-# Time Warp Universe -- native C++/Qt6 IDE
+# Time Warp Studio -- native C++/Qt6 IDE
 #
 #     make                 release build
 #     make debug           debug build, in its own tree so you can keep both

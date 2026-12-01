@@ -40,7 +40,7 @@ set(CPACK_PACKAGE_DESCRIPTION
 PILOT, FOCAL, Forth, Scheme, COMAL, REXX and Smalltalk in one window, each with an \
 integrated turtle-graphics canvas and a debugger. Every language runs natively in \
 C++, including the lesson check and the classroom.")
-set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/James-HoneyBadger/Time_Warp_Universe")
+set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/James-HoneyBadger/Time_Warp_Studio")
 set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/../LICENSE")
 
 # No Python: the lesson check and the classroom are in the binary. `zlib1g` is

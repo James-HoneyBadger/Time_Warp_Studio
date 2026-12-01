@@ -63,8 +63,8 @@ interpreter loop, and step 5 is the first one that does.
 ## Setting up
 
 ```bash
-git clone https://github.com/James-HoneyBadger/Time_Warp_Universe.git
-cd Time_Warp_Universe
+git clone https://github.com/James-HoneyBadger/Time_Warp_Studio.git
+cd Time_Warp_Studio
 cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release
 cmake --build native/build -j
 ```

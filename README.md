@@ -14,7 +14,7 @@ executable.
 [![Languages](https://img.shields.io/badge/languages-10-blue)](#the-ten-languages)
 [![Platform](https://img.shields.io/badge/platform-Linux-green)](docs/user/getting-started.md)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-32.0.1-orange)](https://github.com/James-HoneyBadger/Time_Warp_Universe)
+[![Version](https://img.shields.io/badge/Version-32.0.1-orange)](https://github.com/James-HoneyBadger/Time_Warp_Studio)
 
 ## What is here
 
@@ -42,7 +42,7 @@ in [the migration report](docs/migration/VERIFICATION_REPORT.md).
 
 ## Quick start (no compile)
 
-Each [release](https://github.com/James-HoneyBadger/Time_Warp_Universe/releases/latest)
+Each [release](https://github.com/James-HoneyBadger/Time_Warp_Studio/releases/latest)
 carries a built application for Linux with the Qt runtime inside it: no compiler, no
 package manager, and no Qt to fetch. The AppImage is the shortest path.
 
