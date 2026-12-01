@@ -31,7 +31,7 @@
 
 set(CPACK_PACKAGE_NAME "time-warp-universe")
 set(CPACK_PACKAGE_VENDOR "James Temple")
-set(CPACK_PACKAGE_CONTACT "James Temple <james@honey-badger.org>")
+set(CPACK_PACKAGE_CONTACT "James Temple <james@amiga-fan.net>")
 set(CPACK_PACKAGE_VERSION "${TIME_WARP_PACKAGE_VERSION}")
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY
     "Old-school programming environment: ten languages, an IDE, a debugger and a turtle-graphics canvas")
@@ -49,7 +49,7 @@ set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_SOURCE_DIR}/../LICENSE")
 # the binary links against plus the platform plugins it loads at run time --
 # without the plugins the application starts and immediately reports that it
 # cannot load a platform plugin.
-set(CPACK_DEBIAN_PACKAGE_MAINTAINER "James Temple <james@honey-badger.org>")
+set(CPACK_DEBIAN_PACKAGE_MAINTAINER "James Temple <james@amiga-fan.net>")
 set(CPACK_DEBIAN_PACKAGE_SECTION "education")
 set(CPACK_DEBIAN_PACKAGE_DEPENDS
     "libqt6widgets6, libqt6gui6, libqt6core6, qt6-qpa-plugins, libsqlite3-0, zlib1g")

@@ -15,7 +15,7 @@ not.
 | A language you would like supported | [Open a language request](https://github.com/James-HoneyBadger/Time_Warp_Studio/issues/new?template=language_request.yml); the form explains what a language costs to add |
 | Contributing code or documentation | [CONTRIBUTING.md](../CONTRIBUTING.md) |
 | A security problem | [SECURITY.md](../SECURITY.md), and not a public issue |
-| Everything else | <james@honey-badger.org> |
+| Everything else | <james@amiga-fan.net> |
 
 ## Read these first
 

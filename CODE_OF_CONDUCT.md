@@ -41,7 +41,7 @@ this community.
 
 ## Enforcement
 
-Report a problem to <james@honey-badger.org>. If the report concerns the maintainer, say so
+Report a problem to <james@amiga-fan.net>. If the report concerns the maintainer, say so
 and it will be handled by somebody else, or through GitHub's own
 [abuse reporting](https://support.github.com/contact/report-abuse) if there is nobody
 independent to ask.
@@ -57,7 +57,7 @@ or a permanent ban for something serious or repeated. The reporter is told the o
 
 ## Appeals
 
-An enforcement decision can be appealed by writing to <james@honey-badger.org> with what was
+An enforcement decision can be appealed by writing to <james@amiga-fan.net> with what was
 decided and why you believe it was wrong. An appeal is read by a maintainer who was not part
 of the original decision where one exists, and the answer is final.
 
