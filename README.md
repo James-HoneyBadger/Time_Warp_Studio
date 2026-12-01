@@ -2,6 +2,8 @@
 
 # Time Warp Classic
 
+*Honey Badger Universe LLC*
+
 A back-to-basics IDE for nine languages, old and new, with turtle graphics.
 Line-numbered BASIC, PILOT, Logo, Pascal, Prolog and Forth run on interpreters
 built into the project; Python, JavaScript and Perl run on the runtimes you
