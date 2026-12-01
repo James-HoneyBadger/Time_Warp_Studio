@@ -77,7 +77,7 @@ programming. We place special emphasis on:
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported by contacting the project team at james@honey-badger.org. All complaints will be reviewed and investigated and will result in a response
+reported by contacting the project team at james@amiga-fan.net. All complaints will be reviewed and investigated and will result in a response
 that is deemed necessary and appropriate to the circumstances. The project team
 is obligated to maintain confidentiality with regard to the reporter of an
 incident. Further details of specific enforcement policies may be posted separately.
@@ -141,6 +141,6 @@ For questions or concerns about this Code of Conduct, please contact:
 
 James Temple  
 Honey Badger Universe  
-Email: james@honey-badger.org  
+Email: james@amiga-fan.net
 Project: Time Warp Classic
 GitHub: https://github.com/James-HoneyBadger/Time_Warp_Classic
