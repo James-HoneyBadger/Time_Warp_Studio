@@ -8,7 +8,7 @@ built into the project; Python, JavaScript and Perl run on the runtimes you
 already have. Use it as a Tkinter desktop app, in a browser, or from the
 command line.
 
-[![Version](https://img.shields.io/badge/version-1.7.0-blue.svg)](https://github.com/James-HoneyBadger/Time_Warp_Classic)
+[![Version](https://img.shields.io/badge/version-1.7.0-blue.svg)](https://github.com/James-HoneyBadger/TimeWarpClassic)
 [![Python](https://img.shields.io/badge/python-3.9+-green.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-orange.svg)](LICENSE)
 [![education](https://img.shields.io/badge/topic-education-lightgrey)](https://github.com/topics/education)
@@ -60,7 +60,7 @@ timewarp --web          # browser IDE on http://127.0.0.1:8000/
 From a clone:
 
 ```bash
-git clone https://github.com/James-HoneyBadger/Time_Warp_Classic.git
+git clone https://github.com/James-HoneyBadger/TimeWarpClassic.git
 cd Time_Warp_Classic
 python3 run.py          # creates venv/, installs dependencies, launches the IDE
 ```
@@ -279,7 +279,7 @@ Time_Warp_Classic/
 
 Contributions are welcome: fork, branch, keep `pytest` green, open a pull
 request. Bugs go to
-[GitHub Issues](https://github.com/James-HoneyBadger/Time_Warp_Classic/issues).
+[GitHub Issues](https://github.com/James-HoneyBadger/TimeWarpClassic/issues).
 
 ## Documentation
 
