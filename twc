@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compile a Time Warp Universe program into a standalone executable.
+# Compile a Time Warp Studio program into a standalone executable.
 #
 #   ./twc Examples/basic/hello.bas -o hello
 #   ./twc Examples/logo/mandala.logo --title "Mandala"

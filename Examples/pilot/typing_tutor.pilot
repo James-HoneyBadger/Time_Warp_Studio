@@ -76,10 +76,10 @@ C:TOTAL = TOTAL + 1
 T:
 T:━━━ Round $ROUND ━━━
 T:Final challenge:
-T:  "Time Warp Universe rocks"
+T:  "Time Warp Studio rocks"
 T:
 A:
-M:Time Warp Universe rocks
+M:Time Warp Studio rocks
 TY:You're a typing champion!
 TN:So close!
 CY:SCORE = SCORE + 1

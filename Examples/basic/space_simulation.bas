@@ -1,5 +1,5 @@
 10 REM ============================================================
-20 REM SOLAR SYSTEM EXPLORER — Time Warp Universe BASIC Showcase
+20 REM SOLAR SYSTEM EXPLORER — Time Warp Studio BASIC Showcase
 30 REM Orbital mechanics, turtle graphics, space calculations
 40 REM ============================================================
 50 PRINT "╔══════════════════════════════════════════════════╗"

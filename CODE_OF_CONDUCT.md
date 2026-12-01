@@ -4,7 +4,7 @@ This project adopts the [Honey Badger Universe Community Conduct Standard (HBCS)
 
 ## Existing project-specific policy
 
-# Code of conduct
+### Code of conduct
 
 ## Scope
 

@@ -27,9 +27,7 @@ executable.
 The CHIP-8, HB-1 and HB-2 computer systems have moved to their own projects: the
 [Kestrel family](https://github.com/James-HoneyBadger/HB_Computers) and the
 [COSMAC VIP](https://github.com/James-HoneyBadger/CHIP-8). Their original
-implementations are preserved in this repository's `archive/time-warp-universe`
-branch and `archive/time-warp-universe-31.0.2` tag, and the transfer is recorded
-in [the migration report](docs/migration/VERIFICATION_REPORT.md).
+implementations are preserved in the [migration archive](https://github.com/James-HoneyBadger/Time_Warp_Studio/tree/archive/time-warp-universe). The transfer is recorded in the [migration report](docs/migration/VERIFICATION_REPORT.md).
 
 ## Choose an expedition
 
@@ -44,11 +42,12 @@ in [the migration report](docs/migration/VERIFICATION_REPORT.md).
 
 Each [release](https://github.com/James-HoneyBadger/Time_Warp_Studio/releases/latest)
 carries a built application for Linux with the Qt runtime inside it: no compiler, no
-package manager, and no Qt to fetch. The AppImage is the shortest path.
+package manager, and no Qt to fetch. The AppImage is the shortest path. Download the x86_64 AppImage and substitute
+its exact filename for DOWNLOADED_FILE.AppImage below.
 
 ```bash
-chmod +x Time_Warp_Universe-*-x86_64.AppImage
-./Time_Warp_Universe-*-x86_64.AppImage
+chmod +x "./DOWNLOADED_FILE.AppImage"
+"./DOWNLOADED_FILE.AppImage"
 ```
 
 The `.deb`, `.rpm`, Flatpak bundle and tarball that ship in the same release are in the
@@ -61,11 +60,13 @@ guide](docs/maintainer/wasm.md) describes.
 
 | You have | Take | Then |
 | --- | --- | --- |
-| a Linux desktop, nothing to install | `Time_Warp_Universe-<version>-x86_64.AppImage` | Make it executable and run it. No root access, no package manager, no Qt to fetch. |
-| any distribution, sandboxed with its own Qt | `Time_Warp_Universe-<version>-x86_64.flatpak` | `flatpak install ./Time_Warp_Universe-<version>-x86_64.flatpak`, then run **Time Warp Studio** from the menu. |
-| Ubuntu, Debian, Mint or Pop!_OS | `time-warp-universe_<version>_amd64.deb`, or `_arm64.deb` | `sudo apt install ./time-warp-universe_<version>_amd64.deb` |
-| Fedora, RHEL or openSUSE | `time-warp-universe-<version>-1.x86_64.rpm`, or `.aarch64.rpm` | `sudo dnf install ./time-warp-universe-<version>-1.x86_64.rpm` |
-| any other Linux, or arm64 | `time-warp-universe-<version>-linux-<arch>.tar.gz` | `tar -xzf … -C / --strip-components=1` |
+| a Linux desktop, nothing to install | `x86_64 AppImage` | Make it executable and run it. No root access, no package manager, no Qt to fetch. |
+| any distribution, sandboxed with its own Qt | `x86_64 Flatpak bundle` | `flatpak install ./DOWNLOADED_FILE.flatpak`, then run **Time Warp Studio** from the menu. |
+| Ubuntu, Debian, Mint or Pop!_OS | `amd64 or arm64 .deb` | `sudo apt install ./DOWNLOADED_FILE.deb` |
+| Fedora, RHEL or openSUSE | `x86_64 or aarch64 .rpm` | `sudo dnf install ./DOWNLOADED_FILE.rpm` |
+| any other Linux, or arm64 | `Linux tarball for your architecture` | `tar -xzf … -C / --strip-components=1` |
+
+Replace DOWNLOADED_FILE with the actual asset filename. Existing release assets and internal package identifiers retain their historical names for compatibility; see the [migration guide](docs/maintainer/migration.md).
 
 `uname -m` reports the architecture, `x86_64` or `aarch64`.
 

@@ -40,7 +40,7 @@ env:
   QT_QPA_PLATFORM: offscreen
   # `IMAGE_NAME` is not set here: `github.repository` keeps the case of the owner
   # and the repository, and an OCI repository name must be lowercase, so
-  # `ghcr.io/James-HoneyBadger/Time_Warp_Universe` gets all the way to buildx and
+  # `ghcr.io/James-HoneyBadger/Time_Warp_Studio` gets all the way to buildx and
   # fails there ("repository name must be lowercase"). Each job that needs it
   # lowercases it into `GITHUB_ENV` first, and names the image after the product
   # rather than the repository -- see the step.

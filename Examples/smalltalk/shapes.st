@@ -1,4 +1,4 @@
-"Smalltalk in Time Warp Universe.
+"Smalltalk in Time Warp Studio.
 
 Everything here is a message: the class definition is the keyword message
 subclass:instanceVariableNames: sent to Object, the loop is 2 to: 6 do:, and the

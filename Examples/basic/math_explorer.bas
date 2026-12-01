@@ -2,7 +2,7 @@
 '  MATH EXPLORER — A Complete Mathematical Journey in BASIC
 '  Mandelbrot Set * Fibonacci * Prime Sieve * Statistics
 '  Lissajous Curves drawn on the turtle canvas
-'  Time Warp Universe — BASIC Language Showcase
+'  Time Warp Studio — BASIC Language Showcase
 ' ============================================================
 RANDOMIZE TIMER
 CLS
