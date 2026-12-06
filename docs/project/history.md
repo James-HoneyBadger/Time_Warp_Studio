@@ -111,6 +111,14 @@ the same commit that changes the behaviour.
 Newest first. The headings are the release numbers; the text under each one is what that
 release changed, in the words it was shipped with.
 
+### [32.0.2] - 2026-12-05
+
+- Compact initial project dock, preserving saved layouts and leaving more room for code and drawings.
+- Search and filter shipped examples by language; defer previews of hidden examples.
+- Clearer first-run guidance for opening, running and editing programs.
+- Corrected repository links and clearer browser and Linux download routes.
+- Added responsive layout and gallery regression tests.
+
 ### [32.0.1] - 2026-11-29
 
 A patch over the 32.0.0 release: the migration records gain the evidence for the

@@ -16,7 +16,7 @@ executable.
 [![Languages](https://img.shields.io/badge/languages-10-blue)](#the-ten-languages)
 [![Platform](https://img.shields.io/badge/platform-Linux-green)](docs/user/getting-started.md)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-32.0.1-orange)](https://github.com/James-HoneyBadger/TimeWarpStudio)
+[![Version](https://img.shields.io/badge/Version-32.0.2-orange)](https://github.com/James-HoneyBadger/TimeWarpStudio)
 
 **[Try in your browser](https://james-honeybadger.github.io/TimeWarpStudio/)** ·
 **[Download for Linux](https://github.com/James-HoneyBadger/TimeWarpStudio/releases/latest)** ·
