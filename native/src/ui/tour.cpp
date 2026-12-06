@@ -279,8 +279,8 @@ TourGuide::TourGuide(QWidget* window, QObject* parent)
 QList<TourStep> TourGuide::steps() {
     return {
         {QStringLiteral("runButton"), tr("Run the program"),
-         tr("F9 or the Run button executes the document in the editor. The arrow "
-            "beside it lists the last ten programs you ran.")},
+         tr("Choose File > Examples Gallery to open a sample program, or type your "
+            "own. Press F9 to run it. Edit a line and run it again.")},
         {QStringLiteral("turtleCanvas"), tr("Watch the canvas"),
          tr("Turtle programs draw here. Drag to pan, use the wheel to zoom, and "
             "Fit Drawing brings the whole picture back into view.")},

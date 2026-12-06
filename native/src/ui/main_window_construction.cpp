@@ -336,6 +336,10 @@ void MainWindow::buildUi() {
     buildStatusBar();
     buildCentralColumn();
     buildDocks();
+    // A visible project explorer is useful, but its empty-state size hint
+    // must not take a third of a fresh workspace. A saved dock layout is
+    // restored later by restoreLayout(), overriding this initial width.
+    resizeDocks({project_dock_}, {kDefaultProjectDockWidth}, Qt::Horizontal);
     buildMenuBar();
     // Last, because it reads the menus: a key the menus already answer must not
     // get a second action, and the check is against the actions that exist.

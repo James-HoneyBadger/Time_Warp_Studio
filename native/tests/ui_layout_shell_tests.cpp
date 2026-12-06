@@ -161,6 +161,23 @@ void test_central_column_nesting() {
 }
 
 
+void test_default_project_dock_leaves_room_for_programs() {
+    announce("compact default project dock");
+    for (const int width : {1024, 1400}) {
+        const auto window = shownWindow(width, 768);
+        auto* dock = window->findChild<QDockWidget*>(QStringLiteral("projectDock"));
+        TW_CHECK(dock != nullptr);
+        if (dock == nullptr) {
+            continue;
+        }
+        TW_CHECK(dock->isVisible());
+        TW_CHECK(dock->width() >= 170);
+        TW_CHECK(dock->width() <= window->width() * 0.30);
+        TW_CHECK(window->mainSplitter()->width() >= window->width() * 0.65);
+    }
+}
+
+
 void test_main_splitter_geometry_and_behaviour() {
     announce("main splitter");
     const std::unique_ptr<MainWindow> window = shownWindow();

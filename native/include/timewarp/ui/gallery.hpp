@@ -13,8 +13,8 @@
 // A program is a program: one may loop, ask for input or draw ten thousand lines.
 // Each thumbnail runs under the engine's own step budget with input answering "", so
 // a runaway is stopped by the same machinery a Run uses, and the dialog opens before
-// any of it starts -- a batch of thumbnails is rendered per event-loop turn, so the
-// window is usable while the rest arrive. A program that drew nothing gets a card
+// any of it starts -- a small batch of matching thumbnails is rendered per event-loop turn.
+// Hidden examples are deferred until a filter reveals them. A program that drew nothing gets a card
 // naming its language instead of an empty square.
 
 #pragma once

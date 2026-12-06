@@ -55,6 +55,7 @@ int main(int argc, char** argv) {
 
     test_window_frame_properties();
     test_central_column_nesting();
+    test_default_project_dock_leaves_room_for_programs();
     test_main_splitter_geometry_and_behaviour();
     test_editor_column_is_editor_over_repl();
     test_editor_pane_splitter_holds_two_tab_groups();
@@ -99,6 +100,7 @@ int main(int argc, char** argv) {
     test_gif_recording_toggles_and_samples_the_canvas();
     test_export_audio_records_a_runs_notes();
     test_examples_gallery_renders_a_program();
+    test_examples_gallery_filters_and_opens_only_visible_items();
     test_notebook_round_trips_and_runs_a_cell();
     test_command_palette();
     test_standalone_payload();
