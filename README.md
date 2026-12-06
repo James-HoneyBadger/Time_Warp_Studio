@@ -302,3 +302,5 @@ Moore (Forth). And to everyone keeping old machines and old languages running.
 MIT. See [LICENSE](LICENSE).
 
 © 2025–2026 Honey Badger Universe LLC
+
+Part of the [Honey Badger Universe workshop](https://github.com/James-HoneyBadger/James-HoneyBadger#philosophy--open-source-commitment). Built for curiosity; shared for anyone interested.
