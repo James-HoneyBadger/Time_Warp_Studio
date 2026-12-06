@@ -34,7 +34,7 @@ Usage:
     interpreter.run_program("T:Hello World!")
 """
 
-__version__ = "1.7.0"
+__version__ = "1.7.1"
 __author__ = "Honey Badger Universe LLC"
 
 from .interpreter import Time_WarpInterpreter

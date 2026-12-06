@@ -6,6 +6,22 @@ All notable changes to Time Warp Classic are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-06
+
+### Fixed
+
+- Cancelled or unsuccessful saves no longer allow replacing unsaved source.
+- Invalid UTF-8 source files produce a readable error without discarding the editor.
+- Successful saves clear the Tk document modification flag.
+- Isolate graphical and threaded web test processes and use temporary test preferences.
+
+### Maintenance
+
+- Preserve the original interface, themes, languages and workflow.
+- Document Classic's heritage and independent place in Honey Badger Universe.
+- Local qualification: 304 headless and 85 graphical tests passed on macOS.
+
+
 ## [1.7.0] - 2026-11-04
 
 ### Added

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "timewarp-classic"
-version = "1.7.0"
+version = "1.7.1"
 description = "Back-to-basics Tkinter IDE for 9 vintage + modern languages with turtle graphics"
 readme = "README.md"
 requires-python = ">=3.9"
