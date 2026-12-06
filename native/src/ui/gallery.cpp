@@ -3,6 +3,7 @@
 #include "timewarp/ui/gallery.hpp"
 
 #include <QApplication>
+#include <QComboBox>
 #include <QDir>
 #include <QDirIterator>
 #include <QFile>
@@ -11,6 +12,7 @@
 #include <QIcon>
 #include <QLabel>
 #include <QListWidget>
+#include <QLineEdit>
 #include <QColor>
 #include <QPainter>
 #include <QPalette>
@@ -244,9 +246,30 @@ GalleryDialog::GalleryDialog(QWidget* parent) : QDialog(parent) {
 
     auto* layout = new QVBoxLayout{this};
     auto* hint = new QLabel{
-        tr("Every program that ships with the application. Double-click one to open it."), this};
+        tr("Find a program, open it in the editor, and press F9 to run it."), this};
     hint->setWordWrap(true);
     layout->addWidget(hint);
+
+    auto* filters = new QHBoxLayout;
+    auto* language = new QComboBox{this};
+    language->setObjectName(QStringLiteral("galleryLanguage"));
+    language->setAccessibleName(tr("Filter by language"));
+    language->addItem(tr("All languages"), QString{});
+    for (const auto value : lang::all_languages()) {
+        const QString name = QString::fromStdString(std::string{lang::display_name(value)});
+        language->addItem(name, name);
+    }
+    auto* search = new QLineEdit{this};
+    search->setObjectName(QStringLiteral("gallerySearch"));
+    search->setAccessibleName(tr("Search examples"));
+    search->setPlaceholderText(tr("Search examples..."));
+    search->setClearButtonEnabled(true);
+    filters->addWidget(language);
+    filters->addWidget(search, 1);
+    layout->addLayout(filters);
+    auto* count = new QLabel{this};
+    count->setObjectName(QStringLiteral("galleryCount"));
+    layout->addWidget(count);
 
     list_ = new QListWidget{this};
     list_->setObjectName(QStringLiteral("galleryList"));
@@ -287,9 +310,13 @@ GalleryDialog::GalleryDialog(QWidget* parent) : QDialog(parent) {
         paths.sort();
         for (const QString& path : paths) {
             auto* item = new QListWidgetItem{list_};
-            item->setText(QFileInfo{path}.fileName());
-            item->setToolTip(QDir::toNativeSeparators(path));
+            const auto value = languageForFile(path);
+            const QString name =
+                QString::fromStdString(std::string{lang::display_name(*value)});
+            item->setText(QFileInfo{path}.fileName() + QStringLiteral("\n") + name);
+            item->setToolTip(QDir{root}.relativeFilePath(path));
             item->setData(Qt::UserRole, path);
+            item->setData(Qt::UserRole + 1, name);
             item->setTextAlignment(Qt::AlignHCenter);
             pending_.append(path);
         }
@@ -303,10 +330,37 @@ GalleryDialog::GalleryDialog(QWidget* parent) : QDialog(parent) {
     connect(timer_, &QTimer::timeout, this, [this] { renderNextBatch(); });
     timer_->start();
 
-    open_->setEnabled(list_->currentItem() != nullptr);
+    const auto filter = [this, language, search, count] {
+        int shown = 0;
+        QListWidgetItem* first = nullptr;
+        const QString query = search->text().trimmed();
+        const QString selected = language->currentData().toString();
+        for (int row = 0; row < list_->count(); ++row) {
+            auto* item = list_->item(row);
+            const bool visible =
+                (selected.isEmpty() || item->data(Qt::UserRole + 1).toString() == selected) &&
+                (query.isEmpty() || item->text().contains(query, Qt::CaseInsensitive) ||
+                 item->toolTip().contains(query, Qt::CaseInsensitive));
+            item->setHidden(!visible);
+            if (visible) {
+                ++shown;
+                if (first == nullptr) first = item;
+            }
+        }
+        if (list_->currentItem() == nullptr || list_->currentItem()->isHidden()) {
+            list_->setCurrentItem(first);
+        }
+        open_->setEnabled(list_->currentItem() != nullptr &&
+                          !list_->currentItem()->isHidden());
+        count->setText(tr("%1 of %2 examples").arg(shown).arg(list_->count()));
+    };
+    connect(language, &QComboBox::currentIndexChanged, this, filter);
+    connect(search, &QLineEdit::textChanged, this, filter);
     connect(list_, &QListWidget::itemSelectionChanged, this, [this] {
-        open_->setEnabled(list_->currentItem() != nullptr);
+        open_->setEnabled(list_->currentItem() != nullptr &&
+                          !list_->currentItem()->isHidden());
     });
+    filter();
 }
 
 int GalleryDialog::count() const { return list_ == nullptr ? 0 : list_->count(); }
@@ -342,7 +396,7 @@ void GalleryDialog::renderNextBatch() {
 }
 
 void GalleryDialog::choose(QListWidgetItem* item) {
-    if (item == nullptr) {
+    if (item == nullptr || item->isHidden()) {
         return;
     }
     chosen_ = item->data(Qt::UserRole).toString();

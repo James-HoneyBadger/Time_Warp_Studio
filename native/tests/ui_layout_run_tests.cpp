@@ -102,6 +102,41 @@ void test_examples_gallery_renders_a_program() {
     }
 }
 
+void test_examples_gallery_filters_and_opens_only_visible_items() {
+    announce("examples gallery: language and search filters");
+    timewarp::ui::GalleryDialog gallery;
+    auto* language = gallery.findChild<QComboBox*>(QStringLiteral("galleryLanguage"));
+    auto* search = gallery.findChild<QLineEdit*>(QStringLiteral("gallerySearch"));
+    auto* list = gallery.findChild<QListWidget*>(QStringLiteral("galleryList"));
+    auto* open = gallery.findChild<QPushButton*>(QStringLiteral("galleryOpen"));
+    TW_CHECK(language != nullptr && search != nullptr && list != nullptr && open != nullptr);
+    if (!language || !search || !list || !open) return;
+    const int all = list->count();
+    TW_CHECK(all > 10);
+    const int logo = language->findText(QStringLiteral("Logo"), Qt::MatchFixedString);
+    TW_CHECK(logo >= 0);
+    if (logo < 0) return;
+    language->setCurrentIndex(logo);
+    search->setText(QStringLiteral("MANDALA"));
+    int visible = 0;
+    for (int row = 0; row < all; ++row) {
+        if (!list->item(row)->isHidden()) ++visible;
+    }
+    TW_CHECK_EQ(visible, 1);
+    TW_CHECK(open->isEnabled());
+    search->setText(QStringLiteral("no-such-example-573"));
+    TW_CHECK(!open->isEnabled());
+    search->clear();
+    language->setCurrentIndex(0);
+    visible = 0;
+    for (int row = 0; row < all; ++row) {
+        if (!list->item(row)->isHidden()) ++visible;
+    }
+    TW_CHECK_EQ(visible, all);
+    TW_CHECK(open->isEnabled());
+}
+
+
 void test_notebook_round_trips_and_runs_a_cell() {
     announce("notebook: a file round-trips and a cell runs");
     timewarp::ui::Notebook notebook;
