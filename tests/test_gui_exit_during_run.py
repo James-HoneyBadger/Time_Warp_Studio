@@ -11,7 +11,7 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-def test_exit_during_a_run_stops_the_interpreter():
+def test_exit_during_a_run_stops_the_interpreter(monkeypatch):
     """Destroying the window mid-run must end the run loop, not spin forever."""
     import tkinter.messagebox as messagebox
 
@@ -23,7 +23,7 @@ def test_exit_during_a_run_stops_the_interpreter():
     app.editor_text.delete("1.0", "end")
     app.editor_text.insert("1.0", "10 GOTO 10")
 
-    messagebox.askyesno = lambda *args, **kwargs: True
+    monkeypatch.setattr(messagebox, "askyesno", lambda *args, **kwargs: True)
     app.root.after(400, app.exit_app)
 
     started = time.monotonic()

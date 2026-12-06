@@ -253,8 +253,8 @@ Build them locally from [`Dockerfile.web`](Dockerfile.web) and
 ```bash
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements-dev.txt   # runtime deps + pytest, black, flake8
-python3 -m pytest                     # GUI tests skip when there is no display
-xvfb-run -a python3 -m pytest         # include the GUI tests on a headless box
+python3 scripts/run_tests.py          # isolate graphical and headless tests
+xvfb-run -a python3 scripts/run_tests.py  # include the GUI tests on a headless box
 black . && flake8
 ```
 

@@ -6,12 +6,13 @@ Usage:
     python3 scripts/run_tests.py all -v     # same, verbose (used by the IDE)
     python3 scripts/run_tests.py gui        # one file/module filter
 
-The project's pytest configuration enforces an 80% coverage gate. The IDE
-menu only reports pass/fail, so this runner clears ``addopts``; run
-``python -m pytest`` directly for coverage numbers.
+Run graphical and non-graphical tests in separate processes so Tk objects
+are not collected by the web runner's background threads. Coverage is opt-in.
 """
 
+import os
 import subprocess
+import tempfile
 import sys
 from pathlib import Path
 
@@ -26,16 +27,33 @@ def main(argv):
         return 1
 
     selectors = [arg for arg in argv if arg not in {"all", "tests"}]
-    command = [
-        sys.executable, "-m", "pytest",
-        "-o", "addopts=",
-        "-q",
-        "--disable-warnings",
-        str(TESTS_DIR),
-        *selectors,
+    base = [
+        sys.executable, "-m", "pytest", "-o", "addopts=",
+        "-q", "--disable-warnings",
     ]
-    print("Running:", " ".join(command), flush=True)
-    return subprocess.run(command, cwd=PROJECT_ROOT, check=False).returncode
+    files = sorted(TESTS_DIR.glob("test_*.py"))
+    graphical = [
+        path for path in files
+        if path.name.startswith("test_gui_") or path.name == "test_syntax_highlighting.py"
+    ]
+    other = [path for path in files if path not in graphical]
+    # Separate Tk and threaded web tests even when a -k filter is supplied.
+    # Each process receives an isolated home; tests must not edit preferences.
+    result = 0
+    passed_group = False
+    for group in (other, graphical):
+        if not group:
+            continue
+        with tempfile.TemporaryDirectory(prefix="timewarp-tests-") as home:
+            env = {**os.environ, "HOME": home, "USERPROFILE": home}
+            command = [*base, *(str(path) for path in group), *selectors]
+            print("Running:", " ".join(command), flush=True)
+            code = subprocess.run(command, cwd=PROJECT_ROOT, env=env, check=False).returncode
+            if code != 0 and code != 5:
+                result = 1
+            elif code == 0:
+                passed_group = True
+    return result if result else (0 if passed_group else 5)
 
 
 if __name__ == "__main__":
