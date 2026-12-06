@@ -96,7 +96,7 @@ jobs:
           # the checkout, so the render photographed an empty window and the step
           # passed anyway -- a missing file is reported on stderr, not fatal.
           ./native/build/time_warp_ide --reset --size 1400x900 \
-            --screenshot native/build/layout.png Examples/basic/hello.bas
+            --run --screenshot native/build/layout.png Examples/logo/mandala.logo
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()

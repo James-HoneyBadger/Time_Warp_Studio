@@ -4,10 +4,11 @@ This page records what is built, what is deliberately not built, and what is kno
 wrong. The release-by-release record — what each version changed and why — is in
 [the history](../project/history.md).
 
-The current design is 30.x: ten languages in the IDE, three machine applications beside
-it, the curriculum and this documentation set, with the gates in [testing](testing.md) running on every push. The feature set is not
-frozen, and a later release takes fixes and features alike, each arriving with the test
-that proves it.
+The current 32.x design is the ten-language studio, curriculum and shared
+development tools. The emulated machines moved to their own repositories;
+see the [migration guide](migration.md). The
+[centerpiece polish plan](centerpiece-plan.md) defines the immediate
+priorities; this page retains the feature and historical context.
 
 ---
 

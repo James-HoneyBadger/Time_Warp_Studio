@@ -65,6 +65,7 @@ work.
 | [Architecture](maintainer/architecture.md) | The process and thread model, the libraries, the canvas queue, the extension points |
 | [Decisions](maintainer/decisions.md) | Why the code is shaped the way it is, and what was tried and removed |
 | [Testing](maintainer/testing.md) | The suites, the example and command gates, the parity corpora, and what each is worth |
+| [Centerpiece polish plan](maintainer/centerpiece-plan.md) | Prioritized reliability, usability, learning and distribution work |
 | [Roadmap](maintainer/roadmap.md) | What is built, what is deliberately not, and what is known to be wrong |
 | [Enhancement report](maintainer/enhancement-report.md) | The refinement pass: what was verified, the known limitations, and the remaining roadmap |
 | [Migration guide](maintainer/migration.md) | The 32.0.0 rename: what changed, what was kept as a compatibility identifier, and where the machines went |

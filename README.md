@@ -18,6 +18,18 @@ executable.
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/Version-32.0.1-orange)](https://github.com/James-HoneyBadger/TimeWarpStudio)
 
+**[Try in your browser](https://james-honeybadger.github.io/TimeWarpStudio/)** ·
+**[Download for Linux](https://github.com/James-HoneyBadger/TimeWarpStudio/releases/latest)** ·
+**[Start learning](docs/lessons/README.md)**
+
+No account required. The native application works offline. The browser
+edition is hosted on GitHub Pages; its first load needs a connection.
+
+Time Warp Studio is the Honey Badger Universe workshop's centerpiece for
+programming and computing education. See the
+[centerpiece polish plan](docs/maintainer/centerpiece-plan.md) for the
+current development priorities.
+
 ## What is here
 
 | Surface | What you can do |
@@ -42,7 +54,7 @@ implementations are preserved in the [migration archive](https://github.com/Jame
 
 ## Quick start (no compile)
 
-Each [release](https://github.com/James-HoneyBadger/TimeWarpStudio/releases/latest)
+The current [Linux release](https://github.com/James-HoneyBadger/TimeWarpStudio/releases/latest)
 carries a built application for Linux with the Qt runtime inside it: no compiler, no
 package manager, and no Qt to fetch. The AppImage is the shortest path. Download the x86_64 AppImage and substitute
 its exact filename for DOWNLOADED_FILE.AppImage below.
@@ -66,7 +78,7 @@ guide](docs/maintainer/wasm.md) describes.
 | any distribution, sandboxed with its own Qt | `x86_64 Flatpak bundle` | `flatpak install ./DOWNLOADED_FILE.flatpak`, then run **Time Warp Studio** from the menu. |
 | Ubuntu, Debian, Mint or Pop!_OS | `amd64 or arm64 .deb` | `sudo apt install ./DOWNLOADED_FILE.deb` |
 | Fedora, RHEL or openSUSE | `x86_64 or aarch64 .rpm` | `sudo dnf install ./DOWNLOADED_FILE.rpm` |
-| any other Linux, or arm64 | `Linux tarball for your architecture` | `tar -xzf … -C / --strip-components=1` |
+| any other Linux, or arm64 | `Linux tarball for your architecture` | `Extract into a directory you control; follow the getting-started guide` |
 
 Replace DOWNLOADED_FILE with the actual asset filename. Existing release assets and internal package identifiers retain their historical names for compatibility; see the [migration guide](docs/maintainer/migration.md).
 

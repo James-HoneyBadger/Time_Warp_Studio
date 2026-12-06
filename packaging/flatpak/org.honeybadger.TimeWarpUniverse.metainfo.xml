@@ -28,16 +28,16 @@
     <p>
       A checked curriculum of 20 lessons and 60 checkpoints ships with it for
       teaching, and the whole application is offline: it makes no network call of
-      its own. Formerly called Time Warp Studio.
+      its own. Formerly called Time Warp Universe.
     </p>
   </description>
 
   <launchable type="desktop-id">org.honeybadger.TimeWarpUniverse.desktop</launchable>
 
-  <url type="homepage">https://github.com/James-HoneyBadger/Time_Warp_Studio</url>
-  <url type="bugtracker">https://github.com/James-HoneyBadger/Time_Warp_Studio/issues</url>
-  <url type="vcs-browser">https://github.com/James-HoneyBadger/Time_Warp_Studio</url>
-  <url type="help">https://github.com/James-HoneyBadger/Time_Warp_Studio/blob/main/docs/INDEX.md</url>
+  <url type="homepage">https://github.com/James-HoneyBadger/TimeWarpStudio</url>
+  <url type="bugtracker">https://github.com/James-HoneyBadger/TimeWarpStudio/issues</url>
+  <url type="vcs-browser">https://github.com/James-HoneyBadger/TimeWarpStudio</url>
+  <url type="help">https://github.com/James-HoneyBadger/TimeWarpStudio/blob/main/docs/INDEX.md</url>
 
   <developer id="org.honeybadger">
     <name>James Temple</name>

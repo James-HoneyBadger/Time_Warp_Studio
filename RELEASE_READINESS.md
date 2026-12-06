@@ -1,5 +1,9 @@
 # Release Readiness — Time Warp Studio 32.0.0
 
+Historical transition record, not current release qualification. The published
+32.0.1 release supersedes it; see the maintainer release guide and centerpiece
+plan for ongoing work.
+
 The state of the 32.0.0 transition for maintainer review. This file records what
 was validated, what was not run on this host, and what remains the maintainer's
 decision. It is not a release: nothing is published, no tag is created, and the

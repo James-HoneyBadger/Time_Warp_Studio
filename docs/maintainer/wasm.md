@@ -161,7 +161,7 @@ embedded:
 
 ```html
 <iframe
-  src="https://NAME.github.io/Time_Warp_Studio/?embed=1&lang=logo&code=…&run=1"
+  src="https://NAME.github.io/TimeWarpStudio/?embed=1&lang=logo&code=…&run=1"
   width="640" height="480" title="A Logo program, running"
   style="border:0"></iframe>
 ```
@@ -215,7 +215,7 @@ every subresource must be same-origin or send `Cross-Origin-Resource-Policy`; on
 deployed site every file beside the worker is same-origin.
 
 The worker's scope is its own directory, so the site works from a project path such as
-`https://name.github.io/Time_Warp_Studio/` as well as from a domain root.
+`https://name.github.io/TimeWarpStudio/` as well as from a domain root.
 
 `QT_WASM_PTHREAD_POOL_SIZE` is four: enough for the runner, the REPL and the sound
 thread at once, and every worker thread is memory the browser has to start.
