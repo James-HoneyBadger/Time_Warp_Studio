@@ -14,6 +14,7 @@ void test_editor_tabs_refuse_to_be_sized_by_their_largest_page();
 void test_enhanced_tab_bar_is_idempotent();
 void test_window_frame_properties();
 void test_central_column_nesting();
+void test_default_project_dock_leaves_room_for_programs();
 void test_main_splitter_geometry_and_behaviour();
 void test_editor_column_is_editor_over_repl();
 void test_editor_pane_splitter_holds_two_tab_groups();

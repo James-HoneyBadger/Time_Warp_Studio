@@ -180,8 +180,8 @@ void ProjectPanel::buildUi() {
     layout->addWidget(tools_);
 
     empty_ = new QLabel(
-        tr("No project open.\n\nCreate one to collect the programs for a class, a "
-           "lesson or a single piece of work, and arrange them into groups."));
+        tr("No project open.\n\nUse New or Open above to organise programs. "
+           "For a quick start, choose an example from the File menu and press F9."));
     empty_->setObjectName(QStringLiteral("projectEmpty"));
     empty_->setWordWrap(true);
     empty_->setAlignment(Qt::AlignTop | Qt::AlignLeft);

@@ -55,6 +55,7 @@ int main(int argc, char** argv) {
 
     test_window_frame_properties();
     test_central_column_nesting();
+    test_default_project_dock_leaves_room_for_programs();
     test_main_splitter_geometry_and_behaviour();
     test_editor_column_is_editor_over_repl();
     test_editor_pane_splitter_holds_two_tab_groups();

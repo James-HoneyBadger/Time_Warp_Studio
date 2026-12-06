@@ -110,6 +110,7 @@ constexpr int kImmediateModeHeight = 50;
 constexpr int kOutputHeight = 200;
 constexpr int kCanvasHeight = 300;
 constexpr int kToolBarMinimumHeight = 40;
+constexpr int kDefaultProjectDockWidth = 240;
 
 /// The ink a program draws with before it names a colour.
 ///
