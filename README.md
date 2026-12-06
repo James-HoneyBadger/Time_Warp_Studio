@@ -280,3 +280,5 @@ forth
 Releases carry `.deb`, `.rpm`, tarball and AppImage packages for Linux in x86_64 and
 arm64, plus a `.flatpak` bundle. Building from source is how to work on the application
 itself; [getting started](docs/user/getting-started.md) gives the procedure.
+
+Part of the [Honey Badger Universe workshop](https://github.com/James-HoneyBadger/James-HoneyBadger#philosophy--open-source-commitment). Built for curiosity; shared for anyone interested.
