@@ -124,8 +124,17 @@ void test_examples_gallery_filters_and_opens_only_visible_items() {
     }
     TW_CHECK_EQ(visible, 1);
     TW_CHECK(open->isEnabled());
+    auto* timer = gallery.findChild<QTimer*>(QStringLiteral("galleryTimer"));
+    TW_CHECK(timer != nullptr);
+    if (timer == nullptr) return;
+    TW_CHECK(spin_until([timer] { return !timer->isActive(); }));
+    for (int row = 0; row < all; ++row) {
+        auto* item = list->item(row);
+        TW_CHECK(item->isHidden() ? item->icon().isNull() : !item->icon().isNull());
+    }
     search->setText(QStringLiteral("no-such-example-573"));
     TW_CHECK(!open->isEnabled());
+    TW_CHECK(spin_until([timer] { return !timer->isActive(); }));
     search->clear();
     language->setCurrentIndex(0);
     visible = 0;

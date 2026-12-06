@@ -322,8 +322,8 @@ GalleryDialog::GalleryDialog(QWidget* parent) : QDialog(parent) {
         }
     }
 
-    // One batch per event-loop turn: the window is on screen before the first
-    // program runs, and a slow one cannot freeze the gallery.
+    // Render only matching examples, one small batch per event-loop turn.
+    // Engine step limits bound each program; filtering avoids unnecessary runs.
     timer_ = new QTimer{this};
     timer_->setObjectName(QStringLiteral("galleryTimer"));
     timer_->setInterval(0);
@@ -352,7 +352,10 @@ GalleryDialog::GalleryDialog(QWidget* parent) : QDialog(parent) {
         }
         open_->setEnabled(list_->currentItem() != nullptr &&
                           !list_->currentItem()->isHidden());
-        count->setText(tr("%1 of %2 examples").arg(shown).arg(list_->count()));
+        count->setText(shown == 0 ? tr("No matching examples")
+                                  : tr("%1 of %2 examples").arg(shown).arg(list_->count()));
+        // A later filter can reveal items whose previews were deferred.
+        timer_->start();
     };
     connect(language, &QComboBox::currentIndexChanged, this, filter);
     connect(search, &QLineEdit::textChanged, this, filter);
@@ -378,21 +381,22 @@ QStringList GalleryDialog::programs() const {
 
 void GalleryDialog::renderNextBatch() {
     int rendered = 0;
-    while (rendered < kBatch && !pending_.isEmpty()) {
-        const QString path = pending_.takeFirst();
-        const QImage image = renderThumbnail(path, QSize{kThumbWidth, kThumbHeight});
-        for (int row = 0; row < list_->count(); ++row) {
-            QListWidgetItem* item = list_->item(row);
-            if (item->data(Qt::UserRole).toString() == path) {
-                item->setIcon(QIcon{QPixmap::fromImage(image)});
-                break;
-            }
+    bool more = false;
+    for (int row = 0; row < list_->count(); ++row) {
+        auto* item = list_->item(row);
+        if (item->isHidden()) continue;
+        const QString path = item->data(Qt::UserRole).toString();
+        if (!pending_.contains(path)) continue;
+        if (rendered >= kBatch) {
+            more = true;
+            break;
         }
+        pending_.removeOne(path);
+        item->setIcon(QIcon{QPixmap::fromImage(
+            renderThumbnail(path, QSize{kThumbWidth, kThumbHeight}))});
         ++rendered;
     }
-    if (pending_.isEmpty()) {
-        timer_->stop();
-    }
+    if (!more) timer_->stop();
 }
 
 void GalleryDialog::choose(QListWidgetItem* item) {
