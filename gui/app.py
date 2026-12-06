@@ -527,7 +527,7 @@ class TimeWarpApp:
             return
         try:
             content = Path(filename).read_text(encoding="utf-8")
-        except OSError as e:
+        except (OSError, UnicodeError) as e:
             messagebox.showerror("Error", f"Failed to load file:\n{e}")
             return
 
@@ -566,6 +566,7 @@ class TimeWarpApp:
             return False
 
         self.current_file = path
+        self._text_widget().edit_modified(False)
         self.modified = False
         self._update_title()
         self._update_status()
@@ -631,7 +632,7 @@ class TimeWarpApp:
             target = example_path(filepath)
         try:
             content = target.read_text(encoding="utf-8")
-        except OSError as e:
+        except (OSError, UnicodeError) as e:
             messagebox.showerror("Error", f"Failed to load example:\n{e}")
             return
 
@@ -713,8 +714,7 @@ class TimeWarpApp:
         if answer is None:
             return False
         if answer:
-            self.save_file()
-            return not self.modified
+            return self.save_file() is True
         return True
 
     def _update_title(self):
