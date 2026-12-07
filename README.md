@@ -30,6 +30,19 @@ programming and computing education. See the
 [centerpiece polish plan](docs/maintainer/centerpiece-plan.md) for the
 current development priorities.
 
+## Two editions
+
+| Edition | Implementation | License |
+| --- | --- | --- |
+| Time Warp Studio | Native C++20 / Qt 6 workstation, ten classic languages | AGPL-3.0 |
+| [Time Warp Classic](editions/classic/README.md) | Independent Python / Tkinter environment, nine languages | MIT |
+
+Classic is maintained in this repository under `editions/classic/`. Its original
+history, interpreter, package name (`timewarp-classic`), command (`timewarp`)
+and license remain intact. Studio and Classic are separately installable; neither
+requires the other. The repository's root license applies to Studio, and
+[Classic's MIT license](editions/classic/LICENSE) applies to Classic.
+
 ## What is here
 
 | Surface | What you can do |

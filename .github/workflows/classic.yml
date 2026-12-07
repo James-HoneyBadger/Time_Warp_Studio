@@ -1,0 +1,23 @@
+name: Classic edition
+on:
+  push:
+    branches: [main]
+    paths: ['editions/classic/**', '.github/workflows/classic.yml']
+  pull_request:
+    paths: ['editions/classic/**', '.github/workflows/classic.yml']
+permissions:
+  contents: read
+jobs:
+  classic:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: editions/classic
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y python3-tk xvfb xauth
+      - run: python -m pip install -e '.[test]'
+      - run: xvfb-run -a python -m pytest -q

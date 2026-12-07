@@ -359,7 +359,7 @@ std::set<std::string> top_level_directories(const fs::path& root) {
 /// `git ls-files` keeps the build trees, the virtual environment and `node_modules`
 /// out of the run without a second ignore file -- the same reason `lint-md` uses it.
 std::optional<std::vector<fs::path>> tracked_files(const fs::path& root, std::string& error) {
-    const std::string command = "git -C \"" + root.string() + "\" ls-files \"*.md\"";
+    const std::string command = "git -C \"" + root.string() + "\" ls-files \"*.md\" \":(exclude)editions/classic/**\"";
     const CommandResult result = run_command(command);
     if (!result.started) {
         error = "cannot run git to list the tracked Markdown files";

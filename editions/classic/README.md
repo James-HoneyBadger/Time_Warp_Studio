@@ -32,8 +32,8 @@ programming environment, kept intentionally small and recognisable.
 A little maintenance, a little polish, and no need to reinvent it.
 
 For the newer development environment, see
-[Time Warp Studio](https://github.com/James-HoneyBadger/Time_Warp_Studio).
-Classic remains its own project, with its original languages, workflow
+[Time Warp Studio](../../README.md).
+Classic is now maintained as a separate edition within the Studio repository, with its original languages, workflow
 and visual character. No Studio or HB Link installation is required.
 
 ## Languages
@@ -73,8 +73,8 @@ timewarp --web          # browser IDE on http://127.0.0.1:8000/
 From a clone:
 
 ```bash
-git clone https://github.com/James-HoneyBadger/Time_Warp_Classic.git
-cd Time_Warp_Classic
+git clone https://github.com/James-HoneyBadger/Time_Warp_Studio.git
+cd Time_Warp_Studio/editions/classic
 python3 run.py          # creates venv/, installs dependencies, launches the IDE
 ```
 
@@ -292,7 +292,7 @@ Time_Warp_Classic/
 
 Contributions are welcome: fork, branch, keep `pytest` green, open a pull
 request. Bugs go to
-[GitHub Issues](https://github.com/James-HoneyBadger/Time_Warp_Classic/issues).
+[GitHub Issues](https://github.com/James-HoneyBadger/Time_Warp_Studio/issues).
 
 ## Documentation
 
