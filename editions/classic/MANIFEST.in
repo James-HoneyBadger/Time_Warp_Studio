@@ -1,0 +1,17 @@
+include README.md
+include CHANGELOG.md
+include LICENSE
+include CODE_OF_CONDUCT.md
+include SETUP.md
+recursive-include docs *
+recursive-include examples *
+recursive-include core *
+recursive-include gui *
+recursive-include web *
+recursive-include scripts *
+
+# Never ship compiled bytecode or OS/editor droppings
+global-exclude *.py[cod]
+global-exclude *.so
+global-exclude .DS_Store
+

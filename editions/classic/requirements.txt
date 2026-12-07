@@ -1,0 +1,12 @@
+# Time_Warp runtime requirements
+# Keep in sync with [project.dependencies] in pyproject.toml.
+#
+# Standard-library modules used at runtime need no install:
+# tkinter, json, os, sys, threading, subprocess, turtle, pathlib
+
+pygame-ce>=2.0.0        # Graphics and multimedia support (community edition)
+pygments>=2.15.0        # Syntax highlighting for code editor
+Pillow>=8.0.0           # Image processing (PIL)
+
+# Optional: real memory figures in Performance -> Show Statistics
+# psutil>=5.9.0
