@@ -294,3 +294,7 @@ arm64, plus a `.flatpak` bundle. Building from source is how to work on the appl
 itself; [getting started](docs/user/getting-started.md) gives the procedure.
 
 Part of the [Honey Badger Universe workshop](https://github.com/James-HoneyBadger/James-HoneyBadger#philosophy--open-source-commitment). Built for curiosity; shared for anyone interested.
+
+## Classic edition
+
+[Time Warp Classic](editions/classic/README.md) is the independently runnable Python/Tkinter edition, with its own MIT license, package identity and preserved development history. Studio remains the native AGPL-licensed C++/Qt edition. Classic release and CI workflows require explicit integration at the repository root; the historical workflow files are preserved.
