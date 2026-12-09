@@ -12,7 +12,7 @@ repository settings. The release procedure and the artifacts are in
 | --- | --- | --- |
 | `native.yml` | Push and pull request to `main`, when anything under `native/` or `Examples/` changes | Configures and builds the Qt application, refuses to pass if the widget interface was skipped, runs the suites in Release, Debug, AddressSanitizer and UndefinedBehaviorSanitizer, the parity gate against the frozen corpus, every example through the native engines, every command row as a program and through the REPL, the curriculum check and the regenerated lesson plans. Then it smoke-tests the entry point (`--version`, `--help`, a bad-file screenshot) and renders an image artifact. One job on one runner: the Windows, macOS and Qt 5.15 configurations were removed with those ports |
 | `docs.yml` | Push and pull request to `main`, when anything under `docs/`, `README.md`, the curriculum or `time_warp_teach` changes | That every guide `docs/INDEX.md` promises exists, that every relative link and anchor resolves, that all ten languages have a tutorial, and that every claim about a path, a name or a `make` target is still true. Runs `native/tools/docs`, a small C++ target with no Qt, so it answers in seconds and does not depend on the product's build |
-| `markdown-lint.yml` | Push and pull request to `main`, when any `*.md` changes | `time_warp_docs md`, the project's own thirty rules from `native/tools/docs/src/docs/md_*_rules.cpp`, over `git ls-files '*.md'`. This step fails a pull request, because it is the project's tool with a verdict it stands behind. The spell check beside it stays advisory: a dictionary is not the project's to enforce |
+| `markdown-lint.yml` | Push and pull request to `main`, when any `*.md` changes | `time_warp_docs md`, the project's own thirty rules from `native/tools/docs/src/docs/md_*_rules.cpp`, over `git ls-files '*.md'`. This step fails a pull request, because it is the project's tool with a verdict it stands behind. |
 | `version.yml` | Push and pull request to `main`, when `VERSION`, the README, the history or the tool's own source changes | That every hand-written copy of the version agrees with `VERSION`. Separate from the native build because it has to run on documentation changes, which the C++ job does not watch |
 | `security.yml` | Push and pull request to `main`, weekly on a schedule, and by hand | Trivy over the tree — the Dockerfile the release packages from, every file no secret should be in, and any lockfile a dependency brings later — uploaded as SARIF so a finding lands in the repository's Security tab. Advisory rather than a gate: the SARIF is the record and the scan's exit code is 0, because a CVE in an upstream package is not a change a pull request here can make. The upload is skipped for a pull request from a fork, where the token is read-only; the scan still runs |
 | `wasm-pages.yml` | Push to `main` or pull request into `main` that touches `native/`, `wasm/`, `Examples/`, `VERSION` or the workflow; a `v*` tag; or by hand | Builds the same application for the browser with `TW_BUILD_WASM=ON` inside `stateoftheartio/qt6:6.8-wasm-aqt`, which carries emsdk and the host Qt, adds the threaded WebAssembly Qt with aqt, assembles the deployable directory in `wasm/dist`, and uploads it as an artifact. <!-- doc-claims: ignore --> From a tag a separate job deploys the Pages artifact through GitHub's deployment API; PR builds stay read-only. The target is described in [the WebAssembly guide](../docs/maintainer/wasm.md) |
@@ -23,9 +23,7 @@ repository settings. The release procedure and the artifacts are in
 Every `uses:` names a full commit SHA with the release it came from in the comment beside
 it. A tag is a name upstream may move, and the artifacts built here are the ones people
 install, so the pin is what makes "the action that ran" the action that was reviewed.
-`.github/dependabot.yml` asks for a `github-actions` update weekly, because a SHA cannot say
-when it has gone stale; the workflow runs in that pull request decide whether the new one is
-worth keeping.
+Action pins are reviewed manually when a security or compatibility fix is needed; automated dependency pull requests are retired under HBCI.
 
 `jurplel/install-qt-action` is the case that says why: upstream publishes `v4.x.y` tags and
 no `v4` tag at all — `v4` is a branch — so `@v4` was a ref that could be repointed under this
@@ -33,8 +31,7 @@ tree.
 
 Seven of the pinned actions are JavaScript, and every one is pinned at a Node 24 release,
 because GitHub runs a Node 20 action on Node 24 only until it stops. The rest carry no Node:
-`upload-sarif` from `codeql-action` and `trivy-action` are composite, and the spell check is
-a Docker action.
+`upload-sarif` from `codeql-action` and `trivy-action` are composite.
 
 ### Two checks that exist because of a failure the others cannot see
 
