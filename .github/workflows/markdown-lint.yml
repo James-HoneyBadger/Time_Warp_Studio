@@ -7,8 +7,7 @@ name: Lint Docs
 # until 22.2.0 this job was a super-linter invocation with `continue-on-error`, so
 # it could not fail a pull request and in practice did not.
 #
-# The spell check beside it is still advisory: it is a third-party dictionary, and
-# a project that gated on one would be arguing with its contributors about words.
+# Technical vocabulary is not subject to an automated spelling gate.
 
 on:
   push:
@@ -32,14 +31,3 @@ jobs:
 
       - name: Lint Markdown
         run: ./native/tools/docs/build/time_warp_docs md
-
-  spellcheck:
-    runs-on: ubuntu-latest
-    # Advisory on its own terms: a dictionary is not this project's to enforce.
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Spellcheck Markdown
-        uses: rojopolis/spellcheck-github-actions@46744bf125ab863939a56ecfe2c12cce6f9f7388 # 0.70.0
-        with:
-          config_path: .spellcheck.yml
