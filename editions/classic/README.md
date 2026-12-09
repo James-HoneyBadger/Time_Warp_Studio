@@ -73,7 +73,7 @@ timewarp --web          # browser IDE on http://127.0.0.1:8000/
 From a clone:
 
 ```bash
-git clone https://github.com/James-HoneyBadger/Time_Warp_Studio.git
+git clone https://github.com/HoneyBadgerUniverseLLC/Time_Warp_Studio.git
 cd Time_Warp_Studio/editions/classic
 python3 run.py          # creates venv/, installs dependencies, launches the IDE
 ```
@@ -292,7 +292,7 @@ Time_Warp_Classic/
 
 Contributions are welcome: fork, branch, keep `pytest` green, open a pull
 request. Bugs go to
-[GitHub Issues](https://github.com/James-HoneyBadger/Time_Warp_Studio/issues).
+[GitHub Issues](https://github.com/HoneyBadgerUniverseLLC/Time_Warp_Studio/issues).
 
 ## Documentation
 
