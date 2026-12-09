@@ -16,4 +16,4 @@ updates:
       interval: 'weekly'
     commit-message:
       prefix: 'ci'
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 1
