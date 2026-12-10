@@ -34,3 +34,7 @@ requirements and what to do when a build fails.
 ## Not built yet
 
 Snap packaging and the automatic update check are not available. See the [roadmap](docs/maintainer/roadmap.md).
+
+## Classic edition
+
+[Time Warp Classic](editions/classic/README.md) is maintained here as an independently installable Python edition under its original [MIT license](editions/classic/LICENSE). Its source history and package identity are preserved separately from Studio.

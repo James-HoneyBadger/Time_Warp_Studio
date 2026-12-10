@@ -153,7 +153,7 @@ int run_md_command(const timewarp::cli::Invocation& invocation) {
         // The tracked files, so a build tree or a vendored directory stays out of
         // the run without a second ignore list -- the same reason the claims gate
         // asks git.
-        std::string command = "git ls-files '*.md'";
+        std::string command = "git ls-files '*.md' ':(exclude)editions/classic/**'";
         if (!root.empty()) {
             command = "cd '" + root + "' && " + command;
         }
