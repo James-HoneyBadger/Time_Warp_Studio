@@ -45,7 +45,7 @@ The `timewarp` command takes the same options as `python3 Time_Warp.py`
 ### From a clone, with the launcher
 
 ```bash
-git clone https://github.com/James-HoneyBadger/Time_Warp_Classic.git
+git clone https://github.com/HoneyBadgerUniverseLLC/Time_Warp_Classic.git
 cd Time_Warp_Classic
 python3 run.py                    # any OS
 ./run.sh                          # Linux/macOS, plain bash

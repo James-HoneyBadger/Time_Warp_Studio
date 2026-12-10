@@ -225,6 +225,6 @@ A run stops at the `--timeout`, after 20,000 lines of output, or after
 
 [TROUBLESHOOTING.md](TROUBLESHOOTING.md) first. If that doesn't cover it, open
 an issue at
-<https://github.com/James-HoneyBadger/Time_Warp_Classic/issues> with what you
+<https://github.com/HoneyBadgerUniverseLLC/Time_Warp_Classic/issues> with what you
 ran, what you saw (paste the exact error), what you expected, your OS and
 `python3 --version`, and `python3 Time_Warp.py --version`.

@@ -143,4 +143,4 @@ James Temple
 Honey Badger Universe LLC
 Email: james@amiga-fan.net
 Project: Time Warp Classic
-GitHub: https://github.com/James-HoneyBadger/Time_Warp_Classic
+GitHub: https://github.com/HoneyBadgerUniverseLLC/Time_Warp_Classic
