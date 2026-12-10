@@ -111,6 +111,14 @@ the same commit that changes the behaviour.
 Newest first. The headings are the release numbers; the text under each one is what that
 release changed, in the words it was shipped with.
 
+### [33.0.0] - 2026-12-10
+
+- Consolidate the Classic edition in the Studio repository while retaining its independent Python application.
+- Improve Classic edition and native build/test integration and repository documentation.
+- Preserve the native Studio's compatibility identifiers and user data paths.
+
+Release packages and platform support require separate qualification.
+
 ### [32.0.2] - 2026-12-05
 
 - Compact initial project dock, preserving saved layouts and leaving more room for code and drawings.

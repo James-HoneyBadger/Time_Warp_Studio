@@ -66,6 +66,9 @@
   </keywords>
 
   <releases>
+    <release version="33.0.0" date="2026-12-10">
+      <description><p>Consolidates the Classic edition and improves project integration.</p></description>
+    </release>
     <release version="32.0.2" date="2026-12-05">
       <description>
         <p>Improved default workspace, searchable example gallery with language

@@ -6,7 +6,7 @@ A programming environment for ten classic languages: BASIC, Logo, PILOT, FOCAL, 
 
 Linux desktop and browser editions.
 
-[![Version](https://img.shields.io/badge/Version-32.0.2-orange)](https://github.com/HoneyBadgerUniverseLLC/Time_Warp_Studio)
+[![Version](https://img.shields.io/badge/Version-33.0.0-orange)](https://github.com/HoneyBadgerUniverseLLC/Time_Warp_Studio)
 
 [Try it in your browser](https://james-honeybadger.github.io/TimeWarpStudio/) | [Linux downloads](https://github.com/HoneyBadgerUniverseLLC/Time_Warp_Studio/releases) | [Getting started](docs/user/getting-started.md)
 
