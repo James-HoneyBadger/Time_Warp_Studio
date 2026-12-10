@@ -199,4 +199,4 @@ temporary file.
 
 Published to PyPI. See the repository tags `v1.3.0` and `v1.3.4`.
 
-[1.5.0]: https://github.com/James-HoneyBadger/Time_Warp_Classic/compare/v1.3.4...v1.5.0
+[1.5.0]: https://github.com/HoneyBadgerUniverseLLC/Time_Warp_Classic/compare/v1.3.4...v1.5.0

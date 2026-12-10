@@ -277,5 +277,5 @@ The status line reads `server unreachable`.
 3. Run the tests: `python3 -m pytest -q` (after
    `pip install -r requirements-dev.txt`).
 4. See the [FAQ](FAQ.md), or open an issue at
-   <https://github.com/James-HoneyBadger/Time_Warp_Classic/issues> with the
+   <https://github.com/HoneyBadgerUniverseLLC/Time_Warp_Classic/issues> with the
    exact error text, your OS, and both version numbers.

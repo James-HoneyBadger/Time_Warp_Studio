@@ -19,7 +19,7 @@ timewarp --web      # browser IDE at http://127.0.0.1:8000/
 **From a source checkout**
 
 ```bash
-git clone https://github.com/James-HoneyBadger/Time_Warp_Classic.git
+git clone https://github.com/HoneyBadgerUniverseLLC/Time_Warp_Classic.git
 cd Time_Warp_Classic
 python3 run.py      # or ./run.sh on Linux/macOS, run.bat on Windows
 ```

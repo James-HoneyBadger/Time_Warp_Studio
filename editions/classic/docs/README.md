@@ -80,4 +80,4 @@ docs/
 ```
 
 Found something wrong or out of date? Open an issue or a pull request at
-<https://github.com/James-HoneyBadger/Time_Warp_Classic>.
+<https://github.com/HoneyBadgerUniverseLLC/Time_Warp_Classic>.

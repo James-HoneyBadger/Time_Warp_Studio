@@ -2,7 +2,7 @@
 
 This is an independently maintained Honey Badger project. Small, evidence-backed fixes are welcome; no support or review timetable is promised.
 
-- Start with the README and existing documentation; use the canonical repository at https://github.com/James-HoneyBadger/Time_Warp_Classic.
+- Start with the README and existing documentation; use the canonical repository at https://github.com/HoneyBadgerUniverseLLC/Time_Warp_Classic.
 - Fork and branch from the default branch. Describe the problem, reproduction, expected result and affected platform.
 - Keep built-in dialect behavior separate from external runtime adapters. Run pytest and add language-level examples for interpreter changes.
 - Include a regression test where practical; report commands actually run, their results and any skipped checks. Update documentation with behavior changes; do not claim untested support.
